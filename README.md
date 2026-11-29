@@ -160,7 +160,7 @@ Each lab deploys on its own through a provider-aware Vagrant configuration. Depl
 
 - **Active Directory labs:** Vagrant code in `vagrant/` (one file per VM) and shell or PowerShell scripts in `provision/`.
 - **DevOps/DevSecOps lab:** Vagrant, shell provisioners, Ansible and Terraform/OpenTofu.
-- **Windows Hardening lab:** provisioning is still inside its `Vagrantfile`.
+- **Windows Hardening lab:** Vagrant code in `vagrant/` (one file per VM under `vagrant/machines/`). The AD promotion and hardening baseline PowerShell is still inline in `vagrant/machines/dc01-hardened.rb`; the optional advanced controls are scripts in `provision/advanced/`.
 
 See [Provisioning Philosophy](./docs/architecture/architecture.md#provisioning-philosophy), the [Architecture Overview](./docs/architecture/architecture.md), the [Threat Model](./docs/architecture/threat-model.md) and the [Security Scope](./docs/security-scope.md).
 

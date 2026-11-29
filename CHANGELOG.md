@@ -9,6 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **The Windows hardening lab Vagrantfile is split.** The 518-line file is now a short Vagrantfile (banner,
+  `require_relative` list and the `Vagrant.configure` block) plus `vagrant/*.rb` (provider, domain, VM
+  settings, profiles, settings, defaults, provider and Windows helpers) and one file per VM under
+  `vagrant/machines/`. A trace of every call it makes is byte-identical before and after in 66 scenarios (both
+  providers, `minimal`, `full` and an invalid profile, GUI, `--provider` on the command line, advanced controls,
+  Credential Guard, environment overrides, bad domain and subnet values, missing plugins), including every
+  PowerShell provisioner string. See [`vagrant/README.md`](labs/security/windows-hardening/vagrant/README.md).
+
 ---
 
 ## [2.0.0] - 2026-11-29 — Repository release

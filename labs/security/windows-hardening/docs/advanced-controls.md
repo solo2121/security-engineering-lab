@@ -43,7 +43,7 @@ LAPS client need `LAB_PROFILE=full`.
 
 ## Usage
 
-The Vagrantfile is already wired to `provision/advanced/vagrant_advanced.rb`.
+The lab is already wired to `provision/advanced/vagrant_advanced.rb` (loaded by `vagrant/vm_settings.rb`; called at the end of `vagrant/machines/dc01-hardened.rb` and `vagrant/machines/win-member.rb`).
 Enable the controls with environment variables on the host; no other change is
 needed:
 

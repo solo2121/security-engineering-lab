@@ -85,7 +85,9 @@ def test_documentation_exists() -> None:
 
 
 def test_vagrantfile_is_wired_to_the_helper() -> None:
-    text = (LAB / "Vagrantfile").read_text(encoding="utf-8")
-    assert re.search(r"require_relative ['\"]provision/advanced/vagrant_advanced['\"]", text)
+    # The lab code is split: the Vagrantfile loads vagrant/*.rb, which hold the wiring.
+    files = [LAB / "Vagrantfile", *sorted((LAB / "vagrant").rglob("*.rb"))]
+    text = "\n".join(f.read_text(encoding="utf-8") for f in files)
+    assert re.search(r"require_relative ['\"](\.\./)?provision/advanced/vagrant_advanced['\"]", text)
     assert "AdvancedControls.apply_dc(" in text
     assert "AdvancedControls.apply_member(" in text
