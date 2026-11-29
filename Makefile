@@ -54,8 +54,8 @@ test:
 	bats tests/bash/
 
 coverage:
-	@echo "==> pytest with coverage (minimum 80%, matches CI)"
-	pytest tests/python/ -v --cov=. --cov-report=term-missing --cov-fail-under=80
+	@echo "==> pytest with coverage (product code only; floor in pyproject.toml, matches CI)"
+	pytest tests/python/ -v --cov --cov-report=term-missing
 
 validate:
 	@echo "==> vagrant validate (active-directory/base)"

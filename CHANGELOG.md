@@ -11,6 +11,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Weekly Vagrant box availability check.** `scripts/box_manifest.json` lists every box and direct
+  download the labs use; `scripts/check_box_availability.py` and the new `box-availability.yml`
+  workflow ask Vagrant Cloud and the Rocky download server every Monday whether each one (and each
+  required provider build, at the pinned version where there is one) still exists. A missing box fails
+  the run; a network error only warns. A test keeps the manifest in step with the Vagrantfiles.
+- **Blocking check of the repo's own release links.** `scripts/check_own_urls.py` runs in the
+  doc-links CI job and fails on a 404 for any `releases/download` or `releases/tag` link to this repo.
+  Third-party link checking stays informational.
+
 - **`CITATION.cff` and a CodeQL badge.** GitHub now shows a "Cite this repository" entry, and the README shows the CodeQL status next to CI.
 - **CI boots the LLM lab container.** A new `llm-lab-docker` job validates `docker-compose.yml`
   with every profile, builds the image, starts the vulnerable lab and the secure default with the
@@ -133,6 +142,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Coverage now measures product code.** The old `--cov=.` run counted the test files, which read as
+  83% while product code was at 68%. Scope and floor now live in `pyproject.toml`
+  (`[tool.coverage.*]`), shared by CI, `make coverage` and local runs; new tests for the two new
+  scripts bring product code to 74% and the floor is 70%. CI also writes a coverage table to the job summary.
 - **Linux practice VMs say when the Ansible key is missing.** `rocky-lab`, `alma-lab` and the other lab VMs wait 60 seconds for `ansible_key.pub`, which `devops-1` creates. If it never appears they now print a warning with the fix (start `devops-1`, then `vagrant rsync <vm> && vagrant provision <vm>`) instead of finishing silently.
 - **Documentation brought in line with the code.** Lab version numbers now agree (base v1.15, segmented v2.1.6) in the lab READMEs, the attack guides and `labs/security/README.md`; the segmented README shows the new `vagrant/` folder and changelog entry; the base README has a v1.15 entry; the `rocky-lab` and `alma-lab` box overrides are documented; the LLM lab README links its architecture, threat model, test matrix and runbook.
 - **rocky-lab and alma-lab move to release 10.** The DevOps lab now uses the official `almalinux/10` box and the official Rocky 10 images downloaded from `dl.rockylinux.org` (one per provider, stored as the box `rocky10`; the `rockylinux/10` Vagrant Cloud entry pointed to a deleted image and `bento/rockylinux-10.1` has no libvirt build). `ROCKY_BOX` and `ALMA_BOX` override them, for example `ROCKY_BOX=bento/rockylinux-9.6` or `ALMA_BOX=almalinux/9`; `ROCKY_BOX_URL` sets another image location. The common dnf setup installs `htop` separately so a missing EPEL does not stop provisioning. Not yet booted on real hardware: the 10 series needs an x86-64-v3 CPU, 

@@ -168,7 +168,7 @@ See [Provisioning Philosophy](./docs/architecture/architecture.md#provisioning-p
 
 | Check | What it covers | Runs |
 |---|---|---|
-| CI | black, ruff and mypy, pytest with an 80% coverage floor, Bats, ShellCheck, secret scanning, `vagrant validate`, documentation and reference checks | every push |
+| CI | black, ruff and mypy, pytest with a 70% product-code coverage floor, Bats, ShellCheck, secret scanning, `vagrant validate`, documentation and reference checks | every push |
 | CodeQL | static analysis of the Python code | every push |
 | LLM lab container | image build, boot, smoke test and secure-default checks | every push |
 | Full VM deployment | `vagrant up` of a lab on a real host | locally by the maintainer, not in CI |

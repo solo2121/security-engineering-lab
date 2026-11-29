@@ -65,3 +65,15 @@ exclude = "^(assets/|docs/)"
 [[tool.mypy.overrides]]
 module = "tools.lib.*"
 disallow_untyped_defs = true
+
+# Coverage measures product code only. Test files, package markers, docs and
+# assets are omitted so the number cannot be inflated by the tests themselves
+# (counting tests/ made the total read 83% when product code was at 68%).
+[tool.coverage.run]
+source = ["."]
+omit = ["tests/*", "*/tests/*", "*/__init__.py", "docs/*", "assets/*"]
+
+[tool.coverage.report]
+fail_under = 70
+show_missing = true
+skip_empty = true

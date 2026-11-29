@@ -68,6 +68,21 @@ make docs
 make prereq
 ```
 
+`make coverage` measures product code only. The scope (test files, `__init__.py`,
+`docs/` and `assets/` are omitted) and the minimum (`fail_under`) live in
+`[tool.coverage.*]` in `pyproject.toml`, so CI and local runs report the same number.
+Raise the floor when coverage rises; never lower it to get a build through.
+
+Two scheduled and docs-time checks keep the labs honest about things outside the repo:
+
+```bash
+python3 scripts/check_box_availability.py   # every Vagrant box in scripts/box_manifest.json still exists
+python3 scripts/check_own_urls.py           # links to this repo's own releases resolve
+```
+
+The first also runs weekly in `.github/workflows/box-availability.yml`; when you add or
+change a box in a lab, update `scripts/box_manifest.json` (a test fails if they drift).
+
 List all available targets:
 
 ```bash

@@ -1,0 +1,41 @@
+# =============================================================================
+# Security Engineering Lab — Vagrant box availability
+# =============================================================================
+#
+# The labs download third-party Vagrant boxes. When one is deleted, yanked or
+# loses a provider build, `vagrant up` breaks for everyone and nothing in the
+# repo has changed, so push-triggered CI never notices. This job asks Vagrant
+# Cloud (and the Rocky download server) once a week whether every box listed
+# in scripts/box_manifest.json is still there.
+#
+# A missing box or provider fails the run. A network error only warns, so a
+# bad hour at the registry does not raise a false alarm.
+# =============================================================================
+
+name: Box availability
+
+on:
+  schedule:
+    # 05:43 UTC every Monday, off the hour to avoid the top-of-hour spike.
+    - cron: '43 5 * * 1'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  check-boxes:
+    name: Check Vagrant boxes are still published
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Check every box in the manifest
+        run: python3 scripts/check_box_availability.py

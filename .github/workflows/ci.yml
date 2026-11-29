@@ -488,9 +488,17 @@ jobs:
         # scripts ASCII-only and fail-fast, no hard-coded secrets).
         run: pytest tests/test_windows_hardening_advanced.py -v
 
-      - name: "Python coverage report (enforced minimum: 80%)"
+      - name: "Python coverage (product code only, floor set in pyproject.toml)"
+        # Scope and the minimum live in [tool.coverage.*] in pyproject.toml, so
+        # CI, `make coverage` and local runs measure the same thing. Test files
+        # are omitted: counting them inflated the old figure (83% vs 68%).
         run: |
-          pytest tests/python/ --cov=. --cov-report=term-missing --cov-fail-under=80
+          pytest tests/python/ --cov --cov-report=term-missing --cov-report=markdown:coverage.md
+          {
+            echo "### Python coverage (product code, tests excluded)"
+            echo
+            cat coverage.md
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Install bats
         run: sudo apt-get update -qq && sudo apt-get install -y bats
@@ -632,6 +640,11 @@ jobs:
           echo "this is local and deterministic, so unlike link-check below"
           echo "it blocks the build on a real finding."
           python3 scripts/check_doc_references.py
+
+      - name: Check links to this repo's own releases (blocks)
+        # Unlike third-party links, a README link to a release asset that was
+        # never published is our own bug, so a 404 here fails the build.
+        run: python3 scripts/check_own_urls.py
 
       - name: Install markdown-link-check
         run: npm install -g markdown-link-check@3.13.6
