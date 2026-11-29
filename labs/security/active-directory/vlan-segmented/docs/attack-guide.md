@@ -19,6 +19,8 @@ Cloud Attacks (LocalStack), LLM Security Testing, Web Application Attacks,
 Post-Exploitation and Persistence, and Lab Reset — **not yet written up as
 individual sections; see [Sections 8–15 (Pending)](#sections-815-pending) below.**
 
+Blue team: the [Detection Map](#detection-map) points each attack to the evidence it leaves behind.
+
 ---
 
 ## Lab Reference
@@ -436,6 +438,31 @@ python3 /opt/coercer/coercer/coercer.py \
 
 > **Note:** ESC9 (No Security Extension) is not implemented in this lab.
 > Implemented AD CS scenarios are ESC1, ESC3, ESC4, ESC7, and ESC8.
+
+---
+
+## Detection Map
+
+Every attack above leaves evidence. This table points each exercise to what it leaves behind and to the matching section of the [Detection and Blue Team Guide](../../../../../docs/guides/security/detection-and-blue-team.md), which has the event IDs, the detection rules and the mitigation. Run the attack, then look for the evidence on the host named in the guide.
+
+Cross-VLAN traffic passes through OPNsense, so its firewall log (Firewall → Log Files → Live View) also shows the sweeps and relays between segments.
+
+| Attack | What it leaves behind | Detection guide |
+|---|---|---|
+| [Sweep All VLANs from Kali](#sweep-all-vlans-from-kali) | Many connections across VLANs (firewall 5156/5157, Sysmon 3, OPNsense log) | [Nmap Port Scanning](../../../../../docs/guides/security/detection-and-blue-team.md#nmap-port-scanning) |
+| [DNS Reconnaissance](#dns-reconnaissance) | Zone transfer request in the DNS debug log | [DNS Zone Transfer](../../../../../docs/guides/security/detection-and-blue-team.md#dns-zone-transfer) |
+| [BloodHound Collection](#bloodhound-collection) | Bursts of LDAP queries by one user (4662, 1644 if enabled) | [BloodHound / LDAP Enumeration](../../../../../docs/guides/security/detection-and-blue-team.md#bloodhound--ldap-enumeration) |
+| [LDAP Enumeration](#ldap-enumeration) | Bursts of LDAP queries by one user (4662, 1644 if enabled) | [BloodHound / LDAP Enumeration](../../../../../docs/guides/security/detection-and-blue-team.md#bloodhound--ldap-enumeration) |
+| [LLMNR / NBT-NS Poisoning](#llmnr--nbt-ns-poisoning) | Logons and failures after name-resolution fallbacks (4624, 4625) | [LLMNR / NBT-NS Poisoning (Responder)](../../../../../docs/guides/security/detection-and-blue-team.md#llmnr--nbt-ns-poisoning-responder) |
+| [Password Spraying](#password-spraying) | Many failed logons across accounts (4625, 4771) | [Password Spraying](../../../../../docs/guides/security/detection-and-blue-team.md#password-spraying) |
+| [GPP Credential Extraction](#gpp-credential-extraction) | SYSVOL share access and file reads (5140, 4663) | [GPP Credential Extraction](../../../../../docs/guides/security/detection-and-blue-team.md#gpp-credential-extraction) |
+| [AS-REP Roasting](#as-rep-roasting) | TGT requests without pre-authentication (4768) | [AS-REP Roasting](../../../../../docs/guides/security/detection-and-blue-team.md#as-rep-roasting) |
+| [Kerberoasting](#kerberoasting) | RC4 service ticket requests for service accounts (4769) | [Kerberoasting](../../../../../docs/guides/security/detection-and-blue-team.md#kerberoasting) |
+| [NTLM Relay — Cross-VLAN](#ntlm-relay--cross-vlan) | Network logons from the attacker's host (4624 Type 3, 4648) | [NTLM Relay Attack](../../../../../docs/guides/security/detection-and-blue-team.md#ntlm-relay-attack) |
+| [ESC1 — Enrollee Supplies Subject](#esc1--enrollee-supplies-subject) | Certificate issued with a privileged SAN (4886, 4887) | [ESC1 — Enrollee Supplies Subject](../../../../../docs/guides/security/detection-and-blue-team.md#esc1--enrollee-supplies-subject) |
+| [ESC4 — Write Permissions on Template](#esc4--write-permissions-on-template) | Template rewritten, then a privileged certificate issued (4899, 4900, 5136, 4887) | [ESC4 — Write Permissions on Template](../../../../../docs/guides/security/detection-and-blue-team.md#esc4--write-permissions-on-template) |
+| [ESC7 — Manage CA / Certificates](#esc7--manage-ca--certificates) | CA permissions or officer changes, SubCA issuance (4882, 4890, 4891, 4887) | [ESC7 — Manage CA / Manage Certificates](../../../../../docs/guides/security/detection-and-blue-team.md#esc7--manage-ca--manage-certificates) |
+| [ESC8 — NTLM Relay to AD CS HTTP Endpoint](#esc8--ntlm-relay-to-ad-cs-http-endpoint) | POST to `/certsrv/certfnsh.asp` from an unexpected host (IIS log) | [ESC8 — NTLM Relay to HTTP Enrollment](../../../../../docs/guides/security/detection-and-blue-team.md#esc8--ntlm-relay-to-http-enrollment) |
 
 ---
 

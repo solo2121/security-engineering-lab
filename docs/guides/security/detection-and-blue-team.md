@@ -357,6 +357,52 @@ Alert if: Event 4887
   AND Certificate contains SAN for administrator or krbtgt
 ```
 
+### ESC4 — Write Permissions on Template
+
+**What it leaves:**
+- The certificate template object in AD is rewritten (Certipy `template` changes it so the enrollee can supply the subject), then usually restored
+- A certificate request for that template with a UPN or SAN of a privileged account, issued within minutes of the change
+- The CA records the template update when it reloads the template
+
+**Event IDs:** 4899 (template updated) and 4900 (template security updated) on the CA, 5136 on the DC (Directory Service Changes, `pKICertificateTemplate` object), 4886 and 4887 for the request that follows. 4899 and 4900 need the CA audit filter from the ESC1 section; 5136 needs auditing on the Certificate Templates container.
+
+**Detection:**
+
+```
+Alert if: Event 4899 or 4900 (or 5136 on a pKICertificateTemplate object)
+  where the changing account is not a PKI administrator
+  AND the new template content allows the enrollee to supply the subject
+  (msPKI-Certificate-Name-Flag has ENROLLEE_SUPPLIES_SUBJECT)
+
+Correlate: Event 4887 for the same template within minutes,
+  followed by another 4899 that puts the template back (the attack tidies up)
+```
+
+**Mitigation:** remove Write, WriteDacl and WriteOwner on templates from non-PKI accounts.
+
+### ESC7 — Manage CA / Manage Certificates
+
+**What it leaves:**
+- A low-privileged account that holds ManageCA or ManageCertificates gets added as a certificate officer or has a template enabled on the CA
+- A request to the SubCA template (normally denied) followed by a manual issue of that request
+- A certificate for a privileged UPN issued from a template that should never issue to users
+
+**Event IDs:** 4882 (CA permissions changed), 4890 (certificate manager settings changed), 4891 (CA configuration entry changed), 4887 (certificate issued), 5136 on the DC when the CA's published template list changes.
+
+**Detection:**
+
+```
+Alert if: Event 4882 or 4890 outside a change window
+  OR Event 4891 on the CA
+
+Alert if: Event 4887 where the template is SubCA
+  (SubCA should not issue certificates to users)
+
+Alert if: an account that is not in the PKI admins group appears as a CA officer
+```
+
+**Mitigation:** keep ManageCA and ManageCertificates on a small named group, and review the CA's security tab as part of the AD CS audit.
+
 ### ESC8 — NTLM Relay to HTTP Enrollment
 
 **What it leaves:**
@@ -523,15 +569,23 @@ Alert if: Sysmon Event 7
 - NTLM Type 3 authentication (logon type 9 — NewCredentials) from a workstation
 - Successful authentication to a remote host with no corresponding interactive logon
 
-**Event IDs:** 4624 (Logon Type 9), 4648 (Explicit Credentials Used)
+**Event IDs:** 4624 (Logon Type 3 from tools running on Kali; Logon Type 9 from Windows tools such as Mimikatz `sekurlsa::pth`), 4648 (Explicit Credentials Used)
 
 **Detection:**
 
 ```
 Alert if: Event 4624
+  where Logon_Type = 3
+  AND Authentication_Package = NTLM
+  AND the account is an administrator
+  AND Workstation_Name / source IP != subject account's normal workstation
+      (nxc, Impacket and Evil-WinRM from Kali land here)
+
+Alert if: Event 4624
   where Logon_Type = 9
   AND Authentication_Package = NTLM
   AND Workstation_Name != subject account's normal workstation
+      (Windows-side pass-the-hash)
 ```
 
 ### PsExec / Remote Service Creation
@@ -584,6 +638,53 @@ Alert if: Sysmon Event 1
   where ParentImage = C:\Windows\System32\wsmprovhost.exe
   AND Image is cmd.exe OR powershell.exe
 ```
+
+### Pass-the-Ticket
+
+**What it leaves:**
+- A TGT request (4768) for the account from the attacker's host, followed by service ticket requests (4769) for `cifs/` or `host/` on the target
+- A network logon (4624, Logon Type 3, Kerberos) from the same source address
+- With Impacket `psexec.py`: the PsExec artifacts from the previous section
+
+**Event IDs:** 4768 (TGT request), 4769 (service ticket request), 4624 (Logon Type 3, Authentication Package Kerberos)
+
+In the lab the attacker asks for the TGT itself (`getTGT.py` from Kali), so the "TGT requested from one host, used from another" rule will not fire. Look for the TGT request coming from a host the account never uses.
+
+**Detection:**
+
+```
+Alert if: Event 4768
+  where the account is a user or administrator
+  AND IpAddress is not that account's normal workstation (for example the Kali host)
+
+Alert if: Event 4624 (Logon Type 3, Kerberos)
+  AND the source IP matches a 4768 from an unexpected host in the last 10 minutes
+```
+
+### SQL Server Abuse — db01
+
+**What it leaves:**
+- A login to SQL Server as `sa` or as the service account from the Kali host
+- `xp_cmdshell` switched on with `sp_configure`
+- `sqlservr.exe` spawning `cmd.exe`, and from there a new local administrator
+
+**Event IDs:** Application log 15457 (SQL Server configuration option `xp_cmdshell` changed from 0 to 1), SQL Server error log 18456 (failed login), Sysmon Event 1 or Security 4688 (`cmd.exe` with parent `sqlservr.exe`), 4720 and 4732 on db01 for the account that `xp_cmdshell` adds.
+
+**Detection:**
+
+```
+Alert if: Application log Event 15457 where the option is xp_cmdshell
+  and the new value is 1
+
+Alert if: Sysmon Event 1 (or 4688)
+  where ParentImage ends with sqlservr.exe
+  AND Image is cmd.exe or powershell.exe
+
+Alert if: Event 4720 followed by 4732 (Administrators) on db01
+  within a minute of a sqlservr.exe child process
+```
+
+**Mitigation:** leave `xp_cmdshell` disabled, do not use `sa`, and run the SQL service as a low-privilege account.
 
 ---
 
@@ -646,16 +747,24 @@ Set-ADAccountPassword -Identity krbtgt -Reset -NewPassword (ConvertTo-SecureStri
 
 ### Silver Ticket Usage
 
+A silver ticket is a forged service ticket. The attacker never asks the DC for it, so the DC logs nothing for the attack itself, and the evidence is on the target host.
+
 **What it leaves:**
-- TGS usage with no preceding TGT request (4769 without 4768)
-- Service ticket issued for a service on a host that never requested it from the DC
+- A Kerberos logon on the target service host (4624, Logon Type 3, Authentication Package Kerberos) with no matching service ticket request (4769) on the DC
+- Ticket details that do not match domain policy (an RC4 ticket in a domain that uses AES, or a lifetime longer than the policy)
+
+**Event IDs:** 4624 on the target host, 4769 on the DC (the one that is missing), 4672 when the account is privileged
 
 **Detection:**
 
 ```
-Alert if: Event 4769 (Service Ticket)
-  where there is no preceding Event 4768 (TGT Request)
-  from the same source IP in the preceding 8 hours
+Alert if: Event 4624 (Logon Type 3, Kerberos) on a service host
+  where no Event 4769 for that service and account
+  appears on a DC in the preceding 10 minutes
+  (needs the target host's and the DCs' logs in one place)
+
+Alert if: the ticket encryption type is RC4 (0x17)
+  in a domain where the service account supports AES
 ```
 
 ### Credential Dumping (LSASS)
@@ -880,6 +989,78 @@ grep "security-credentials" /var/log/nginx/access.log | tail -20
 Alert if: metadata service access log shows request to:
   /latest/meta-data/iam/security-credentials/
   where source IP is not the application server IP
+```
+
+### IAM Privilege Escalation (cloud-pentest VM)
+
+LocalStack does not enforce IAM by default, so in the lab the escalation is a set of API calls that succeed. The evidence is the API call itself.
+
+```bash
+# On the cloud-pentest VM (LocalStack runs in Docker with DEBUG=1)
+cd /opt/cloud-lab && docker compose logs -f localstack | grep -E "iam\.(AttachUserPolicy|PutUserPolicy|CreateUser|CreateAccessKey)"
+```
+
+The log line format changes between LocalStack versions; match on the operation name.
+
+**Detection:**
+
+```
+Alert if: LocalStack log shows iam.AttachUserPolicy or iam.PutUserPolicy
+  where the policy is AdministratorAccess
+
+Alert if: iam.CreateUser is followed by iam.CreateAccessKey and iam.AttachUserPolicy
+  for the same new user within minutes
+
+Alert if: any of these come from a source IP that is not an admin workstation
+```
+
+In a real AWS account the same calls appear in CloudTrail (`AttachUserPolicy`, `CreateAccessKey`) and are the standard alerts there.
+
+### Web Application Attacks (juice-shop VM)
+
+Juice Shop runs in Docker (`docker run ... --name juice-shop`). It writes an access log inside the container, under its `logs/` directory; the image has no shell, so copy the logs out.
+
+```bash
+sudo docker cp juice-shop:/juice-shop/logs ./juice-logs
+grep -iE "union(%20|\+| )select|<script|%3Cscript|\.\./|' *or *1=1|%27" ./juice-logs/access.log*
+```
+
+The attack guide's web exercises are a scanner run (`nikto`, `ffuf`), then SQL injection against `/rest/products/search?q=` (by hand and with `sqlmap`).
+
+**Detection:**
+
+```
+Alert if: access log shows one source IP sending many requests with SQL or script
+  syntax in the URL or body (UNION SELECT, <script, ' OR 1=1, ../)
+
+Alert if: repeated POST /rest/user/login from one source IP with many failures
+  (login brute force)
+
+Alert if: one source IP produces a burst of 404s across many paths
+  or a User-Agent that names a scanner (nikto, sqlmap, ffuf)
+  (the content-discovery and scanner steps)
+
+Alert if: /rest/products/search?q= carries a quote or SQL keywords
+  (the SQL injection step)
+```
+
+A reverse proxy or WAF in front of the app is the realistic place for these rules; the Juice Shop access log is the lab stand-in.
+
+### Metasploitable2 Exploitation
+
+Metasploitable2 is an old Linux VM with no Windows-style event logging, so detection is at the network (a firewall log, Zeek or Suricata on the lab network) or in its own service logs.
+
+**Detection:**
+
+```
+Alert if: a connection to TCP 6200 on the target follows an FTP login whose username ends in ":)"
+  (vsftpd 2.3.4 backdoor opens a shell listener on 6200)
+
+Alert if: Samba log shows a username containing shell metacharacters (backticks, ; or |)
+  (usermap_script)
+
+Alert if: web request to /cgi-bin/php with a query string that starts with -d or contains allow_url_include
+  (php-cgi argument injection, CVE-2012-1823)
 ```
 
 ### LLM Endpoint Abuse (llm01 VM)

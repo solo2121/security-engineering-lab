@@ -9,8 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Detection Map in both AD attack guides.** A table at the end of each guide points every exercise to the
+  evidence it leaves behind and to the matching section of the Detection and Blue Team Guide (33 rows in the base
+  lab, 14 in the VLAN lab). A test fails if a link in the map stops resolving.
+- **New detection sections** for the exercises that had none: ESC4, ESC7, Pass-the-Ticket, SQL Server abuse on
+  db01 (`xp_cmdshell`), IAM privilege escalation on LocalStack, Juice Shop web attacks and Metasploitable2
+  exploitation. AD CS event IDs and the `xp_cmdshell` Application-log event were checked against Microsoft and
+  detection-vendor documentation.
+
 ### Changed
 
+- **Two detection entries corrected.** Pass-the-Hash from Kali shows as a Type 3 NTLM logon (Type 9 is the
+  Windows-side Mimikatz case), and a silver ticket leaves no service ticket request on the DC at all, so the rule
+  now looks for a Kerberos logon on the service host with no matching 4769.
 - **The Windows hardening lab Vagrantfile is split.** The 518-line file is now a short Vagrantfile (banner,
   `require_relative` list and the `Vagrant.configure` block) plus `vagrant/*.rb` (provider, domain, VM
   settings, profiles, settings, defaults, provider and Windows helpers) and one file per VM under

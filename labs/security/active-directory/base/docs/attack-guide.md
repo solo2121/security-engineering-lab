@@ -24,6 +24,8 @@
 13. [Post-Exploitation and Persistence](#13-post-exploitation-and-persistence)
 14. [Lab Reset](#14-lab-reset)
 
+Blue team: the [Detection Map](#detection-map) points each attack to the evidence it leaves behind.
+
 ---
 
 ## Lab Reference
@@ -1080,6 +1082,48 @@ Start: No credentials
     ├── Function call injection → command or file access
     └── Embedding inversion → information recovery
 ```
+
+---
+
+## Detection Map
+
+Every attack above leaves evidence. This table points each exercise to what it leaves behind and to the matching section of the [Detection and Blue Team Guide](../../../../../docs/guides/security/detection-and-blue-team.md), which has the event IDs, the detection rules and the mitigation. Run the attack, then look for the evidence on the host named in the guide.
+
+| Attack | What it leaves behind | Detection guide |
+|---|---|---|
+| [Host Discovery](#host-discovery) | Many connections to many ports from one source (firewall 5156/5157, Sysmon 3) | [Nmap Port Scanning](../../../../../docs/guides/security/detection-and-blue-team.md#nmap-port-scanning) |
+| [DNS Enumeration](#dns-enumeration) | Zone transfer request in the DNS debug log | [DNS Zone Transfer](../../../../../docs/guides/security/detection-and-blue-team.md#dns-zone-transfer) |
+| [BloodHound Collection](#bloodhound-collection) | Bursts of LDAP queries by one user (4662, 1644 if enabled) | [BloodHound / LDAP Enumeration](../../../../../docs/guides/security/detection-and-blue-team.md#bloodhound--ldap-enumeration) |
+| [LDAP Enumeration](#ldap-enumeration) | Bursts of LDAP queries by one user (4662, 1644 if enabled) | [BloodHound / LDAP Enumeration](../../../../../docs/guides/security/detection-and-blue-team.md#bloodhound--ldap-enumeration) |
+| [Group Policy Preferences](#group-policy-preferences) | SYSVOL share access and file reads (5140, 4663) | [GPP Credential Extraction](../../../../../docs/guides/security/detection-and-blue-team.md#gpp-credential-extraction) |
+| [LLMNR / NBT-NS Poisoning](#llmnr--nbt-ns-poisoning) | Logons and failures after name-resolution fallbacks (4624, 4625) | [LLMNR / NBT-NS Poisoning (Responder)](../../../../../docs/guides/security/detection-and-blue-team.md#llmnr--nbt-ns-poisoning-responder) |
+| [Password Spraying](#password-spraying) | Many failed logons across accounts (4625, 4771) | [Password Spraying](../../../../../docs/guides/security/detection-and-blue-team.md#password-spraying) |
+| [AS-REP Roasting](#as-rep-roasting) | TGT requests without pre-authentication (4768) | [AS-REP Roasting](../../../../../docs/guides/security/detection-and-blue-team.md#as-rep-roasting) |
+| [Kerberoasting](#kerberoasting) | RC4 service ticket requests for service accounts (4769) | [Kerberoasting](../../../../../docs/guides/security/detection-and-blue-team.md#kerberoasting) |
+| [NTLM Relay Attack](#ntlm-relay-attack) | Network logons from the attacker's host (4624 Type 3, 4648) | [NTLM Relay Attack](../../../../../docs/guides/security/detection-and-blue-team.md#ntlm-relay-attack) |
+| [ESC1 — Enrollee Supplies Subject](#esc1--enrollee-supplies-subject) | Certificate issued with a privileged SAN (4886, 4887) | [ESC1 — Enrollee Supplies Subject](../../../../../docs/guides/security/detection-and-blue-team.md#esc1--enrollee-supplies-subject) |
+| [ESC4 — Write Permissions on Template](#esc4--write-permissions-on-template) | Template rewritten, then a privileged certificate issued (4899, 4900, 5136, 4887) | [ESC4 — Write Permissions on Template](../../../../../docs/guides/security/detection-and-blue-team.md#esc4--write-permissions-on-template) |
+| [ESC7 — Manage CA / Manage Certificates](#esc7--manage-ca--manage-certificates) | CA permissions or officer changes, SubCA issuance (4882, 4890, 4891, 4887) | [ESC7 — Manage CA / Manage Certificates](../../../../../docs/guides/security/detection-and-blue-team.md#esc7--manage-ca--manage-certificates) |
+| [ESC9 — No Security Extension](#esc9--no-security-extension) | Certificate without the security extension (4887) | [ESC9 — No Security Extension](../../../../../docs/guides/security/detection-and-blue-team.md#esc9--no-security-extension) |
+| [ESC8 — NTLM Relay to AD CS HTTP Endpoint](#esc8--ntlm-relay-to-ad-cs-http-endpoint) | POST to `/certsrv/certfnsh.asp` from an unexpected host (IIS log) | [ESC8 — NTLM Relay to HTTP Enrollment](../../../../../docs/guides/security/detection-and-blue-team.md#esc8--ntlm-relay-to-http-enrollment) |
+| [NoPac — CVE-2021-42287](#nopac--cve-2021-42287) | Machine account created and renamed (4741, 4743, 4768) | [NoPac — CVE-2021-42287](../../../../../docs/guides/security/detection-and-blue-team.md#nopac--cve-2021-42287) |
+| [RBCD — Resource-Based Constrained Delegation](#rbcd--resource-based-constrained-delegation) | Write to `msDS-AllowedToActOnBehalfOfOtherIdentity` (4662) | [RBCD — Resource-Based Constrained Delegation](../../../../../docs/guides/security/detection-and-blue-team.md#rbcd--resource-based-constrained-delegation) |
+| [Pass-the-Hash](#pass-the-hash) | NTLM network logon by an administrator from Kali (4624 Type 3, 4648) | [Pass-the-Hash](../../../../../docs/guides/security/detection-and-blue-team.md#pass-the-hash) |
+| [Pass-the-Ticket](#pass-the-ticket) | TGT request from an unusual host, then Kerberos logon (4768, 4769, 4624) | [Pass-the-Ticket](../../../../../docs/guides/security/detection-and-blue-team.md#pass-the-ticket) |
+| [WinRM / Evil-WinRM](#winrm--evil-winrm) | `wsmprovhost.exe` spawning a shell (4624, Sysmon 1) | [Evil-WinRM / WinRM Remote Shell](../../../../../docs/guides/security/detection-and-blue-team.md#evil-winrm--winrm-remote-shell) |
+| [SQL Server Abuse — db01](#sql-server-abuse--db01) | `xp_cmdshell` enabled, `sqlservr.exe` spawning `cmd.exe` (15457, Sysmon 1, 4720, 4732) | [SQL Server Abuse — db01](../../../../../docs/guides/security/detection-and-blue-team.md#sql-server-abuse--db01) |
+| [DCSync](#dcsync) | Replication rights used by a non-DC account (4662) | [DCSync](../../../../../docs/guides/security/detection-and-blue-team.md#dcsync) |
+| [Golden Ticket](#golden-ticket) | Service ticket request with no matching TGT request (4769 without 4768) | [Golden Ticket Usage](../../../../../docs/guides/security/detection-and-blue-team.md#golden-ticket-usage) |
+| [Silver Ticket](#silver-ticket) | Kerberos logon on the service host with no ticket request on the DC (4624 without 4769) | [Silver Ticket Usage](../../../../../docs/guides/security/detection-and-blue-team.md#silver-ticket-usage) |
+| [S3 Public Bucket](#s3-public-bucket) | Bucket listing and object reads in the LocalStack log | [LocalStack S3 Access (cloud-pentest VM)](../../../../../docs/guides/security/detection-and-blue-team.md#localstack-s3-access-cloud-pentest-vm) |
+| [EC2 Metadata Service](#ec2-metadata-service) | Requests to `security-credentials` in the access log | [EC2 Metadata Service Abuse](../../../../../docs/guides/security/detection-and-blue-team.md#ec2-metadata-service-abuse) |
+| [IAM Privilege Escalation](#iam-privilege-escalation) | `AttachUserPolicy`, `CreateUser`, `CreateAccessKey` in the LocalStack log | [IAM Privilege Escalation (cloud-pentest VM)](../../../../../docs/guides/security/detection-and-blue-team.md#iam-privilege-escalation-cloud-pentest-vm) |
+| [LLM Security Testing](#11-llm-security-testing) | Blocked or flagged events in the llm-lab container log | [LLM Endpoint Abuse (llm01 VM)](../../../../../docs/guides/security/detection-and-blue-team.md#llm-endpoint-abuse-llm01-vm) |
+| [OWASP Juice Shop](#owasp-juice-shop) | Scanner user agents, 404 bursts, SQL syntax in `/rest/products/search` (access log) | [Web Application Attacks (juice-shop VM)](../../../../../docs/guides/security/detection-and-blue-team.md#web-application-attacks-juice-shop-vm) |
+| [Metasploitable2](#metasploitable2) | Connection to TCP 6200, shell metacharacters in Samba logs, `php-cgi` arguments | [Metasploitable2 Exploitation](../../../../../docs/guides/security/detection-and-blue-team.md#metasploitable2-exploitation) |
+| [Windows Credential Harvesting](#windows-credential-harvesting) | Access to `lsass.exe` (Sysmon 10) | [Credential Dumping (LSASS)](../../../../../docs/guides/security/detection-and-blue-team.md#credential-dumping-lsass) |
+| [Windows Persistence](#windows-persistence) | New scheduled task or Run key (4698, Sysmon 13) | [Scheduled Task Creation](../../../../../docs/guides/security/detection-and-blue-team.md#scheduled-task-creation) |
+| [Cloud Persistence](#cloud-persistence) | New IAM user, access key and policy in the LocalStack log | [IAM Privilege Escalation (cloud-pentest VM)](../../../../../docs/guides/security/detection-and-blue-team.md#iam-privilege-escalation-cloud-pentest-vm) |
 
 ---
 
