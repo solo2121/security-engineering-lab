@@ -239,8 +239,6 @@ or, preferably, use `scripts/vagrant_manager.py` (see [Lab Manager](../README.md
 python3 scripts/vagrant_manager.py
 ```
 
-Do not use `scripts/vagrant-manager.sh` for this — it predates `LAB_PROFILE` and has no awareness of profiles, so it will hit this same error with no recovery path.
-
 ---
 
 ## Host Network Cleanup After `vagrant destroy`

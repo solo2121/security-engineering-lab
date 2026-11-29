@@ -541,6 +541,13 @@ vagrant destroy -f
 
 ## Script Usage Workflows
 
+> **Example scripts.** `scripts/setup.sh`, `scripts/install-service.sh` and
+> `scripts/my-custom-setup.sh` in this guide are illustrative names, not files in the
+> repository. The real provisioning scripts live in each lab's `provision/` directory
+> (for example `labs/infrastructure/devops-linux-lab/provision/`), and the repository-wide
+> helpers are listed in `scripts/README.md`. Substitute your own paths when you follow
+> these patterns.
+
 ### Running Setup Scripts
 
 ```bash
@@ -599,15 +606,13 @@ vagrant provision
 ### Running Pre-Commit Checks
 
 ```bash
-# 1. Install pre-commit hooks
-ln -sf ../../scripts/pre-commit.sh .git/hooks/pre-commit
+# 1. Install the hooks defined in .pre-commit-config.yaml
+pip install pre-commit
+pre-commit install
 
-# 2. Make pre-commit executable
-chmod +x .git/hooks/pre-commit
-
-# 3. Pre-commit now runs automatically before commit
-# To test manually:
-bash scripts/pre-commit.sh
+# 2. The hooks now run automatically before every commit.
+# To run them on every file by hand:
+pre-commit run --all-files
 ```
 
 ### Local Testing Before PR
@@ -769,16 +774,16 @@ VAGRANT_LOG=debug vagrant <command> 2>&1 | tee debug.log
 ---
 
 ## Related Documentation
-- `../installation.md` - Setup
-- `../troubleshooting.md` - Issues
-- `../architecture/architecture.md` - Design
+- `../../setup/installation.md` - Setup
+- `../../setup/troubleshooting.md` - Issues
+- `../../architecture/architecture.md` - Design
 - Lab-specific READMEs
 
 ---
 
 ## License
 
-This workflow documentation is licensed under the MIT License. See `../LICENSE` for details.
+This workflow documentation is licensed under the MIT License. See `../../../LICENSE` for details.
 
-**Last Updated:** 2026-06-13  
+**Last Updated:** 2026-11-29  
 **Version:** 1.0

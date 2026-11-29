@@ -144,6 +144,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Leftovers from the documentation audit.** Removed the outdated `vagrant-manager.sh` from the VLAN
+  lab (the Python manager replaced it, and the docs that still named it now point to
+  `vagrant_manager.py`). The AD base attack guide says "unreleased", like its Vagrantfile. The workflows
+  guide now says its example scripts are illustrative, uses the real `pre-commit` setup instead of a
+  `scripts/pre-commit.sh` that does not exist, and has working links to the setup and architecture docs
+  and the licence.
 - **Topology diagram is checked against the lab.** A new test compares the VLAN subnets and the VM
   placement, IPs and operating systems in `scripts/generate_topology_diagram.py` with the VLAN lab's
   Ruby sources. It found one real mistake already: `print01` was drawn as a Linux host, but it is

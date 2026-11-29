@@ -87,7 +87,7 @@ cd labs/security/active-directory/vlan-segmented
 vagrant up
 
 # Or use the interactive VLAN manager
-./scripts/vagrant-manager.sh
+python3 scripts/vagrant_manager.py
 
 # Verify all VMs are running
 vagrant status

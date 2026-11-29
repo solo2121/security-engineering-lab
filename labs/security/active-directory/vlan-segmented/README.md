@@ -570,13 +570,13 @@ delay on first run.
 
 ## Lab Manager
 
-Use the Python manager, not raw Vagrant commands or the older `vagrant-manager.sh`:
+Use the Python manager rather than raw Vagrant commands:
 
 ```bash
 python3 scripts/vagrant_manager.py
 ```
 
-**Why this one specifically:** `scripts/vagrant-manager.sh` predates `LAB_PROFILE` support and has no awareness of it — it will let you pick any of the 12 known VMs and then fail with `The machine '<name>' was not found configured for this Vagrant environment` for anything outside your active profile, the exact error this section used to cause. `scripts/vagrant_manager.py` reads the Vagrantfile's `PROFILES` table and `vagrant status` directly, so it knows which VMs actually exist right now.
+**Why this one specifically:** `scripts/vagrant_manager.py` reads the Vagrantfile's `PROFILES` table and `vagrant status` directly, so it only offers VMs that exist in your active `LAB_PROFILE` and never fails with `The machine '<name>' was not found configured for this Vagrant environment`.
 
 The manager provides:
 
