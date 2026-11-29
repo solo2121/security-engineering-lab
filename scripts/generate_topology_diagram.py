@@ -17,9 +17,9 @@ mirror of labs/security/active-directory/vlan-segmented/Vagrantfile's
 own VLAN_CONFIG hash and the static hosts entries it writes (search
 that file for "Lab VMs (VLAN IP scheme)"). If you change VLAN subnets,
 add/remove a VM, or move a VM to a different VLAN in the Vagrantfile,
-update the corresponding entry here in the same commit. A short
-diff-based staleness check may be added later; until then, this is a
-"kept in sync by convention" data source, not an enforced one.
+update the corresponding entry here in the same commit.
+tests/python/test_topology_diagram_sync.py compares this data with the Ruby
+sources (vagrant/network.rb and vagrant/vm_config.rb) and fails on drift.
 
 Usage:
     python3 scripts/generate_topology_diagram.py
@@ -73,7 +73,7 @@ LAB_VMS = {
     30: [
         ("llm01", "172.28.30.60", "linux"),
         ("linux01", "172.28.30.72", "linux"),
-        ("print01", "172.28.30.73", "linux"),
+        ("print01", "172.28.30.73", "windows"),
         ("cloud-pentest", "172.28.30.80", "linux"),
     ],
     40: [

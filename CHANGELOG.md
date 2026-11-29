@@ -144,6 +144,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Topology diagram is checked against the lab.** A new test compares the VLAN subnets and the VM
+  placement, IPs and operating systems in `scripts/generate_topology_diagram.py` with the VLAN lab's
+  Ruby sources. It found one real mistake already: `print01` was drawn as a Linux host, but it is
+  Windows Server 2019.
 - **Coverage now measures product code.** The old `--cov=.` run counted the test files, which read as
   83% while product code was at 68%. Scope and floor now live in `pyproject.toml`
   (`[tool.coverage.*]`), shared by CI, `make coverage` and local runs; new tests for the two new
