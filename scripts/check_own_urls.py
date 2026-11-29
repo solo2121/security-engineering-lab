@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Fail when the docs link to a release or release asset of this repo that does not exist.
 
+Covers `releases/download/<tag>/<file>`, `releases/latest/download/<file>` and
+`releases/tag/<tag>` links.
+
 The general markdown link check only reports, because third-party links rot for
 reasons that are not ours. Links to our own releases are different: if the
 README promises a recording and the release was never published, that is a real
@@ -20,7 +23,9 @@ import urllib.request
 from pathlib import Path
 
 REPO = "solo2121/security-engineering-lab"
-PATTERN = re.compile(r"https://github\.com/" + re.escape(REPO) + r"/releases/(?:download|tag)/[^\s)>\"'`]+")
+PATTERN = re.compile(
+    r"https://github\.com/" + re.escape(REPO) + r"/releases/(?:latest/download|download|tag)/[^\s)>\"'`]+"
+)
 SKIP_DIRS = {".git", "node_modules", ".venv", "venv"}
 USER_AGENT = "security-engineering-lab-link-check"
 

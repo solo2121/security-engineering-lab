@@ -15,10 +15,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   download the labs use; `scripts/check_box_availability.py` and the new `box-availability.yml`
   workflow ask Vagrant Cloud and the Rocky download server every Monday whether each one (and each
   required provider build, at the pinned version where there is one) still exists. A missing box fails
-  the run; a network error only warns. A test keeps the manifest in step with the Vagrantfiles.
+  the run; a network error only warns, unless every lookup fails (then the check itself is broken and the
+  run fails). A failing run opens or updates one tracking issue and closes it when the check passes again.
+  A test keeps the manifest in step with the Vagrantfiles.
 - **Blocking check of the repo's own release links.** `scripts/check_own_urls.py` runs in the
   doc-links CI job and fails on a 404 for any `releases/download` or `releases/tag` link to this repo.
-  Third-party link checking stays informational.
+  `releases/latest/download` links are covered too. Third-party link checking stays informational.
 
 - **`CITATION.cff` and a CodeQL badge.** GitHub now shows a "Cite this repository" entry, and the README shows the CodeQL status next to CI.
 - **CI boots the LLM lab container.** A new `llm-lab-docker` job validates `docker-compose.yml`

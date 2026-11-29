@@ -102,12 +102,16 @@ def test_main_exit_codes(tmp_path, monkeypatch):
 
 def test_strict_turns_network_errors_into_failures(tmp_path, monkeypatch):
     manifest = tmp_path / "m.json"
-    manifest.write_text(json.dumps({"boxes": [{"name": "a/b", "providers": ["libvirt"]}]}))
+    manifest.write_text(
+        json.dumps({"boxes": [{"name": "a/b", "providers": ["libvirt"]}, {"name": "c/d", "providers": ["libvirt"]}]})
+    )
 
-    def down(name):
-        raise OSError("down")
+    def flaky(name):
+        if name == "a/b":
+            raise OSError("down")
+        return _box("libvirt")
 
-    monkeypatch.setattr(cba, "fetch_box", down)
+    monkeypatch.setattr(cba, "fetch_box", flaky)
     assert cba.main(["--manifest", str(manifest)]) == 0
     assert cba.main(["--manifest", str(manifest), "--strict"]) == 1
 
@@ -193,3 +197,31 @@ def test_open_retries_then_raises_oserror(monkeypatch):
         assert len(calls) == 3
         return
     raise AssertionError("OSError expected")
+
+
+def test_all_lookups_failing_is_a_failure(tmp_path, monkeypatch):
+    manifest = tmp_path / "m.json"
+    manifest.write_text(
+        json.dumps({"boxes": [{"name": "a/b", "providers": ["libvirt"]}, {"name": "c/d", "providers": ["libvirt"]}]})
+    )
+
+    def down(name):
+        raise OSError("down")
+
+    monkeypatch.setattr(cba, "fetch_box", down)
+    assert cba.main(["--manifest", str(manifest)]) == 1
+
+
+def test_some_lookups_failing_only_warns(tmp_path, monkeypatch):
+    manifest = tmp_path / "m.json"
+    manifest.write_text(
+        json.dumps({"boxes": [{"name": "a/b", "providers": ["libvirt"]}, {"name": "c/d", "providers": ["libvirt"]}]})
+    )
+
+    def flaky(name):
+        if name == "a/b":
+            raise OSError("down")
+        return _box("libvirt")
+
+    monkeypatch.setattr(cba, "fetch_box", flaky)
+    assert cba.main(["--manifest", str(manifest)]) == 0

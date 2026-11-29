@@ -78,3 +78,8 @@ def test_status_of_maps_responses(monkeypatch):
 
     monkeypatch.setattr(cou.urllib.request, "urlopen", down)
     assert cou.status_of("https://x") is None
+
+
+def test_latest_download_links_are_checked(tmp_path):
+    (tmp_path / "a.md").write_text(f"[x]({BASE}/latest/download/devops1.webm)")
+    assert set(cou.find_urls(tmp_path)) == {f"{BASE}/latest/download/devops1.webm"}

@@ -9,7 +9,11 @@
 # in scripts/box_manifest.json is still there.
 #
 # A missing box or provider fails the run. A network error only warns, so a
-# bad hour at the registry does not raise a false alarm.
+# bad hour at the registry does not raise a false alarm; if every lookup fails
+# the check itself is broken and the run fails too.
+#
+# A failing run opens (or updates) one tracking issue, so a dead box cannot sit
+# unnoticed; when the check passes again the issue is closed.
 # =============================================================================
 
 name: Box availability
@@ -28,6 +32,9 @@ jobs:
     name: Check Vagrant boxes are still published
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -38,4 +45,41 @@ jobs:
           python-version: '3.12'
 
       - name: Check every box in the manifest
-        run: python3 scripts/check_box_availability.py
+        id: check
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 scripts/check_box_availability.py 2>&1 | tee box-report.txt
+
+      - name: Open, update or close the tracking issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          OUTCOME: ${{ steps.check.outcome }}
+        run: |
+          TITLE="Vagrant box availability check is failing"
+          NUM=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
+          if [ "$OUTCOME" = "failure" ]; then
+            {
+              echo "The weekly box availability check failed: $RUN_URL"
+              echo
+              echo "A box or provider build the labs depend on is gone, or the check could not run."
+              echo "See scripts/box_manifest.json and docs/development.md."
+              echo
+              echo '```'
+              cat box-report.txt
+              echo '```'
+            } > issue-body.md
+            if [ -n "$NUM" ]; then
+              gh issue edit "$NUM" --body-file issue-body.md
+            else
+              gh issue create --title "$TITLE" --body-file issue-body.md
+            fi
+          elif [ -n "$NUM" ]; then
+            gh issue close "$NUM" --comment "The check passes again: $RUN_URL"
+          fi
+
+      - name: Fail the run if the check failed
+        if: steps.check.outcome == 'failure'
+        run: exit 1

@@ -9,7 +9,8 @@ yanked, a provider build that was never published.
 
 Exit codes: 0 all good (warnings are possible), 1 a required box or provider
 is missing, 2 the manifest could not be read. A network error is reported as a
-warning, not a failure, unless --strict is given.
+warning, not a failure, unless --strict is given or every single lookup failed
+(then the check itself is broken and the run fails).
 """
 
 from __future__ import annotations
@@ -130,6 +131,10 @@ def main(argv: list[str] | None = None) -> int:
     unknown = [d for s, d in results if s == UNKNOWN]
     print(f"\n{len(results) - len(missing) - len(unknown)} ok, {len(missing)} missing, {len(unknown)} unknown")
     if missing or (args.strict and unknown):
+        return 1
+    if results and len(unknown) == len(results):
+        # Every lookup failed: the check itself is not working, so do not report a pass.
+        print("Every lookup failed; treating the run as a failure.", file=sys.stderr)
         return 1
     return 0
 
