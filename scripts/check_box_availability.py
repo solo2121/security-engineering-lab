@@ -61,15 +61,26 @@ def head(url: str) -> None:
     _open(url, method="HEAD")
 
 
+def _published(box: dict) -> list[dict]:
+    """Versions that can still be downloaded (revoked or unreleased ones cannot)."""
+    return [v for v in box.get("versions", []) if v.get("status", "active") == "active"]
+
+
 def providers_for(box: dict, version: str | None) -> set[str] | None:
-    """Provider names of the pinned version, or of the current one. None if the version is gone."""
+    """Provider names of the pinned version. None if that version is gone.
+
+    Without a pin Vagrant picks the newest version that has the provider it
+    was asked for, so every published version counts, not only the newest one.
+    """
     if version:
-        for item in box.get("versions", []):
+        for item in _published(box):
             if item.get("version") == version:
                 return {p["name"] for p in item.get("providers", [])}
         return None
-    current = box.get("current_version") or {}
-    return {p["name"] for p in current.get("providers", [])}
+    found: set[str] = set()
+    for item in _published(box) or [box.get("current_version") or {}]:
+        found |= {p["name"] for p in item.get("providers", [])}
+    return found
 
 
 def check_box(entry: dict, fetch: Callable[[str], dict] = fetch_box) -> tuple[str, str]:
@@ -83,10 +94,15 @@ def check_box(entry: dict, fetch: Callable[[str], dict] = fetch_box) -> tuple[st
     version = entry.get("version")
     found = providers_for(box, version)
     if found is None:
-        return MISSING, f"{name}: pinned version {version} is no longer published"
+        offered = [v["version"] for v in _published(box)][:3]
+        hint = f"; newest published: {', '.join(offered)}" if offered else ""
+        return MISSING, f"{name}: pinned version {version} is no longer published{hint}"
     missing = sorted(set(entry.get("providers", [])) - found)
     if missing:
-        return MISSING, f"{name}: no {', '.join(missing)} build (has: {', '.join(sorted(found)) or 'none'})"
+        return (
+            MISSING,
+            f"{name}: no {', '.join(missing)} build in any published version (has: {', '.join(sorted(found)) or 'none'})",
+        )
     note = ""
     optional = sorted(set(entry.get("optional_providers", [])) - found)
     if optional:

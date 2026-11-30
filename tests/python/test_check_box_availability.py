@@ -70,6 +70,29 @@ def test_pinned_version_is_checked_not_the_current_one():
     assert gone == cba.MISSING and "9.9" in detail
 
 
+def test_unpinned_box_counts_older_versions_with_the_provider():
+    # Vagrant installs the newest version that has the requested provider.
+    older = {"version": "0.9", "providers": [{"name": "libvirt"}]}
+    box = _box("virtualbox", version="2.0", extra_versions=[older])
+    status, _ = cba.check_box({"name": "a/b", "providers": ["libvirt", "virtualbox"]}, lambda n: box)
+    assert status == cba.OK
+
+
+def test_revoked_versions_do_not_count():
+    revoked = {"version": "0.9", "status": "revoked", "providers": [{"name": "libvirt"}]}
+    box = _box("virtualbox", version="2.0", extra_versions=[revoked])
+    status, _ = cba.check_box({"name": "a/b", "providers": ["libvirt"]}, lambda n: box)
+    assert status == cba.MISSING
+    status, _ = cba.check_box({"name": "a/b", "version": "0.9", "providers": ["libvirt"]}, lambda n: box)
+    assert status == cba.MISSING
+
+
+def test_gone_pin_lists_the_newest_published_versions():
+    box = _box("virtualbox", version="2.0", extra_versions=[{"version": "1.5", "providers": []}])
+    _, detail = cba.check_box({"name": "a/b", "version": "9.9", "providers": ["virtualbox"]}, lambda n: box)
+    assert "newest published: 2.0, 1.5" in detail
+
+
 def test_optional_provider_does_not_fail():
     entry = {"name": "a/b", "providers": ["virtualbox"], "optional_providers": ["libvirt"]}
     status, detail = cba.check_box(entry, lambda n: _box("virtualbox"))
