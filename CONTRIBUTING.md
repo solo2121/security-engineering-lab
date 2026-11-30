@@ -31,7 +31,7 @@ We appreciate your interest in helping improve this project.
   Use the [feature request template](https://github.com/solo2121/security-engineering-lab/issues/new?template=feature_request.md).
 
 - **Documentation Improvements**  
-  Open a regular issue with the `[Docs]` prefix in the title.
+  Use the [documentation request template](https://github.com/solo2121/security-engineering-lab/issues/new?template=documentation_request.md).
 
 ### Code Contributions
 
@@ -61,8 +61,8 @@ pip install -r requirements-dev.txt
 pre-commit install
 ```
 
-From then on, `shellcheck`, `flake8`, `detect-secrets`, and a markdown
-link checker run automatically on every `git commit`. To run everything
+From then on, `shellcheck`, `flake8` (informational), `detect-secrets`, a markdown
+link checker and the documentation-reference check run automatically on every `git commit`. To run everything
 manually against the whole repo:
 
 ```bash
@@ -75,7 +75,12 @@ You can still run the checks individually if you prefer:
 # Shell scripts
 shellcheck path/to/script.sh
 
-# Python scripts
+# Python: these block CI (make format, make typecheck)
+ruff check .
+black --check .          # run `black .` to fix formatting
+mypy tools/lib
+
+# Python style hints (informational)
 flake8 path/to/script.py
 
 # Vagrant syntax check
@@ -83,7 +88,7 @@ vagrant validate
 ```
 
 A `Makefile` at the repo root wraps these same commands for convenience
-(`make lint`, `make test`, `make validate`, `make security`, `make docs`).
+(`make lint`, `make format`, `make typecheck`, `make test`, `make validate`, `make security`, `make docs`).
 Run `make help` to see all available targets.
 
 ### Running the Test Suite
@@ -92,8 +97,8 @@ Run `make help` to see all available targets.
 # Python tests
 pytest tests/python/ -v
 
-# Python tests with coverage report
-pytest tests/python/ -v --cov=. --cov-report=term-missing
+# Python tests with a coverage report (product code only; the floor is set in pyproject.toml)
+make coverage
 
 # Bash tests (requires bats-core: sudo apt-get install -y bats)
 bats tests/bash/
@@ -129,8 +134,9 @@ These checks help catch issues before changes are submitted.
 
 ### Python Script Guidelines
 
-- Scripts must pass `flake8` (see `.github/workflows/ci.yml` and `Makefile` for the exact invocation and ignore list).
-- Use type hints where practical.
+- Code must be formatted with `black` and pass `ruff check`; both block CI. `mypy` also blocks on `tools/lib` (strict).
+- `flake8` is informational (see `.github/workflows/ci.yml` and `Makefile` for the exact invocation and ignore list).
+- Use type hints where practical; they are required in `tools/lib`.
 - Include a module-level docstring that explains the purpose, usage, and author.
 
 ### Naming Conventions
@@ -150,7 +156,7 @@ These checks help catch issues before changes are submitted.
 
 ### PR Checklist
 
-- [ ] All scripts pass linting (`shellcheck` for Bash, `flake8` for Python).
+- [ ] All scripts pass linting (`shellcheck` for Bash; `make format typecheck` for Python).
 - [ ] Changes were tested locally in a VM or lab environment.
 - [ ] Documentation was updated to reflect the changes, including `docs/project/learning-path.md` if the onboarding flow or lab order changed.
 - [ ] `CHANGELOG.md` was updated under `[Unreleased]`.

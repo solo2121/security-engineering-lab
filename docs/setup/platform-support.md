@@ -58,7 +58,7 @@ See the [Installation Guide](installation.md) for provider-specific setup instru
 - **Linux host:** Required for KVM/QEMU with libvirt full-lab workflows
 - **Tested Linux distributions:** Ubuntu 22.04 LTS, Ubuntu 24.04 LTS, and Debian 12 (see [SECURITY.md](../../SECURITY.md)). Fedora/RHEL-family install steps are documented in the Installation Guide but are not listed among the tested distributions
 - **Linux, macOS, or Windows host:** Supported with VirtualBox on compatible Intel/AMD x86_64 hardware
-- **CPU architecture:** Existing Windows Server and most current Vagrant box workflows require Intel/AMD x86_64 compatibility
+- **CPU architecture:** Existing Windows Server and most current Vagrant box workflows require Intel/AMD x86_64 compatibility. The Rocky Linux 10 and AlmaLinux 10 guests in the DevOps lab need a CPU with x86-64-v3 support (see [Known limitations](../known-limitations.md))
 - **Hardware virtualization:** Intel VT-x or AMD-V enabled in BIOS/UEFI where applicable
 - **Vagrant:** A currently supported Vagrant release compatible with the selected provider
 - **Virtualization provider:** KVM/QEMU with libvirt, or a supported VirtualBox release

@@ -219,6 +219,8 @@ Provider troubleshooting table](../../security/active-directory/base/README.md#v
 ./scripts/check-prerequisites.sh
 ```
 
+`vagrant up` also runs `labs/infrastructure/devops-linux-lab/scripts/pre-flight-host-check.sh` for you before it creates any VM. It checks that `virsh` (libvirt) or `VBoxManage` (VirtualBox) is installed, warns about VirtualBox older than 6, and stops with a clear message if the tool is missing.
+
 ### Set Harbor password before starting
 
 ```bash
@@ -434,10 +436,10 @@ Practice topics: LVM, SELinux, networking, systemd, users and permissions, packa
 ```bash
 ROCKY_BOX=rockylinux/10 vagrant up rocky-lab        # Vagrant Cloud box instead of the direct image
 ALMA_BOX=almalinux/10-x86_64_v2 vagrant up alma-lab # for older CPUs
-ALMA_BOX=almalinux/9 ROCKY_BOX=bento/rockylinux-9.6 vagrant up alma-lab rocky-lab
+ALMA_BOX=almalinux/9 ROCKY_BOX=bento/rockylinux-9.6 vagrant up alma-lab rocky-lab   # release 9 boxes, for hosts that cannot run release 10
 ```
 
-`rocky-lab` downloads the official image directly (about 400 MB, one file per provider) because the `rockylinux/10` entry on Vagrant Cloud pointed to a deleted libvirt image and `bento/rockylinux-10.1` has no libvirt build. Vagrant stores it as the box `rocky10`. These boxes have not been booted on every provider yet.
+`rocky-lab` downloads the official image directly (about 400 MB, one file per provider) because the `rockylinux/10` entry on Vagrant Cloud pointed to a deleted libvirt image and `bento/rockylinux-10.1` has no libvirt build. Vagrant stores it as the box `rocky10`. Both labs were boot-tested on libvirt and VirtualBox.
 
 ---
 

@@ -12,6 +12,8 @@ authors:
     given-names: "Miguel A."
     alias: solo2121
 repository-code: "https://github.com/solo2121/security-engineering-lab"
+version: 2.0.0
+date-released: 2026-11-29
 license: MIT
 keywords:
   - security engineering

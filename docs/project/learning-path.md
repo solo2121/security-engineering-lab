@@ -10,7 +10,7 @@ and which docs to read at each step. Full reference material lives in the
 Before deploying anything, read [`installation.md`](../setup/installation.md) and
 run [`scripts/check-prerequisites.sh`](../../scripts/check-prerequisites.sh) to
 confirm your host has the CPU, RAM, and virtualization support each lab
-needs. All three labs are Linux-host-only (KVM/libvirt) — see
+needs. KVM/libvirt on Linux is the primary provider and VirtualBox is maintained for Intel/AMD x86_64 hosts; Apple Silicon is not supported — see
 [Known Limitations](../../README.md#known-limitations) before you start.
 
 Worth five minutes before you deploy anything: [`architecture/threat-model.md`](../architecture/threat-model.md) explains *why* each lab is vulnerable the way it is — the assumed attacker, starting access, and goal per lab — rather than leaving you to infer it from the Vagrantfiles.

@@ -243,3 +243,5 @@ The complete list is in [Known limitations](./docs/known-limitations.md).
 ## License
 
 Released under the [MIT License](./LICENSE). Copyright © 2023–2026 Miguel A. Carlo.
+
+To cite this project, use the "Cite this repository" button on GitHub or [`CITATION.cff`](./CITATION.cff).

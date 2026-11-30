@@ -18,5 +18,6 @@
 
 ## Dependencies and validation
 
-- Third-party Vagrant boxes may change independently.
+- Third-party Vagrant boxes may change independently. A weekly job (`box-availability.yml`) checks that every box the labs use is still published and opens an issue if one disappears; it cannot tell you whether a box still provisions correctly.
+- Rocky Linux 10 and AlmaLinux 10 (the `rocky-lab` and `alma-lab` guests in the DevOps lab) need a CPU with x86-64-v3 support. On older hosts use `ALMA_BOX=almalinux/10-x86_64_v2` for AlmaLinux; Rocky publishes no v2 image.
 - CI validates repository quality and selected provider workflows but does not fully deploy every environment on every push. The one exception is the LLM lab container, which CI builds, boots with the compose hardening and smoke-tests on every push. No VM is booted in CI.

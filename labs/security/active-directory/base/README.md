@@ -254,6 +254,8 @@ The lab includes a Python-based automation framework that runs attack modules in
 pip install -r labs/security/requirements.txt
 ```
 
+On a Debian-based attacker host (such as the Kali VM), `scripts/install-dependencies.sh` installs the Python requirements and the system tools the exercises use (nmap, Impacket, BloodHound.py, Certipy, kerbrute and others). It stops at the first failure.
+
 ### Usage
 
 ```bash

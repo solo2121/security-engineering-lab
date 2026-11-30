@@ -8,7 +8,7 @@
 # Requires: pip install -r requirements-dev.txt
 # =============================================================================
 
-.PHONY: help lint test validate validate-virtualbox validate-repo security docs docs-refs coverage prereq format typecheck
+.PHONY: help lint test validate validate-virtualbox validate-repo security docs docs-refs coverage prereq format typecheck box-check own-urls
 
 help:
 	@echo "Available targets:"
@@ -24,6 +24,8 @@ help:
 	@echo "  make docs          - markdown link check across the repo"
 	@echo "  make docs-refs     - catch dangling filenames in doc index bullets/tables (scripts/check_doc_references.py)"
 	@echo "  make prereq        - run scripts/check-prerequisites.sh"
+	@echo "  make box-check     - check every Vagrant box in scripts/box_manifest.json is still published (network)"
+	@echo "  make own-urls      - check links to this repo's own releases resolve (network)"
 
 lint:
 	@echo "==> shellcheck (warnings and errors)"
@@ -95,3 +97,9 @@ docs-refs:
 
 prereq:
 	./scripts/check-prerequisites.sh
+
+box-check:
+	@python3 scripts/check_box_availability.py
+
+own-urls:
+	@python3 scripts/check_own_urls.py

@@ -49,12 +49,9 @@ exposing VT-x/AMD-V to the guest.
   lighter-weight local setup.
 - There are no standalone Kubernetes manifest files checked into this
   repository outside that lab's provisioning scripts.
-- **Documentation drift (fixed in this pass):** `labs/infrastructure/devops-linux-lab/docs/k8s-setup.md`
-  previously described an older `kubeadm` + Calico setup
-  (`k8s-cp`/`k8s-w1`/`k8s-w2` hostnames) that no longer matched the
-  current K3s-based architecture described in that lab's `README.md`.
-  It has been rewritten to document the actual K3s setup and is now
-  linked from [`docs/README.md`](README.md)'s index.
+- `labs/infrastructure/devops-linux-lab/docs/k8s-setup.md` documents the
+  actual K3s setup; the lab's `README.md` has the authoritative version
+  table.
 
 ## Required external security tools
 

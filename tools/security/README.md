@@ -18,6 +18,26 @@ Use these tools only on systems and lab networks you own or are explicitly autho
 
 ---
 
+## Tool Reference
+
+The descriptions come from the script headers and function names. Check each script before execution.
+
+| Script | What it does |
+|--------|--------------|
+| [`audit/cisco-switch-audit.py`](audit/cisco-switch-audit.py) | Scans for Cisco switches, tests SSH and Telnet credentials, and writes a report |
+| [`exploitation/exploit.py`](exploitation/exploit.py) | Menu-driven helper for payload generation and testing (SQLi, XSS, directory bruteforce, SSRF). Asks for an authorization acknowledgement at startup |
+| [`network/firewall-scan.sh`](network/firewall-scan.sh) | Runs several Nmap techniques (SYN, ACK, FIN, NULL, Xmas, Window, service and OS detection, evasion attempts) to map open ports and firewall rules |
+| [`network/scapy-port-scan.py`](network/scapy-port-scan.py) | Scapy port scanner with SYN, connect, FIN, Xmas, NULL and UDP scans and evasion options (decoys, fragmentation, source port, timing) |
+| [`network/tcpdump-wrapper.py`](network/tcpdump-wrapper.py) | Interactive `tcpdump` wrapper: choose the interface, filters, packet count and save location |
+| [`network/ettercap-menu.py`](network/ettercap-menu.py) | Interactive menu for Ettercap (discovery, ARP poisoning, capture and protocol analysis) with safety checks |
+| [`reconnaissance/port-scanner.py`](reconnaissance/port-scanner.py) | Async TCP connect scanner with banner grabbing, service identification and JSON output. `--syn` and `--udp` fall back to TCP connect and say so |
+| [`reconnaissance/nmap-menu.py`](reconnaissance/nmap-menu.py) | Interactive Nmap menu with target validation, decoy and spoof options, and firewall-evasion, complete and custom scans |
+| [`reconnaissance/enum4linux-menu.py`](reconnaissance/enum4linux-menu.py) | Interactive wrapper for `enum4linux` SMB enumeration |
+| [`reconnaissance/amass-scan.sh`](reconnaissance/amass-scan.sh) | Automates OWASP Amass domain enumeration with several scan types |
+| [`wireless/evil-twin.py`](wireless/evil-twin.py) | Example evil-twin helper with explicit subprocess cleanup, for authorized wireless labs |
+
+---
+
 ## Portfolio Highlights
 
 - Python and Bash tooling for practical security operations.

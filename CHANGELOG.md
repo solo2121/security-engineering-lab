@@ -21,6 +21,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Documentation audit.** `scripts/README.md` now covers the box availability check, the box manifest, the
+  own-release link check and the topology generator, and `make box-check` and `make own-urls` wrap the two
+  network checks. `tests/README.md` lists what each Python test file protects. `CONTRIBUTING.md` names the
+  checks that actually block CI (`black`, `ruff`, `mypy` on `tools/lib`) and links the documentation request
+  template. `release-process.md` records that the two historical markers were deleted and `v2.0.0` and `media-v1`
+  exist, and adds the new checks and `CITATION.cff` to the release checklist. `CITATION.cff` has `version` and
+  `date-released`, and the README points to it. The learning path no longer says the labs are libvirt-only.
+  The known-limitations and platform-support docs state the x86-64-v3 CPU requirement of the Rocky and Alma 10
+  guests and the weekly box check. The DevOps lab README says Rocky and Alma 10 were boot-tested on both
+  providers.
 - **Two detection entries corrected.** Pass-the-Hash from Kali shows as a Type 3 NTLM logon (Type 9 is the
   Windows-side Mimikatz case), and a silver ticket leaves no service ticket request on the DC at all, so the rule
   now looks for a Kerberos logon on the service host with no matching 4769.

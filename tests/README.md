@@ -8,10 +8,27 @@ locally before committing.
 
 ```
 tests/
-├── python/                              # pytest unit tests for Python tooling
+├── python/                              # pytest unit tests for Python tooling, repository checks and lab layout
 ├── bash/                                # bats unit tests for Bash scripts
 └── test_windows_hardening_advanced.py   # static checks for the windows-hardening advanced controls
 ```
+
+The LLM lab has its own suite in
+[`labs/security/active-directory/base/llm-lab/tests/`](../labs/security/active-directory/base/llm-lab/tests/),
+which CI runs separately.
+
+### What the Python test files cover
+
+| Files in `tests/python/` | What they protect |
+|---|---|
+| `test_lib_banner_and_logging.py`, `test_lib_cli.py`, `test_lib_subprocess.py`, `test_lib_validators.py` | The shared `tools/lib` modules (CLI scaffolding, logging, banners, subprocess, validators) |
+| `test_port_scanner.py`, `test_tcpdump_wrapper.py`, `test_exploit_guard.py` | The pure logic of the security tools and the exploit script's authorization guard |
+| `test_validate_lab.py`, `test_check_doc_references.py` | The repository health check and the dangling-reference checker |
+| `test_check_box_availability.py` | The Vagrant box availability check, and that `scripts/box_manifest.json` matches the boxes the labs really use |
+| `test_check_own_urls.py` | The check for dead links to this repository's own releases |
+| `test_base_lab_vagrant_layout.py`, `test_devops_lab_vagrant_layout.py`, `test_vlan_lab_vagrant_layout.py`, `test_hardening_lab_vagrant_layout.py` | That each lab's Vagrantfile loads every file under its `vagrant/` directory, in a valid order |
+| `test_topology_diagram_sync.py` | That the topology diagram data matches the VLAN lab's Ruby files |
+| `test_detection_map.py` | That every link in the attack guides' Detection Map resolves |
 
 ## Running the Python tests
 
@@ -19,6 +36,9 @@ tests/
 pip install -r requirements-dev.txt
 pytest tests/python/ -v
 pytest tests/test_windows_hardening_advanced.py -v
+
+# With coverage (product code only; the scope and floor are set in pyproject.toml)
+make coverage
 ```
 
 ## Running the Bash tests

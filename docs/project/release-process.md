@@ -42,9 +42,12 @@ Lab revisions are not used as tag names.
 
 - `v1.1` is an annotated tag from 2026-01-23 that predates this document. It
   is kept as is.
-- `portfolio-start` and `pre-cleanup-2026-06-14` are lightweight historical
-  markers, not releases. They are kept as is.
-- Published tags are never moved or deleted.
+- `v2.0.0` is the first release made under this process (2026-11-29).
+- `media-v1` hosts the demo recordings only; see "Media-only releases" below.
+- The lightweight markers `portfolio-start` and `pre-cleanup-2026-06-14` were
+  not releases. They were deleted before `v2.0.0`; no release tag has been
+  deleted.
+- Published release tags are never moved or deleted.
 
 ## Release gates
 
@@ -64,14 +67,19 @@ Complete every item against the exact commit that will be tagged.
 
 - [ ] The commit is on `main` and the change has been merged.
 - [ ] CI is green on that commit.
-- [ ] `make lint`, `make test`, `make validate`, `make security`, and
-      `make docs-refs` pass locally.
+- [ ] `make lint`, `make format`, `make typecheck`, `make test`,
+      `make validate`, `make security`, and `make docs-refs` pass locally.
+- [ ] `make box-check` and `make own-urls` pass (they need network access):
+      every Vagrant box the labs use is still published, and the release
+      links in the docs resolve. Publish any `media-vN` release the README
+      links to before tagging.
 - [ ] `./scripts/check-prerequisites.sh --all` passes on the validation host.
 - [ ] Each lab included in the release has been deployed from a clean clone on
       the primary provider, with host, provider, and Vagrant versions
       recorded.
 - [ ] `CHANGELOG.md` has a dated section for the release and `[Unreleased]`
       contains only changes made after it.
+- [ ] `CITATION.cff` has the release's `version` and `date-released`.
 - [ ] README, lab READMEs, and the roadmap agree on supported hosts,
       providers, and lab status.
 - [ ] No real credentials, keys, or host-specific data are present. The
