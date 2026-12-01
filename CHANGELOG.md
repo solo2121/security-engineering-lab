@@ -138,7 +138,7 @@ Repository release `v2.0.0`. Lab revisions in this release, from each lab's Vagr
   additionally attempts Credential Guard/VBS on `win-member`, but only after
   a preflight (member server, UEFI, Secure Boot, nested virtualization) and
   it reports `SKIP` or `FAIL` instead of claiming protection it cannot
-  verify. Off by default, so existing behaviour is unchanged. Experimental:
+  verify. Off by default, so existing behavior is unchanged. Experimental:
   statically validated only. See
   `labs/security/windows-hardening/docs/advanced-controls.md`.
 - **`KALI_BOX` / `KALI_BOX_VERSION` environment variables for
@@ -205,7 +205,7 @@ Repository release `v2.0.0`. Lab revisions in this release, from each lab's Vagr
   `vagrant_manager.py`). The AD base attack guide says "unreleased", like its Vagrantfile. The workflows
   guide now says its example scripts are illustrative, uses the real `pre-commit` setup instead of a
   `scripts/pre-commit.sh` that does not exist, and has working links to the setup and architecture docs
-  and the licence.
+  and the license.
 - **Topology diagram is checked against the lab.** A new test compares the VLAN subnets and the VM
   placement, IPs and operating systems in `scripts/generate_topology_diagram.py` with the VLAN lab's
   Ruby sources. It found one real mistake already: `print01` was drawn as a Linux host, but it is

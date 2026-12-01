@@ -64,7 +64,7 @@ ls /usr/share/hashcat/rules/
 # best64.rule       — 64 best transformations, fast
 # d3ad0ne.rule      — large rule set, comprehensive
 # dive.rule         — very large, slowest but thorough
-# OneRuleToRuleThemAll.rule — community favourite, very effective
+# OneRuleToRuleThemAll.rule — community favorite, very effective
 # T0XlC.rule        — good for corporate password patterns
 ```
 

@@ -36,7 +36,7 @@ Built with Vagrant, Ansible, Bash and Python. Checked by CI on every push.
 | If you want to... | Start here | Guest VMs |
 |---|---|---|
 | Learn core Active Directory attack paths and how to validate defenses | [Active Directory Security Lab](./labs/security/active-directory/base/) | 6 by default, up to 11 |
-| Practise lateral movement across VLANs, routing controls and trust boundaries | [Segmented Active Directory Lab](./labs/security/active-directory/vlan-segmented/) | 3 to 7 by default, up to 12 |
+| Practice lateral movement across VLANs, routing controls and trust boundaries | [Segmented Active Directory Lab](./labs/security/active-directory/vlan-segmented/) | 3 to 7 by default, up to 12 |
 | Attack and defend an LLM application (OWASP Top 10 for LLM Applications, 2026) | [LLM lab](./labs/security/active-directory/base/llm-lab/README.md), part of the AD lab | 1 extra VM (`llm01`) |
 | Build Kubernetes, GitOps, observability and runtime-security skills | [DevOps/DevSecOps Platform Lab](./labs/infrastructure/devops-linux-lab/) | 2 by default, up to 12 |
 | Study Windows hardening controls mapped to the attacks above | [Windows Server Hardening Lab](./labs/security/windows-hardening/) (experimental) | 1 or 2 |
