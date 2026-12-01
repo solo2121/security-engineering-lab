@@ -53,17 +53,18 @@ fix command.
 Actual requirements depend on which lab you deploy, how many VMs you start
 simultaneously, and which profile (where supported) you select. The figures
 below are pulled directly from each lab's own documentation and Vagrantfile,
-not estimated:
+not estimated. *Allocated* RAM is the sum of the VM memory settings; *suggested host RAM* adds headroom for the host OS and the provider. The
+[resource planning table](../../README.md#resource-planning-and-profiles) in the root README is the reference for every profile.
 
-| Lab | Minimum tested | Recommended (full lab) | Disk |
+| Lab | Default profile: suggested host RAM | `full` profile: suggested host RAM | Free disk |
 |---|---|---|---|
-| AD Pentest Lab (`labs/security/active-directory/base`) | ~20 GiB RAM for the documented 6-VM startup subset | 32 GB+ RAM for all 11 VMs (~29.5 GiB allocated) | 40 GiB+ for a single-lab subset |
-| AD Pentest VLAN Lab (`labs/security/active-directory/vlan-segmented`) | 8 GB+ RAM (`minimal` profile, ~10 GB allocated) | 32 GB+ RAM (`full` profile, all 12 VMs, ~36 GB allocated) | 80 GB+ |
-| DevOps/DevSecOps Lab (`labs/infrastructure/devops-linux-lab`) | ~10 GiB RAM (`minimal` profile) | ~30 GiB RAM (`full` profile, every VM) | 40 GiB+ for a single-lab subset |
+| AD Pentest Lab (`labs/security/active-directory/base`) | `ad`: 24 GB+ (~19 GiB allocated) | 40 GB+ (all 11 VMs, ~29.5 GiB allocated) | 200 GB+ |
+| AD Pentest VLAN Lab (`labs/security/active-directory/vlan-segmented`) | Chosen from host RAM; `minimal`: 16 GB (~10 GiB allocated) | 48 GB+ (all 12 VMs, ~35.5 GiB allocated) | 80 GB+ |
+| DevOps/DevSecOps Lab (`labs/infrastructure/devops-linux-lab`) | `minimal`: 16 GB (~10 GiB allocated) | 48 GB+ (every VM, ~34 GiB allocated) | 200 GB+ |
 
 - **CPU**: hardware virtualization (VT-x/AMD-V) must be enabled in BIOS/UEFI regardless of lab or profile.
 - **Run one lab at a time** on a resource-constrained host — each lab uses its own private network, but they still compete for the same host CPU/RAM/disk.
-- **Disk, combined**: budget 100 GiB+ if you plan to run full profiles or keep more than one lab's VMs on disk at the same time, even if not running concurrently.
+- **Disk, combined**: the figures above are per lab. If you keep more than one lab's VMs on disk at the same time, even if they are not running concurrently, add the figures together.
 - The DevOps/DevSecOps Lab and the AD Pentest VLAN Lab both support a `LAB_PROFILE` environment variable (e.g. `LAB_PROFILE=minimal vagrant up`) to start a reduced VM subset instead of the full lab.
 
 For the full VM-by-VM memory breakdown, every profile's VM list, and other

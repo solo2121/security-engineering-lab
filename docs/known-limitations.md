@@ -2,7 +2,7 @@
 
 ## Platform and resources
 
-- Full-profile deployments may require 32 GB or more host RAM and approximately 200 GB or more free disk space, depending on the selected lab, provider, and deployment profile.
+- Full-profile deployments need about 40 GB (Active Directory) to 48 GB (Segmented AD, DevOps/DevSecOps) of suggested host RAM and 80 GB to 200 GB or more of free disk, depending on the lab. See [Resource planning and profiles](../README.md#resource-planning-and-profiles) for the per-profile figures.
 - KVM/QEMU with libvirt requires a compatible Linux host.
 - VirtualBox support targets compatible Intel/AMD x86_64 hosts.
 - Apple Silicon / ARM64 hosts have no currently supported deployment path.

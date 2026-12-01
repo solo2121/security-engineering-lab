@@ -90,7 +90,7 @@ These credentials are intentionally weak and reused across services for training
 | svc_caadmin    | CaAdminP@ss1    | Service account | CA administration                |
 | svc_sql        | SqlSvcPass123!  | Service account | SQL Server abuse                 |
 
-See each lab’s `docs/lab-credentials.md` for the full credential reference and role descriptions.
+See `docs/lab-credentials.md` in the AD base lab and the Windows Hardening lab, and the [Credentials Reference](active-directory/vlan-segmented/docs/attack-guide.md#credentials-reference) section of the VLAN lab's attack guide, for the full credential reference and role descriptions.
 
 ---
 
@@ -140,7 +140,8 @@ See [`active-directory/vlan-segmented/README.md`](active-directory/vlan-segmente
 
 - **`README.md`** – Lab overview, VLAN topology, setup guide.
 - **`docs/attack-guide.md`** – VLAN-specific attack paths and scenarios.
-- **`docs/lab-credentials.md`** – Credentials for the VLAN environment.
+- **`docs/networking.md`**, **`docs/requirements.md`**, **`docs/troubleshooting.md`** – VLAN design, host requirements and common fixes.
+- **Credentials** – Listed in the [Credentials Reference](active-directory/vlan-segmented/docs/attack-guide.md#credentials-reference) section of `docs/attack-guide.md`. This lab has no separate `lab-credentials.md`.
 - **`Vagrantfile`** – Lab definition with VLAN configuration (v2.1.6), unified for both KVM/libvirt and VirtualBox (select with `--provider`).
 - **`vagrant/`** – The lab code the `Vagrantfile` loads (domain, profiles, VM table, VLAN network, provider and guest helpers, one file per VM).
 - **`provision/`** – The scripts each VM runs (OPNsense, Windows, Linux), kept as reviewable files.

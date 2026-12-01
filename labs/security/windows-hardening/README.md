@@ -13,6 +13,16 @@ AD pentest lab's intentional misconfigurations. Where the AD pentest lab
 teaches you to find and exploit weaknesses, this lab teaches you to
 recognize and apply the corresponding fixes — then verify they hold.
 
+> [!WARNING]
+> **Isolated, authorized use only.** This lab deploys a Windows Server domain
+> controller with publicly documented training credentials (see
+> [Credentials](#credentials)). Run it only on a host and network you own or
+> are authorized to use, never on a production, corporate or shared network,
+> and never reuse these credentials elsewhere. The baseline is
+> CIS-benchmark-inspired, not a certified configuration. Do not commit secrets,
+> keys or host-specific details. See
+> [Security & Authorized Use Scope](../../../docs/security-scope.md).
+
 ---
 
 ## Table of Contents

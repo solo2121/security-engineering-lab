@@ -88,7 +88,7 @@ vagrant validate
 ```
 
 A `Makefile` at the repo root wraps these same commands for convenience
-(`make lint`, `make format`, `make typecheck`, `make test`, `make validate`, `make security`, `make docs`).
+(`make lint`, `make format`, `make typecheck`, `make test`, `make coverage`, `make validate`, `make validate-virtualbox`, `make validate-repo`, `make security`, `make docs`, `make docs-refs`, `make prereq`, `make box-check`, `make own-urls`).
 Run `make help` to see all available targets.
 
 ### Running the Test Suite

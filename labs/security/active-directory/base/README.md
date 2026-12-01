@@ -928,7 +928,7 @@ vagrant box add peru/windows-server-2022-standard
 
 | Component | Minimum | Recommended | Optimal |
 |-----------|---------|-------------|---------|
-| RAM | 16GB | 32GB | 64GB |
+| RAM | 16GB (`minimal`) | 24GB+ (`ad`, default) to 40GB+ (`full`) | 64GB |
 | CPU | 4 cores | 8 cores | 16+ cores |
 | Storage | 200GB | 400GB | 1TB (SSD) |
 | Network | Gigabit | 10GbE | 10GbE |

@@ -26,17 +26,26 @@ A full enterprise-grade cloud-native lab built with Vagrant and KVM/libvirt. Des
 - Added an integrated **CI/CD server** (`cicd-server`) running Gitea, Jenkins, SonarQube, HashiCorp Vault, and OWASP ZAP for a complete DevSecOps pipeline.
 - Provisioned the CI/CD environment with a sample Jenkins pipeline (`DevSecOps-Pipeline.groovy`) and a sample Flask application, both wired to Harbor, Gitleaks, and Trivy.
 - Added Gitleaks and Trivy CLI tools on `cicd-server` for automated secret and container image scanning.
-- Added port forwarding for Gitea (3000), Jenkins (8080), Jenkins agent (50000), SonarQube (9000), Vault (8200), and ZAP (8090).
+- Added port forwarding for Gitea (3000), Jenkins (host port 18080), Jenkins agent (50000), SonarQube (9000), Vault (8200), and ZAP (8090).
 - `cicd-server` is included in the `full` lab profile, or can be started independently with `START_VMS=cicd-server` without affecting the rest of the lab.
 - Existing K3s, Harbor, Argo CD, and lab infrastructure are unaffected.
 
-> **Known issue — host port 8080 conflict:** `devops-1` forwards its Ingress
-> NGINX HTTP endpoint (guest `80`) to host port `8080`, and Jenkins on
-> `cicd-server` also forwards to host port `8080`. Running both VMs together
-> (e.g. `LAB_PROFILE=full`) will fail with a Vagrant port-collision error.
-> Until this is fixed upstream, avoid starting both at once, or edit the
-> `JENKINS_PORT` constant in [`vagrant/versions.rb`](vagrant/versions.rb) to a free host
-> port (e.g. `18080`) before running `vagrant up`.
+> **Host ports:** `devops-1` forwards its Ingress NGINX HTTP endpoint (guest
+> `80`) to host port `8080`. Jenkins listens on guest port `8080` and is
+> forwarded to host port `18080` (`JENKINS_HOST_PORT` in
+> [`vagrant/versions.rb`](vagrant/versions.rb)), so the two do not collide
+> under `LAB_PROFILE=full`.
+
+> [!WARNING]
+> **Isolated, authorized use only.** This lab deliberately includes vulnerable
+> deployments, weak or default credentials (for example `admin` / `admin` on
+> SonarQube and a dev-mode Vault root token) and a Terraform state file with
+> exposed secrets. Run it only on a host and network you own or are explicitly
+> authorized to use, never on a production, corporate or shared network. Every
+> forwarded port is bound to `127.0.0.1`; do not change `host_ip` to `0.0.0.0`,
+> which would expose these services to your network. Do not commit credentials,
+> tokens or host-specific details. See
+> [Security & Authorized Use Scope](../../../docs/security-scope.md).
 
 ---
 
@@ -335,7 +344,7 @@ Groups available from the menu:
 | Prometheus | kubectl port-forward | — |
 | K3s API | `https://MASTER_IP:16443` | kubeconfig at `/vagrant/kubeconfig.yaml` |
 | Gitea | `http://localhost:3000` | Set on first visit |
-| Jenkins | `http://localhost:8080` | See "Jenkins Initial Admin Password" below |
+| Jenkins | `http://localhost:18080` | See "Jenkins Initial Admin Password" below |
 | SonarQube | `http://localhost:9000` | admin / admin |
 | Vault | `http://localhost:8200` | token: `root` (dev mode) |
 | OWASP ZAP | `http://localhost:8090` | — |
@@ -518,7 +527,7 @@ vagrant destroy -f
 | Out of memory | Use `LAB_PROFILE=minimal` or `START_VMS=` to deploy only needed VMs. |
 | CI/CD service unreachable | SSH into `cicd-server` and check `docker ps`; restart with `docker restart <service>`. |
 | Jenkins password unknown | Run `docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword` from inside `cicd-server`. |
-| Port 8080 already in use | `devops-1` (Ingress) and `cicd-server` (Jenkins) both default to host port 8080. Don't start both at once, or change `JENKINS_PORT` in `vagrant/versions.rb`. |
+| Host port already in use | `vagrant up` reports a collision when another host process holds a forwarded port. Stop that process, or change the host-side port in `vagrant/versions.rb` (for Jenkins, `JENKINS_HOST_PORT`; leave `JENKINS_PORT` alone, it is the guest port). |
 
 ---
 

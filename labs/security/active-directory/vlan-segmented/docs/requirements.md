@@ -104,10 +104,9 @@ The lab scripts attempt to detect the active network stack, but they assume stan
 
 ## Disk Space and Resources
 
-Recommended minimums:
+Host sizing depends on the profile (see [VM Profiles](../README.md#vm-profiles)):
 
-- RAM: 16 GB.
-- Recommended RAM: 32 GB.
+- RAM: the preflight check warns below 8 GB (`minimal`) to 32 GB (`full`). Suggested host RAM is 16 GB (`minimal`) to 48 GB (`full`).
 - Disk space: 80 GB or more available.
 
 ---

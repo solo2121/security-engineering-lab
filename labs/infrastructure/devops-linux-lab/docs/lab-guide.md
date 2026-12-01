@@ -82,7 +82,7 @@ IPs are based on the libvirt network. The actual `MASTER_IP` is printed at `vagr
 | Grafana | `https://MASTER_IP:<auto-port>` | `admin` / `admin` |
 | k3s API | `https://MASTER_IP:16443` | kubeconfig at `/vagrant/kubeconfig.yaml` |
 | Gitea | `http://localhost:3000` | Set on first visit |
-| Jenkins | `http://localhost:8080` | See section 17 for the initial admin password |
+| Jenkins | `http://localhost:18080` | See section 17 for the initial admin password |
 | SonarQube | `http://localhost:9000` | `admin` / `admin` |
 | Vault | `http://localhost:8200` | token: `root` (dev mode) |
 | OWASP ZAP | `http://localhost:8090` | — |
@@ -1535,9 +1535,9 @@ START_VMS=cicd-server vagrant up
 LAB_PROFILE=full vagrant up
 ```
 
-> Note: `devops-1`'s Ingress endpoint and Jenkins on `cicd-server` both
-> default to host port 8080. Don't run both VMs at once until this is
-> resolved, or edit `JENKINS_PORT` in `vagrant/versions.rb`.
+> Note: `devops-1`'s Ingress endpoint uses host port 8080 and Jenkins on
+> `cicd-server` uses host port 18080 (`JENKINS_HOST_PORT` in
+> `vagrant/versions.rb`), so both VMs can run together.
 
 ### Get the Jenkins Admin Password
 

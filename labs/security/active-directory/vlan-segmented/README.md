@@ -647,13 +647,15 @@ A profile can also be manually selected with:
 LAB_PROFILE=<profile> vagrant up
 ```
 
-| Profile | Included VMs | Recommended Host RAM | Approximate Allocated VM RAM |
-|---|---|---|---|
-| minimal | opnsense, DC01, kali | 8 GB+ | ~10 GB |
-| ad | opnsense, DC01, kali, WIN10, CA01-ESC, DB01, linux01 | 16 GB+ | ~21 GB |
-| cloud | opnsense, DC01, kali, cloud-pentest | 12 GB+ | ~12 GB |
-| llm | opnsense, DC01, kali, llm01 | 24 GB+ | ~18 GB |
-| full | All 12 VMs | 32 GB+ | ~36 GB |
+| Profile | Included VMs | Guest RAM allocated | Minimum host RAM | Suggested host RAM |
+|---|---|---:|---:|---:|
+| minimal | opnsense, DC01, kali | ~10 GB | 8 GB | 16 GB |
+| ad | opnsense, DC01, kali, WIN10, CA01-ESC, DB01, linux01 | ~21 GB | 16 GB | 32 GB |
+| cloud | opnsense, DC01, kali, cloud-pentest | ~12 GB | 12 GB | 24 GB |
+| llm | opnsense, DC01, kali, llm01 | ~18 GB | 18 GB | 24 GB |
+| full | All 12 VMs | ~35.5 GB | 32 GB | 48 GB |
+
+*Minimum host RAM* is the `min_ram` value in `vagrant/profiles.rb`. Below it, the preflight check prints a warning; it does not stop `vagrant up`. For `minimal`, `ad` and `full` it is lower than the allocated guest RAM, so expect heavy memory pressure at the minimum; use the suggested figure for a reliable run. When `LAB_PROFILE` is unset, the profile is chosen from detected host RAM: `minimal` below about 20 GB, `ad` below about 40 GB, `full` above that.
 
 Examples:
 

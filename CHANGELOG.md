@@ -42,6 +42,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Credential Guard, environment overrides, bad domain and subnet values, missing plugins), including every
   PowerShell provisioner string. See [`vagrant/README.md`](labs/security/windows-hardening/vagrant/README.md).
 
+### Fixed
+
+- **DevOps lab Jenkins port.** Jenkins is forwarded to host port `18080` (`JENKINS_HOST_PORT`), not `8080`. The
+  lab README and lab guide now say so, the stale "host port 8080 conflict" known issue is replaced by a note on
+  the actual host ports, and the troubleshooting row no longer tells readers to edit `JENKINS_PORT`, which is
+  the guest port.
+- **Host RAM and disk figures agree.** The VLAN lab README, the VLAN requirements page, the AD base hardware
+  table, `docs/setup/installation.md` and `docs/known-limitations.md` now match the root README's resource
+  table and the `min_ram` / `recommended_ram` values in the Vagrantfiles. The VLAN profile table no longer
+  mixes minimum and suggested RAM in one column.
+- **Dangling credentials reference.** `labs/security/README.md` listed a `docs/lab-credentials.md` for the VLAN
+  lab that does not exist; it now points to the Credentials Reference section of that lab's attack guide.
+- **Safety notice added** to the Windows Hardening and DevOps lab READMEs (isolated, authorized use only; no
+  secrets committed; DevOps port forwards are bound to `127.0.0.1`).
+- **VLAN Vagrantfile banner** says KVM/libvirt and VirtualBox, matching the unified file.
+- **CONTRIBUTING** lists every Make target.
+
 ---
 
 ## [2.0.0] - 2026-11-29 — Repository release
