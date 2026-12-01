@@ -14,6 +14,7 @@
 
           GITEA_PORT="@@GITEA_PORT@@"
           JENKINS_PORT="@@JENKINS_PORT@@"
+          JENKINS_HOST_PORT="@@JENKINS_HOST_PORT@@"
           SONARQUBE_PORT="@@SONARQUBE_PORT@@"
           VAULT_PORT="@@VAULT_PORT@@"
           ZAP_PORT="@@ZAP_PORT@@"
@@ -279,7 +280,7 @@ HARBOR_EOF
           echo ""
           echo "Services:"
           echo "  Gitea:      http://localhost:${GITEA_PORT}"
-          echo "  Jenkins:    http://localhost:${JENKINS_PORT}"
+          echo "  Jenkins:    http://localhost:${JENKINS_HOST_PORT}"
           echo "  SonarQube:  http://localhost:${SONARQUBE_PORT} (admin/admin)"
           echo "  Vault:      http://localhost:${VAULT_PORT} (token: root)"
           echo "  ZAP:        http://localhost:${ZAP_PORT}"
