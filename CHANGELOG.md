@@ -50,6 +50,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Isolation runbook covers VirtualBox.** `docs/architecture/emergency-isolation-runbook.md` only had libvirt
+  commands, although VirtualBox is a supported provider. It now has a VirtualBox section (`VBoxManage` and
+  `vagrant halt`) for cutting the network, stopping VMs and restoring snapshots.
+- **SECURITY.md** lists the DevOps, Windows Hardening and VLAN lab credentials and intentional weaknesses as
+  out of scope, adds a short "What Is in Scope" section (isolation escapes, host-affecting scripts, committed
+  secrets, supply-chain weaknesses) and links the isolation runbook.
+- **Code of Conduct** no longer tells people to report conduct concerns in a public GitHub issue.
 - **DevOps lab Jenkins port.** Jenkins is forwarded to host port `18080` (`JENKINS_HOST_PORT`), not `8080`. The
   lab README and lab guide now say so, the stale "host port 8080 conflict" known issue is replaced by a note on
   the actual host ports, and the troubleshooting row no longer tells readers to edit `JENKINS_PORT`, which is

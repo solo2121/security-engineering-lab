@@ -46,11 +46,26 @@ This lab contains intentional vulnerabilities for educational and authorized res
 
 Please do not report the following as security issues:
 
-- Weak credentials in [`lab-credentials.md`](labs/security/active-directory/base/docs/lab-credentials.md).
+- Weak or default credentials documented for the labs: the AD base lab's
+  [`lab-credentials.md`](labs/security/active-directory/base/docs/lab-credentials.md), the Windows Hardening lab's
+  [`lab-credentials.md`](labs/security/windows-hardening/docs/lab-credentials.md), the VLAN lab's
+  [Credentials Reference](labs/security/active-directory/vlan-segmented/docs/attack-guide.md#credentials-reference),
+  and the DevOps lab's default accounts (for example `admin` / `admin`) and dev-mode Vault root token.
 - AD CS misconfigurations such as ESC1–ESC9.
 - Intentional ACL abuse paths.
 - LLM endpoints without authentication.
 - LocalStack AWS services configured with permissive IAM.
+- DevOps lab components that are vulnerable on purpose: the Docker socket exposed to a lab container and the
+  Terraform state file with planted secrets.
+
+## What Is in Scope
+
+Please do report anything that lets a lab reach beyond its isolated environment, or that harms the host:
+
+- A forwarded port or service bound to `0.0.0.0` instead of `127.0.0.1`.
+- A script that changes host networking, firewall rules or files outside the lab directory without saying so.
+- Real credentials, tokens, keys or host-specific details committed to the repository.
+- A CI, dependency or supply-chain weakness (for example an unpinned action or a vulnerable pinned dependency).
 
 ---
 
@@ -87,6 +102,8 @@ them:
 
 - Run all lab environments in an isolated VM or network.
 - Never expose Vagrant lab ports to public IP addresses.
+- If you think a lab has reached your real network, follow the
+  [Emergency Lab-Isolation Runbook](docs/architecture/emergency-isolation-runbook.md).
 - Keep your host OS updated and follow standard security hygiene.
 - Treat all credentials in this repository as lab-only and never reuse them on real systems.
 

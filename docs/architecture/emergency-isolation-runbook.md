@@ -11,6 +11,9 @@ this repository operates under, and
 [`threat-model.md`](threat-model.md) for what each lab assumes is and
 isn't isolated by design.
 
+Commands are shown for libvirt, the primary provider. VirtualBox equivalents
+for containment are in [VirtualBox hosts](#virtualbox-hosts-linux-macos-windows).
+
 **Do not reconnect the lab to your network, or resume normal use, until you
 have completed the [Validation checklist](#validation-checklist-before-reconnecting)
 at the end of this document.**
@@ -61,6 +64,38 @@ connected keeps leaking or receiving traffic while you read logs.
    host's physical network connection until you've confirmed the bridge
    configuration. Don't rely on software-level VM/network shutdown alone
    if you think the underlying host bridge itself is the problem.
+
+### VirtualBox hosts (Linux, macOS, Windows)
+
+The commands above use libvirt. If the lab runs on VirtualBox, contain it
+with `VBoxManage` instead (on Windows it is in
+`C:\Program Files\Oracle\VirtualBox` and may not be on your `PATH`).
+Isolate first, investigate after:
+
+```bash
+VBoxManage list runningvms                         # exact VM names
+
+# Cut the network without stopping the VM: unplug adapter 1's virtual cable.
+# Repeat for each adapter the VM has (setlinkstate2, setlinkstate3, ...).
+VBoxManage controlvm "<vm-name>" setlinkstate1 off
+
+# Graceful stop (preferred), then force off if it does not respond
+VBoxManage controlvm "<vm-name>" acpipowerbutton
+VBoxManage controlvm "<vm-name>" poweroff          # VM and disk are kept
+
+# Or, from the lab directory, through Vagrant
+vagrant halt              # graceful
+vagrant halt --force      # force off
+```
+
+`poweroff` keeps the VM and its disk, like `virsh destroy`; it is not a
+teardown. To see which virtual networks the lab uses, run
+`VBoxManage list hostonlyifs` and `VBoxManage list intnets`.
+
+For the later sections, the VirtualBox equivalents are
+`VBoxManage showvminfo "<vm-name>"` for VM configuration,
+`VBoxManage snapshot "<vm-name>" list` for snapshots and
+`VBoxManage snapshot "<vm-name>" restore "<snapshot-name>"` to restore one.
 
 ---
 

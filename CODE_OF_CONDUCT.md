@@ -52,7 +52,7 @@ This Code of Conduct also applies when an individual is officially representing 
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported by contacting the project maintainers at **security@solo2121.com** or via GitHub issues. All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported by contacting the project maintainers privately at **security@solo2121.com**. Please do not report conduct concerns in a public GitHub issue, which would expose the reporter. All complaints will be reviewed and investigated promptly and fairly.
 
 Project maintainers are responsible for:
 
