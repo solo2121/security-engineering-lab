@@ -17,6 +17,7 @@ lab-specific scripts live alongside each lab under `labs/*/scripts/`.
 | [`box_manifest.json`](box_manifest.json) | The list of boxes and direct downloads the labs use. A test fails if it drifts from the Vagrantfiles, so update it when you add or change a box. |
 | [`check_own_urls.py`](check_own_urls.py) | Fails when a markdown file links to a release or release asset of this repository that returns 404 (for example the `media-v1` recordings). Runs in the doc-links CI job. Needs network access. |
 | [`generate_topology_diagram.py`](generate_topology_diagram.py) | Draws the VLAN lab topology as a diagram. Needs the `diagrams` Python package and Graphviz. A test (`tests/python/test_topology_diagram_sync.py`) keeps its VLAN and VM data in step with the lab's Ruby files. |
+| [`generate_architecture_diagram.py`](generate_architecture_diagram.py) | Writes `assets/diagrams/architecture-overview.svg` (README) and `architecture-detail.svg` (architecture doc). Standard library only. `--check` fails if the committed SVGs are out of date; `tests/python/test_architecture_diagram.py` runs that check and compares the VM and profile counts with the labs' Vagrant files. |
 
 ---
 

@@ -21,6 +21,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Architecture diagrams are generated SVGs.** `assets/diagrams/architecture-overview.svg` (about 10 KB, sized for
+  the README) and `architecture-detail.svg` (for `docs/architecture/architecture.md`) replace the 3.3 MB PNG. They
+  come from `scripts/generate_architecture_diagram.py`, and a test fails if they drift from the script or from the labs'
+  VM and profile counts. They now show the macOS and Windows VirtualBox hosts, OPNsense in the VLAN lab, the LLM lab,
+  the experimental Windows Hardening lab and the isolation and authorized-use rule, and no longer say
+  "Enterprise-Ready". The README embed has a descriptive alt text and links to the detailed view.
 - **Documentation audit.** `scripts/README.md` now covers the box availability check, the box manifest, the
   own-release link check and the topology generator, and `make box-check` and `make own-urls` wrap the two
   network checks. `tests/README.md` lists what each Python test file protects. `CONTRIBUTING.md` names the

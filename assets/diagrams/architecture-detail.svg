@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1030" width="1600" height="1030" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif">
+<title id="t">Security Engineering Lab architecture detail</title>
+<desc id="d">A host machine (x86_64 Linux, macOS or Windows) runs KVM/QEMU with libvirt or VirtualBox. Vagrant and shell, PowerShell, Ansible and Terraform/OpenTofu provisioners deploy four independent labs, each shown with its path, virtual machines or tooling and LAB_PROFILE options. Shared practices: isolated and authorized use only, automation, and continuous integration checks.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9fb0c8"/></marker></defs>
+<rect width="1600" height="1030" fill="#0b1220"/>
+<text x="800" y="60" font-size="40" fill="#e6edf7" font-weight="700" text-anchor="middle">Security Engineering Lab</text>
+<text x="800" y="92" font-size="21" fill="#4c9aff" font-weight="600" text-anchor="middle">Architecture detail</text>
+<text x="800" y="118" font-size="15" fill="#9fb0c8" font-weight="400" text-anchor="middle" letter-spacing="1">Modular  ·  Isolated  ·  Reproducible</text>
+<rect x="40" y="142" width="275" height="104" rx="12" fill="#111a2e" stroke="#2a3a58" stroke-width="1.2"/>
+<text x="58" y="168" font-size="11" fill="#9fb0c8" font-weight="700" text-anchor="start" letter-spacing="1.2">HOST MACHINE</text>
+<text x="58" y="197" font-size="17" fill="#e6edf7" font-weight="600" text-anchor="start">x86_64 host</text>
+<text x="58" y="220" font-size="13" fill="#9fb0c8" font-weight="400" text-anchor="start">Linux, macOS or Windows</text>
+<text x="58" y="238" font-size="13" fill="#9fb0c8" font-weight="400" text-anchor="start">Linux with KVM is primary</text>
+<line x1="321" y1="194" x2="345" y2="194" stroke="#9fb0c8" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="351" y="142" width="275" height="104" rx="12" fill="#111a2e" stroke="#2a3a58" stroke-width="1.2"/>
+<text x="369" y="168" font-size="11" fill="#9fb0c8" font-weight="700" text-anchor="start" letter-spacing="1.2">HYPERVISOR (CHOOSE ONE)</text>
+<text x="369" y="197" font-size="17" fill="#e6edf7" font-weight="600" text-anchor="start">KVM/QEMU + libvirt</text>
+<text x="369" y="220" font-size="13" fill="#9fb0c8" font-weight="400" text-anchor="start">or VirtualBox</text>
+<line x1="632" y1="194" x2="656" y2="194" stroke="#9fb0c8" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="662" y="142" width="275" height="104" rx="12" fill="#111a2e" stroke="#2a3a58" stroke-width="1.2"/>
+<text x="680" y="168" font-size="11" fill="#9fb0c8" font-weight="700" text-anchor="start" letter-spacing="1.2">VAGRANT</text>
+<text x="680" y="197" font-size="17" fill="#e6edf7" font-weight="600" text-anchor="start">Declarative provisioning</text>
+<text x="680" y="220" font-size="13" fill="#9fb0c8" font-weight="400" text-anchor="start">LAB_PROFILE selects the VMs to start</text>
+<line x1="943" y1="194" x2="967" y2="194" stroke="#9fb0c8" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="973" y="142" width="275" height="104" rx="12" fill="#111a2e" stroke="#2a3a58" stroke-width="1.2"/>
+<text x="991" y="168" font-size="11" fill="#9fb0c8" font-weight="700" text-anchor="start" letter-spacing="1.2">PROVISIONING</text>
+<text x="991" y="197" font-size="17" fill="#e6edf7" font-weight="600" text-anchor="start">Shell, PowerShell, Ansible</text>
+<text x="991" y="220" font-size="13" fill="#9fb0c8" font-weight="400" text-anchor="start">Terraform/OpenTofu (DevOps lab)</text>
+<line x1="1254" y1="194" x2="1278" y2="194" stroke="#9fb0c8" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="1284" y="142" width="275" height="104" rx="12" fill="#111a2e" stroke="#2a3a58" stroke-width="1.2"/>
+<text x="1302" y="168" font-size="11" fill="#9fb0c8" font-weight="700" text-anchor="start" letter-spacing="1.2">LABS</text>
+<text x="1302" y="197" font-size="17" fill="#e6edf7" font-weight="600" text-anchor="start">Four independent labs</text>
+<text x="1302" y="220" font-size="13" fill="#9fb0c8" font-weight="400" text-anchor="start">Deploy any one on its own</text>
+<path d="M1421.5 246 V272" stroke="#2a3a58" stroke-width="1.6" fill="none"/>
+<path d="M222.5 272 H1421.5" stroke="#2a3a58" stroke-width="1.6" fill="none"/>
+<line x1="222.5" y1="272" x2="222.5" y2="302" stroke="#2a3a58" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="607.5" y1="272" x2="607.5" y2="302" stroke="#2a3a58" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="992.5" y1="272" x2="992.5" y2="302" stroke="#2a3a58" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="1377.5" y1="272" x2="1377.5" y2="302" stroke="#2a3a58" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="668" y="258" width="264" height="28" rx="14" fill="#0b1220" stroke="#2a3a58" stroke-width="1.2"/>
+<text x="800" y="277" font-size="13" fill="#e6edf7" font-weight="600" text-anchor="middle">Independent lab environments</text>
+<rect x="40" y="304" width="365" height="452" rx="14" fill="#111a2e" stroke="#4c9aff" stroke-opacity="0.85" stroke-width="1.6"/>
+<rect x="58" y="320" width="62" height="26" rx="6" fill="#4c9aff" stroke="#4c9aff" stroke-width="1"/>
+<text x="89" y="338" font-size="13" fill="#0b1220" font-weight="800" text-anchor="middle" letter-spacing="0.8">LAB 1</text>
+<text x="58" y="380" font-size="18" fill="#e6edf7" font-weight="700" text-anchor="start">Active Directory Pentest Lab</text>
+<text x="58" y="402" font-size="11" fill="#9fb0c8" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">labs/security/active-directory/base</text>
+<text x="58" y="432" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">Attack paths, post-exploitation and</text>
+<text x="58" y="451" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">detection in an Active Directory domain,</text>
+<text x="58" y="470" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">with optional cloud, web and LLM targets.</text>
+<text x="58" y="512" font-size="10.5" fill="#9fb0c8" font-weight="700" text-anchor="start" letter-spacing="1.1">VIRTUAL MACHINES · 11 IN TOTAL</text>
+<rect x="58" y="524" width="45.6" height="24" rx="6" fill="#4c9aff" fill-opacity="0.3" stroke="#4c9aff" stroke-opacity="0.75" stroke-width="1"/>
+<text x="67" y="540" font-size="12" fill="#e6edf7" font-weight="600" text-anchor="start">DC01</text>
+<rect x="111.6" y="524" width="45.6" height="24" rx="6" fill="#4c9aff" fill-opacity="0.3" stroke="#4c9aff" stroke-opacity="0.75" stroke-width="1"/>
+<text x="120.6" y="540" font-size="12" fill="#e6edf7" font-weight="600" text-anchor="start">kali</text>
+<rect x="165.2" y="524" width="52.5" height="24" rx="6" fill="#4c9aff" fill-opacity="0.13" stroke="#4c9aff" stroke-opacity="0.45" stroke-width="1"/>
+<text x="174.2" y="540" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">WIN10</text>
+<rect x="225.7" y="524" width="128.4" height="24" rx="6" fill="#4c9aff" fill-opacity="0.13" stroke="#4c9aff" stroke-opacity="0.45" stroke-width="1"/>
+<text x="234.7" y="540" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">CA01-ESC (AD CS)</text>
+<rect x="58" y="556" width="45.6" height="24" rx="6" fill="#4c9aff" fill-opacity="0.13" stroke="#4c9aff" stroke-opacity="0.45" stroke-width="1"/>
+<text x="67" y="572" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">DB01</text>
+<rect x="111.6" y="556" width="66.3" height="24" rx="6" fill="#4c9aff" fill-opacity="0.13" stroke="#4c9aff" stroke-opacity="0.45" stroke-width="1"/>
+<text x="120.6" y="572" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">linux01</text>
+<rect x="185.9" y="556" width="66.3" height="24" rx="6" fill="#4c9aff" fill-opacity="0.13" stroke="#4c9aff" stroke-opacity="0.45" stroke-width="1"/>
+<text x="194.9" y="572" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">print01</text>
+<rect x="260.2" y="556" width="121.5" height="24" rx="6" fill="#4c9aff" fill-opacity="0.13" stroke="#4c9aff" stroke-opacity="0.45" stroke-width="1"/>
+<text x="269.2" y="572" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">llm01 (LLM lab)</text>
+<rect x="58" y="588" width="197.4" height="24" rx="6" fill="#4c9aff" fill-opacity="0.13" stroke="#4c9aff" stroke-opacity="0.45" stroke-width="1"/>
+<text x="67" y="604" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">cloud-pentest (LocalStack)</text>
+<rect x="263.4" y="588" width="121.5" height="24" rx="6" fill="#4c9aff" fill-opacity="0.13" stroke="#4c9aff" stroke-opacity="0.45" stroke-width="1"/>
+<text x="272.4" y="604" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">metasploitable2</text>
+<rect x="58" y="620" width="87" height="24" rx="6" fill="#4c9aff" fill-opacity="0.13" stroke="#4c9aff" stroke-opacity="0.45" stroke-width="1"/>
+<text x="67" y="636" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">juice-shop</text>
+<line x1="58" y1="706" x2="387" y2="706" stroke="#2a3a58" stroke-width="1.6"/>
+<text x="58" y="726" font-size="10.5" fill="#9fb0c8" font-weight="700" text-anchor="start" letter-spacing="1.1">LAB_PROFILE</text>
+<text x="58" y="744" font-size="11" fill="#e6edf7" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">minimal, ad (default), web, cloud, llm, full</text>
+<rect x="425" y="304" width="365" height="452" rx="14" fill="#111a2e" stroke="#f5a524" stroke-opacity="0.85" stroke-width="1.6"/>
+<rect x="443" y="320" width="62" height="26" rx="6" fill="#f5a524" stroke="#f5a524" stroke-width="1"/>
+<text x="474" y="338" font-size="13" fill="#0b1220" font-weight="800" text-anchor="middle" letter-spacing="0.8">LAB 2</text>
+<text x="443" y="380" font-size="18" fill="#e6edf7" font-weight="700" text-anchor="start">AD Pentest Lab: VLAN Edition</text>
+<text x="443" y="402" font-size="11" fill="#9fb0c8" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">labs/security/active-directory/vlan-segmented</text>
+<text x="443" y="432" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">The AD environment behind an OPNsense</text>
+<text x="443" y="451" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">firewall, with VLAN segmentation, controlled</text>
+<text x="443" y="470" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">routing and lateral-movement limits.</text>
+<text x="443" y="512" font-size="10.5" fill="#9fb0c8" font-weight="700" text-anchor="start" letter-spacing="1.1">VIRTUAL MACHINES · 12 IN TOTAL</text>
+<rect x="443" y="524" width="149.1" height="24" rx="6" fill="#f5a524" fill-opacity="0.3" stroke="#f5a524" stroke-opacity="0.75" stroke-width="1"/>
+<text x="452" y="540" font-size="12" fill="#e6edf7" font-weight="600" text-anchor="start">opnsense (firewall)</text>
+<rect x="600.1" y="524" width="45.6" height="24" rx="6" fill="#f5a524" fill-opacity="0.13" stroke="#f5a524" stroke-opacity="0.45" stroke-width="1"/>
+<text x="609.1" y="540" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">DC01</text>
+<rect x="653.7" y="524" width="45.6" height="24" rx="6" fill="#f5a524" fill-opacity="0.13" stroke="#f5a524" stroke-opacity="0.45" stroke-width="1"/>
+<text x="662.7" y="540" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">kali</text>
+<rect x="707.3" y="524" width="52.5" height="24" rx="6" fill="#f5a524" fill-opacity="0.13" stroke="#f5a524" stroke-opacity="0.45" stroke-width="1"/>
+<text x="716.3" y="540" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">WIN10</text>
+<rect x="443" y="556" width="73.2" height="24" rx="6" fill="#f5a524" fill-opacity="0.13" stroke="#f5a524" stroke-opacity="0.45" stroke-width="1"/>
+<text x="452" y="572" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">CA01-ESC</text>
+<rect x="524.2" y="556" width="45.6" height="24" rx="6" fill="#f5a524" fill-opacity="0.13" stroke="#f5a524" stroke-opacity="0.45" stroke-width="1"/>
+<text x="533.2" y="572" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">DB01</text>
+<rect x="577.8" y="556" width="66.3" height="24" rx="6" fill="#f5a524" fill-opacity="0.13" stroke="#f5a524" stroke-opacity="0.45" stroke-width="1"/>
+<text x="586.8" y="572" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">linux01</text>
+<rect x="652.1" y="556" width="66.3" height="24" rx="6" fill="#f5a524" fill-opacity="0.13" stroke="#f5a524" stroke-opacity="0.45" stroke-width="1"/>
+<text x="661.1" y="572" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">print01</text>
+<rect x="443" y="588" width="52.5" height="24" rx="6" fill="#f5a524" fill-opacity="0.13" stroke="#f5a524" stroke-opacity="0.45" stroke-width="1"/>
+<text x="452" y="604" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">llm01</text>
+<rect x="503.5" y="588" width="107.7" height="24" rx="6" fill="#f5a524" fill-opacity="0.13" stroke="#f5a524" stroke-opacity="0.45" stroke-width="1"/>
+<text x="512.5" y="604" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">cloud-pentest</text>
+<rect x="619.2" y="588" width="121.5" height="24" rx="6" fill="#f5a524" fill-opacity="0.13" stroke="#f5a524" stroke-opacity="0.45" stroke-width="1"/>
+<text x="628.2" y="604" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">metasploitable2</text>
+<rect x="443" y="620" width="87" height="24" rx="6" fill="#f5a524" fill-opacity="0.13" stroke="#f5a524" stroke-opacity="0.45" stroke-width="1"/>
+<text x="452" y="636" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">juice-shop</text>
+<line x1="443" y1="706" x2="772" y2="706" stroke="#2a3a58" stroke-width="1.6"/>
+<text x="443" y="726" font-size="10.5" fill="#9fb0c8" font-weight="700" text-anchor="start" letter-spacing="1.1">LAB_PROFILE</text>
+<text x="443" y="744" font-size="11" fill="#e6edf7" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">minimal, ad, cloud, llm, full</text>
+<rect x="810" y="304" width="365" height="452" rx="14" fill="#111a2e" stroke="#ff5c8a" stroke-opacity="0.85" stroke-width="1.6"/>
+<rect x="828" y="320" width="62" height="26" rx="6" fill="#ff5c8a" stroke="#ff5c8a" stroke-width="1"/>
+<text x="859" y="338" font-size="13" fill="#0b1220" font-weight="800" text-anchor="middle" letter-spacing="0.8">LAB 3</text>
+<text x="828" y="380" font-size="18" fill="#e6edf7" font-weight="700" text-anchor="start">DevOps / DevSecOps Lab</text>
+<text x="828" y="402" font-size="11" fill="#9fb0c8" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">labs/infrastructure/devops-linux-lab</text>
+<text x="828" y="432" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">Kubernetes platform engineering: GitOps,</text>
+<text x="828" y="451" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">registry, observability, runtime security</text>
+<text x="828" y="470" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">and CI/CD on a k3s cluster.</text>
+<text x="828" y="512" font-size="10.5" fill="#9fb0c8" font-weight="700" text-anchor="start" letter-spacing="1.1">PLATFORM AND TOOLING · UP TO 12 VMS</text>
+<rect x="828" y="524" width="38.7" height="24" rx="6" fill="#ff5c8a" fill-opacity="0.13" stroke="#ff5c8a" stroke-opacity="0.45" stroke-width="1"/>
+<text x="837" y="540" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">k3s</text>
+<rect x="874.7" y="524" width="59.4" height="24" rx="6" fill="#ff5c8a" fill-opacity="0.13" stroke="#ff5c8a" stroke-opacity="0.45" stroke-width="1"/>
+<text x="883.7" y="540" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">Harbor</text>
+<rect x="942.1" y="524" width="66.3" height="24" rx="6" fill="#ff5c8a" fill-opacity="0.13" stroke="#ff5c8a" stroke-opacity="0.45" stroke-width="1"/>
+<text x="951.1" y="540" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">Argo CD</text>
+<rect x="1016.4" y="524" width="87" height="24" rx="6" fill="#ff5c8a" fill-opacity="0.13" stroke="#ff5c8a" stroke-opacity="0.45" stroke-width="1"/>
+<text x="1025.4" y="540" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">Prometheus</text>
+<rect x="828" y="556" width="66.3" height="24" rx="6" fill="#ff5c8a" fill-opacity="0.13" stroke="#ff5c8a" stroke-opacity="0.45" stroke-width="1"/>
+<text x="837" y="572" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">Grafana</text>
+<rect x="902.3" y="556" width="45.6" height="24" rx="6" fill="#ff5c8a" fill-opacity="0.13" stroke="#ff5c8a" stroke-opacity="0.45" stroke-width="1"/>
+<text x="911.3" y="572" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">Loki</text>
+<rect x="955.9" y="556" width="52.5" height="24" rx="6" fill="#ff5c8a" fill-opacity="0.13" stroke="#ff5c8a" stroke-opacity="0.45" stroke-width="1"/>
+<text x="964.9" y="572" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">Falco</text>
+<rect x="1016.4" y="556" width="66.3" height="24" rx="6" fill="#ff5c8a" fill-opacity="0.13" stroke="#ff5c8a" stroke-opacity="0.45" stroke-width="1"/>
+<text x="1025.4" y="572" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">Kyverno</text>
+<rect x="828" y="588" width="100.8" height="24" rx="6" fill="#ff5c8a" fill-opacity="0.13" stroke="#ff5c8a" stroke-opacity="0.45" stroke-width="1"/>
+<text x="837" y="604" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">cert-manager</text>
+<rect x="936.8" y="588" width="52.5" height="24" rx="6" fill="#ff5c8a" fill-opacity="0.13" stroke="#ff5c8a" stroke-opacity="0.45" stroke-width="1"/>
+<text x="945.8" y="604" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">Gitea</text>
+<rect x="997.3" y="588" width="66.3" height="24" rx="6" fill="#ff5c8a" fill-opacity="0.13" stroke="#ff5c8a" stroke-opacity="0.45" stroke-width="1"/>
+<text x="1006.3" y="604" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">Jenkins</text>
+<rect x="1071.6" y="588" width="80.1" height="24" rx="6" fill="#ff5c8a" fill-opacity="0.13" stroke="#ff5c8a" stroke-opacity="0.45" stroke-width="1"/>
+<text x="1080.6" y="604" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">SonarQube</text>
+<rect x="828" y="620" width="52.5" height="24" rx="6" fill="#ff5c8a" fill-opacity="0.13" stroke="#ff5c8a" stroke-opacity="0.45" stroke-width="1"/>
+<text x="837" y="636" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">Vault</text>
+<rect x="888.5" y="620" width="38.7" height="24" rx="6" fill="#ff5c8a" fill-opacity="0.13" stroke="#ff5c8a" stroke-opacity="0.45" stroke-width="1"/>
+<text x="897.5" y="636" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">ZAP</text>
+<rect x="935.2" y="620" width="52.5" height="24" rx="6" fill="#ff5c8a" fill-opacity="0.13" stroke="#ff5c8a" stroke-opacity="0.45" stroke-width="1"/>
+<text x="944.2" y="636" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">Trivy</text>
+<rect x="995.7" y="620" width="45.6" height="24" rx="6" fill="#ff5c8a" fill-opacity="0.13" stroke="#ff5c8a" stroke-opacity="0.45" stroke-width="1"/>
+<text x="1004.7" y="636" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">Kind</text>
+<rect x="1049.3" y="620" width="38.7" height="24" rx="6" fill="#ff5c8a" fill-opacity="0.13" stroke="#ff5c8a" stroke-opacity="0.45" stroke-width="1"/>
+<text x="1058.3" y="636" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">K3d</text>
+<line x1="828" y1="706" x2="1157" y2="706" stroke="#2a3a58" stroke-width="1.6"/>
+<text x="828" y="726" font-size="10.5" fill="#9fb0c8" font-weight="700" text-anchor="start" letter-spacing="1.1">LAB_PROFILE</text>
+<text x="828" y="744" font-size="11" fill="#e6edf7" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">minimal, dev, full</text>
+<rect x="1195" y="304" width="365" height="452" rx="14" fill="#111a2e" stroke="#3ddc97" stroke-opacity="0.85" stroke-width="1.6"/>
+<rect x="1213" y="320" width="62" height="26" rx="6" fill="#3ddc97" stroke="#3ddc97" stroke-width="1"/>
+<text x="1244" y="338" font-size="13" fill="#0b1220" font-weight="800" text-anchor="middle" letter-spacing="0.8">LAB 4</text>
+<rect x="1385.4" y="320" width="156.6" height="26" rx="13" fill="none" stroke="#9fb0c8" stroke-width="1.2"/>
+<text x="1463.7" y="337" font-size="12" fill="#e6edf7" font-weight="600" text-anchor="middle">Experimental · v0.1.0</text>
+<text x="1213" y="380" font-size="18" fill="#e6edf7" font-weight="700" text-anchor="start">Windows Server Hardening Lab</text>
+<text x="1213" y="402" font-size="11" fill="#9fb0c8" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">labs/security/windows-hardening</text>
+<text x="1213" y="432" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">A CIS-inspired baseline for a Windows Server</text>
+<text x="1213" y="451" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">2022 domain controller, with each control</text>
+<text x="1213" y="470" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">mapped to the attack it stops.</text>
+<text x="1213" y="512" font-size="10.5" fill="#9fb0c8" font-weight="700" text-anchor="start" letter-spacing="1.1">VIRTUAL MACHINES · 2</text>
+<rect x="1213" y="524" width="107.7" height="24" rx="6" fill="#3ddc97" fill-opacity="0.13" stroke="#3ddc97" stroke-opacity="0.45" stroke-width="1"/>
+<text x="1222" y="540" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">dc01-hardened</text>
+<rect x="1328.7" y="524" width="87" height="24" rx="6" fill="#3ddc97" fill-opacity="0.13" stroke="#3ddc97" stroke-opacity="0.45" stroke-width="1"/>
+<text x="1337.7" y="540" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">win-member</text>
+<text x="1213" y="576" font-size="10.5" fill="#9fb0c8" font-weight="700" text-anchor="start" letter-spacing="1.1">CONTROLS VERIFIED</text>
+<rect x="1213" y="588" width="183.6" height="24" rx="6" fill="#3ddc97" fill-opacity="0.13" stroke="#3ddc97" stroke-opacity="0.45" stroke-width="1"/>
+<text x="1222" y="604" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">LLMNR / NetBIOS disabled</text>
+<rect x="1213" y="620" width="156" height="24" rx="6" fill="#3ddc97" fill-opacity="0.13" stroke="#3ddc97" stroke-opacity="0.45" stroke-width="1"/>
+<text x="1222" y="636" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">SMB signing required</text>
+<rect x="1377" y="620" width="149.1" height="24" rx="6" fill="#3ddc97" fill-opacity="0.13" stroke="#3ddc97" stroke-opacity="0.45" stroke-width="1"/>
+<text x="1386" y="636" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">NTLMv1 / LM refused</text>
+<rect x="1213" y="652" width="169.8" height="24" rx="6" fill="#3ddc97" fill-opacity="0.13" stroke="#3ddc97" stroke-opacity="0.45" stroke-width="1"/>
+<text x="1222" y="668" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">Print Spooler disabled</text>
+<line x1="1213" y1="706" x2="1542" y2="706" stroke="#2a3a58" stroke-width="1.6"/>
+<text x="1213" y="726" font-size="10.5" fill="#9fb0c8" font-weight="700" text-anchor="start" letter-spacing="1.1">LAB_PROFILE</text>
+<text x="1213" y="744" font-size="11" fill="#e6edf7" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace">default: dc01-hardened; full adds win-member</text>
+<rect x="40" y="780" width="493" height="186" rx="14" fill="#111a2e" stroke="#2a3a58" stroke-width="1.2"/>
+<rect x="40" y="780" width="5" height="186" rx="0" fill="#ff7b7b" stroke="#ff7b7b" stroke-width="0"/>
+<text x="64" y="812" font-size="15" fill="#e6edf7" font-weight="700" text-anchor="start">Isolation and safe use</text>
+<circle cx="68" cy="838" r="2.6" fill="#ff7b7b"/>
+<text x="80" y="842" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">Intentionally vulnerable: test only what you are authorized to</text>
+<circle cx="68" cy="868" r="2.6" fill="#ff7b7b"/>
+<text x="80" y="872" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">Run on isolated host-only networks, never on production</text>
+<circle cx="68" cy="898" r="2.6" fill="#ff7b7b"/>
+<text x="80" y="902" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">DevOps lab forwards its ports on 127.0.0.1 only</text>
+<circle cx="68" cy="928" r="2.6" fill="#ff7b7b"/>
+<text x="80" y="932" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">Never commit secrets, keys or host-specific details</text>
+<rect x="553" y="780" width="493" height="186" rx="14" fill="#111a2e" stroke="#2a3a58" stroke-width="1.2"/>
+<rect x="553" y="780" width="5" height="186" rx="0" fill="#4c9aff" stroke="#4c9aff" stroke-width="0"/>
+<text x="577" y="812" font-size="15" fill="#e6edf7" font-weight="700" text-anchor="start">Automation</text>
+<circle cx="581" cy="838" r="2.6" fill="#4c9aff"/>
+<text x="593" y="842" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">Vagrant: modular, profile-driven files for each lab</text>
+<circle cx="581" cy="868" r="2.6" fill="#4c9aff"/>
+<text x="593" y="872" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">Shell and PowerShell provisioners</text>
+<circle cx="581" cy="898" r="2.6" fill="#4c9aff"/>
+<text x="593" y="902" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">Ansible roles and Terraform/OpenTofu (DevOps lab)</text>
+<circle cx="581" cy="928" r="2.6" fill="#4c9aff"/>
+<text x="593" y="932" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">Python helpers such as vagrant_manager.py</text>
+<rect x="1066" y="780" width="493" height="186" rx="14" fill="#111a2e" stroke="#2a3a58" stroke-width="1.2"/>
+<rect x="1066" y="780" width="5" height="186" rx="0" fill="#3ddc97" stroke="#3ddc97" stroke-width="0"/>
+<text x="1090" y="812" font-size="15" fill="#e6edf7" font-weight="700" text-anchor="start">Continuous integration (GitHub Actions)</text>
+<circle cx="1094" cy="838" r="2.6" fill="#3ddc97"/>
+<text x="1106" y="842" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">Shell, Python and Ansible linting, plus unit tests</text>
+<circle cx="1094" cy="868" r="2.6" fill="#3ddc97"/>
+<text x="1106" y="872" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">Vagrantfile validation for libvirt and VirtualBox</text>
+<circle cx="1094" cy="898" r="2.6" fill="#3ddc97"/>
+<text x="1106" y="902" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">Secret scanning (detect-secrets) and CodeQL</text>
+<circle cx="1094" cy="928" r="2.6" fill="#3ddc97"/>
+<text x="1106" y="932" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">Doc link checks. CI does not boot every VM</text>
+<text x="800" y="1002" font-size="12" fill="#9fb0c8" font-weight="400" text-anchor="middle">Apple Silicon (ARM64) hosts are not supported. See the README for resource requirements and provider support per lab.</text>
+</svg>

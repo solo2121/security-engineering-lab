@@ -154,7 +154,9 @@ Full, unedited recordings: [Active Directory lab](https://github.com/solo2121/se
 
 ## How it is built
 
-[![Enterprise Infrastructure Architecture](./assets/diagrams/ov-final.png)](./assets/diagrams/)
+[![Architecture overview: a Linux, macOS or Windows host runs KVM/libvirt or VirtualBox under Vagrant, which deploys four independent labs: Active Directory Pentest, Active Directory VLAN Edition with OPNsense, DevOps/DevSecOps, and the experimental Windows Server Hardening lab.](./assets/diagrams/architecture-overview.svg)](./assets/diagrams/architecture-detail.svg)
+
+*Select the diagram for the detailed view with each lab's VMs, tooling and `LAB_PROFILE` options.*
 
 Each lab deploys on its own through a provider-aware Vagrant configuration. Deployment logic sits next to the thing it provisions:
 

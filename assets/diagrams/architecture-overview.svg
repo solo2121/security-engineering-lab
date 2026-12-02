@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-labelledby="t d" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif">
+<title id="t">Security Engineering Lab architecture overview</title>
+<desc id="d">A host machine (x86_64 Linux, macOS or Windows) runs KVM with libvirt or VirtualBox. Vagrant, driven by the LAB_PROFILE setting, deploys four independent labs: Active Directory Pentest, Active Directory Pentest VLAN Edition with an OPNsense firewall, DevOps/DevSecOps on k3s, and the experimental Windows Server Hardening lab. The labs are intentionally vulnerable and must run only on isolated systems you are authorized to test. Apple Silicon is not supported.</desc>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9fb0c8"/></marker></defs>
+<rect width="1200" height="640" fill="#0b1220"/>
+<text x="600" y="36" font-size="13" fill="#4c9aff" font-weight="700" text-anchor="middle" letter-spacing="2.4">ARCHITECTURE OVERVIEW</text>
+<text x="600" y="80" font-size="38" fill="#e6edf7" font-weight="700" text-anchor="middle">Security Engineering Lab</text>
+<text x="600" y="110" font-size="16" fill="#9fb0c8" font-weight="400" text-anchor="middle" letter-spacing="1">Modular  ·  Isolated  ·  Reproducible</text>
+<rect x="40" y="134" width="250" height="86" rx="12" fill="#111a2e" stroke="#2a3a58" stroke-width="1.2"/>
+<text x="58" y="160" font-size="12" fill="#9fb0c8" font-weight="700" text-anchor="start" letter-spacing="1.4">HOST</text>
+<text x="58" y="187" font-size="17" fill="#e6edf7" font-weight="600" text-anchor="start">Your x86_64 host</text>
+<text x="58" y="209" font-size="14" fill="#9fb0c8" font-weight="400" text-anchor="start">Linux, macOS or Windows</text>
+<line x1="296" y1="177" x2="324" y2="177" stroke="#9fb0c8" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="330" y="134" width="250" height="86" rx="12" fill="#111a2e" stroke="#2a3a58" stroke-width="1.2"/>
+<text x="348" y="160" font-size="12" fill="#9fb0c8" font-weight="700" text-anchor="start" letter-spacing="1.4">HYPERVISOR</text>
+<text x="348" y="187" font-size="17" fill="#e6edf7" font-weight="600" text-anchor="start">KVM or VirtualBox</text>
+<text x="348" y="209" font-size="14" fill="#9fb0c8" font-weight="400" text-anchor="start">KVM with libvirt is primary</text>
+<line x1="586" y1="177" x2="614" y2="177" stroke="#9fb0c8" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="620" y="134" width="250" height="86" rx="12" fill="#111a2e" stroke="#2a3a58" stroke-width="1.2"/>
+<text x="638" y="160" font-size="12" fill="#9fb0c8" font-weight="700" text-anchor="start" letter-spacing="1.4">VAGRANT</text>
+<text x="638" y="187" font-size="17" fill="#e6edf7" font-weight="600" text-anchor="start">Declarative VMs</text>
+<text x="638" y="209" font-size="14" fill="#9fb0c8" font-weight="400" text-anchor="start">LAB_PROFILE picks the VMs</text>
+<line x1="876" y1="177" x2="904" y2="177" stroke="#9fb0c8" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="910" y="134" width="250" height="86" rx="12" fill="#111a2e" stroke="#2a3a58" stroke-width="1.2"/>
+<text x="928" y="160" font-size="12" fill="#9fb0c8" font-weight="700" text-anchor="start" letter-spacing="1.4">LABS</text>
+<text x="928" y="187" font-size="17" fill="#e6edf7" font-weight="600" text-anchor="start">Four independent labs</text>
+<text x="928" y="209" font-size="14" fill="#9fb0c8" font-weight="400" text-anchor="start">Deploy any one on its own</text>
+<path d="M1027.5 220 V244" stroke="#2a3a58" stroke-width="1.6" fill="none"/>
+<path d="M172.5 244 H1027.5" stroke="#2a3a58" stroke-width="1.6" fill="none"/>
+<line x1="172.5" y1="244" x2="172.5" y2="266" stroke="#2a3a58" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="457.5" y1="244" x2="457.5" y2="266" stroke="#2a3a58" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="742.5" y1="244" x2="742.5" y2="266" stroke="#2a3a58" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="1027.5" y1="244" x2="1027.5" y2="266" stroke="#2a3a58" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="462" y="229" width="276" height="30" rx="15" fill="#0b1220" stroke="#2a3a58" stroke-width="1.2"/>
+<text x="600" y="249" font-size="14" fill="#e6edf7" font-weight="600" text-anchor="middle">Independent lab environments</text>
+<rect x="40" y="268" width="265" height="292" rx="14" fill="#111a2e" stroke="#4c9aff" stroke-opacity="0.85" stroke-width="1.6"/>
+<rect x="58" y="284" width="62" height="26" rx="6" fill="#4c9aff" stroke="#4c9aff" stroke-width="1"/>
+<text x="89" y="302" font-size="13" fill="#0b1220" font-weight="800" text-anchor="middle" letter-spacing="0.8">LAB 1</text>
+<text x="58" y="344" font-size="20" fill="#e6edf7" font-weight="700" text-anchor="start">Active Directory</text>
+<text x="58" y="368" font-size="20" fill="#e6edf7" font-weight="700" text-anchor="start">Pentest Lab</text>
+<text x="58" y="406" font-size="14" fill="#9fb0c8" font-weight="400" text-anchor="start">Attack paths and detection</text>
+<text x="58" y="427" font-size="14" fill="#9fb0c8" font-weight="400" text-anchor="start">in an Active Directory domain</text>
+<text x="58" y="448" font-size="14" fill="#9fb0c8" font-weight="400" text-anchor="start">with cloud, web and LLM targets</text>
+<line x1="58" y1="482" x2="287" y2="482" stroke="#2a3a58" stroke-width="1.6"/>
+<text x="58" y="512" font-size="17" fill="#4c9aff" font-weight="700" text-anchor="start">Up to 11 VMs</text>
+<text x="58" y="536" font-size="13.5" fill="#9fb0c8" font-weight="400" text-anchor="start">6 profiles, default: ad</text>
+<rect x="325" y="268" width="265" height="292" rx="14" fill="#111a2e" stroke="#f5a524" stroke-opacity="0.85" stroke-width="1.6"/>
+<rect x="343" y="284" width="62" height="26" rx="6" fill="#f5a524" stroke="#f5a524" stroke-width="1"/>
+<text x="374" y="302" font-size="13" fill="#0b1220" font-weight="800" text-anchor="middle" letter-spacing="0.8">LAB 2</text>
+<text x="343" y="344" font-size="20" fill="#e6edf7" font-weight="700" text-anchor="start">AD Pentest Lab:</text>
+<text x="343" y="368" font-size="20" fill="#e6edf7" font-weight="700" text-anchor="start">VLAN Edition</text>
+<text x="343" y="406" font-size="14" fill="#9fb0c8" font-weight="400" text-anchor="start">The same AD domain behind</text>
+<text x="343" y="427" font-size="14" fill="#9fb0c8" font-weight="400" text-anchor="start">an OPNsense firewall, with</text>
+<text x="343" y="448" font-size="14" fill="#9fb0c8" font-weight="400" text-anchor="start">VLAN segmentation</text>
+<line x1="343" y1="482" x2="572" y2="482" stroke="#2a3a58" stroke-width="1.6"/>
+<text x="343" y="512" font-size="17" fill="#f5a524" font-weight="700" text-anchor="start">Up to 12 VMs</text>
+<text x="343" y="536" font-size="13.5" fill="#9fb0c8" font-weight="400" text-anchor="start">5 profiles, default by host RAM</text>
+<rect x="610" y="268" width="265" height="292" rx="14" fill="#111a2e" stroke="#ff5c8a" stroke-opacity="0.85" stroke-width="1.6"/>
+<rect x="628" y="284" width="62" height="26" rx="6" fill="#ff5c8a" stroke="#ff5c8a" stroke-width="1"/>
+<text x="659" y="302" font-size="13" fill="#0b1220" font-weight="800" text-anchor="middle" letter-spacing="0.8">LAB 3</text>
+<text x="628" y="344" font-size="20" fill="#e6edf7" font-weight="700" text-anchor="start">DevOps /</text>
+<text x="628" y="368" font-size="20" fill="#e6edf7" font-weight="700" text-anchor="start">DevSecOps Lab</text>
+<text x="628" y="406" font-size="14" fill="#9fb0c8" font-weight="400" text-anchor="start">Kubernetes, GitOps,</text>
+<text x="628" y="427" font-size="14" fill="#9fb0c8" font-weight="400" text-anchor="start">observability and runtime</text>
+<text x="628" y="448" font-size="14" fill="#9fb0c8" font-weight="400" text-anchor="start">security on a k3s cluster</text>
+<line x1="628" y1="482" x2="857" y2="482" stroke="#2a3a58" stroke-width="1.6"/>
+<text x="628" y="512" font-size="17" fill="#ff5c8a" font-weight="700" text-anchor="start">Up to 12 VMs</text>
+<text x="628" y="536" font-size="13.5" fill="#9fb0c8" font-weight="400" text-anchor="start">3 profiles: minimal, dev, full</text>
+<rect x="895" y="268" width="265" height="292" rx="14" fill="#111a2e" stroke="#3ddc97" stroke-opacity="0.85" stroke-width="1.6"/>
+<rect x="913" y="284" width="62" height="26" rx="6" fill="#3ddc97" stroke="#3ddc97" stroke-width="1"/>
+<text x="944" y="302" font-size="13" fill="#0b1220" font-weight="800" text-anchor="middle" letter-spacing="0.8">LAB 4</text>
+<rect x="985.4" y="284" width="156.6" height="26" rx="13" fill="none" stroke="#9fb0c8" stroke-width="1.2"/>
+<text x="1063.7" y="301" font-size="12" fill="#e6edf7" font-weight="600" text-anchor="middle">Experimental · v0.1.0</text>
+<text x="913" y="344" font-size="20" fill="#e6edf7" font-weight="700" text-anchor="start">Windows Server</text>
+<text x="913" y="368" font-size="20" fill="#e6edf7" font-weight="700" text-anchor="start">Hardening Lab</text>
+<text x="913" y="406" font-size="14" fill="#9fb0c8" font-weight="400" text-anchor="start">CIS-inspired Windows Server</text>
+<text x="913" y="427" font-size="14" fill="#9fb0c8" font-weight="400" text-anchor="start">baseline, with each control</text>
+<text x="913" y="448" font-size="14" fill="#9fb0c8" font-weight="400" text-anchor="start">mapped to the attack it stops</text>
+<line x1="913" y1="482" x2="1142" y2="482" stroke="#2a3a58" stroke-width="1.6"/>
+<text x="913" y="512" font-size="17" fill="#3ddc97" font-weight="700" text-anchor="start">2 VMs</text>
+<text x="913" y="536" font-size="13.5" fill="#9fb0c8" font-weight="400" text-anchor="start">Default or full profile</text>
+<rect x="40" y="584" width="1120" height="44" rx="12" fill="#111a2e" stroke="#2a3a58" stroke-width="1.2"/>
+<rect x="40" y="584" width="5" height="44" rx="0" fill="#ff7b7b" stroke="#ff7b7b" stroke-width="0"/>
+<text x="62" y="612" font-size="15" fill="#e6edf7" font-weight="600" text-anchor="start">Intentionally vulnerable. Run only on isolated systems you own or are authorized to test.</text>
+<text x="1142" y="612" font-size="13" fill="#9fb0c8" font-weight="400" text-anchor="end">Apple Silicon (ARM64) is not supported</text>
+</svg>
