@@ -154,7 +154,7 @@ Full, unedited recordings: [Active Directory lab](https://github.com/solo2121/se
 
 ## How it is built
 
-[![Enterprise Infrastructure Architecture](./assets/diagrams/architecture-overview.png)](./assets/diagrams/)
+[![Enterprise Infrastructure Architecture](./assets/diagrams/ov-final.png)](./assets/diagrams/)
 
 Each lab deploys on its own through a provider-aware Vagrant configuration. Deployment logic sits next to the thing it provisions:
 
