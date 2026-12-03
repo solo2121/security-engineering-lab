@@ -517,6 +517,11 @@ jobs:
             exit 1
           fi
 
+      - name: Audit llm-lab dependencies (blocks on known vulnerabilities)
+        run: |
+          pip install --quiet pip-audit
+          pip-audit -r labs/security/active-directory/base/llm-lab/requirements.txt
+
       - name: Run llm-lab tests
         # In-process FastAPI TestClient tests; no VM or network needed.
         # pytest and httpx are test-only and not in the lab's requirements.txt.

@@ -3,11 +3,9 @@
 # =============================================================================
 # Ecosystems covered:
 #   github-actions — action versions used in .github/workflows/
-#   pip            — requirements-dev.txt and labs/security/requirements.txt
-#
-# Docker is not currently used in this repository (no Dockerfiles), so a
-# docker ecosystem entry is intentionally omitted. Add one if/when a
-# Dockerfile is introduced.
+#   pip            — requirements-dev.txt, labs/security/requirements.txt and
+#                    the LLM lab's requirements.txt
+#   docker         — the LLM lab's Dockerfile base image
 # =============================================================================
 
 version: 2
@@ -47,3 +45,22 @@ updates:
     labels:
       - "dependencies"
       - "python"
+
+  - package-ecosystem: "pip"
+    directory: "/labs/security/active-directory/base/llm-lab"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore(deps-llm-lab)"
+    labels:
+      - "dependencies"
+      - "python"
+
+  - package-ecosystem: "docker"
+    directory: "/labs/security/active-directory/base/llm-lab"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore(docker)"
+    labels:
+      - "dependencies"
