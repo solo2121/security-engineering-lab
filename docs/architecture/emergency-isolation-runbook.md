@@ -118,8 +118,9 @@ Do this **after** containment, not instead of it.
   virsh net-list --all
   virsh net-dumpxml <network-name>   # confirm forward mode: nat / none / route
   ```
-  Every lab network in this repository is designed as `nat` (isolated
-  outbound-only) or `none` (fully isolated, VLAN bridges in the VLAN lab)
+  Lab networks are either `nat` (guests can reach out, nothing can reach
+  in) or `none` (no forwarding: the AD lab and VLAN networks; guests still
+  have a separate NAT management network)
   — see [`threat-model.md`](threat-model.md#repository-wide-assumptions).
   If a network you expected to be `none` shows `nat`, or a `nat` network
   shows a forwarding rule you don't recognize, that's the misconfiguration
