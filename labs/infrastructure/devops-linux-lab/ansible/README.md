@@ -1,8 +1,9 @@
 # devops-linux-lab Ansible roles
 
-This directory holds Ansible roles that replace parts of the inline
-`vm.vm.provision "shell"` blocks in `../Vagrantfile` with idempotent,
-independently testable roles. The goal is repeatability: the same roles
+This directory holds Ansible roles that mirror parts of the shell
+provisioners in `../provision/` as idempotent, independently testable
+roles. `vagrant up` does not run them: you run them by hand against a
+running lab. The goal is repeatability: the same roles
 can be re-run against an existing node, run against a subset of nodes, or
 linted/tested in CI, none of which is practical with heredoc shell
 provisioners.
@@ -45,7 +46,7 @@ ansible-playbook site.yml --tags docker --limit linux_labs
 ansible-playbook site.yml --limit k8s_master
 ```
 
-## What this replaces today
+## Shell steps these roles can stand in for
 
 * The duplicated "install curl/wget/git/jq/..." apt/dnf/zypper blocks for
   every VM → `common` role.
@@ -56,12 +57,12 @@ ansible-playbook site.yml --limit k8s_master
 * The per-VM `curl | bash` installers for `kubectl`/Helm/kind/k3d →
   `devops_tools` role.
 
-## What is intentionally still in the Vagrantfile
+## What is intentionally only in the shell provisioners
 
 VM lifecycle, networking, disk attachment, and the stateful K3s
 bootstrap/join sequence (token generation, Harbor, ingress-nginx,
-monitoring stack, Jenkins/SonarQube/Vault containers) remain in the
-Vagrantfile for now. Those steps are tightly coupled to Vagrant-managed
+monitoring stack, Jenkins/SonarQube/Vault containers) remain in
+`../provision/` for now. Those steps are tightly coupled to Vagrant-managed
 state (e.g. the shared `/vagrant/.k3s_token` file) and are a larger,
 separate migration — converting them is a good next iteration once these
 foundational roles are in place and proven out.
