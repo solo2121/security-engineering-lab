@@ -251,6 +251,7 @@ The lab includes a Python-based automation framework that runs attack modules in
 ### Install dependencies
 
 ```bash
+# From the repository root
 pip install -r labs/security/requirements.txt
 ```
 
@@ -265,7 +266,7 @@ cd labs/security/active-directory/base
 python3 scripts/lab_attack_automation.py --list-attacks
 
 # Run all phases (safe mode — skips destructive attacks)
-python3 scripts/lab_attack_automation.py --config lab_config.json --report
+python3 scripts/lab_attack_automation.py --report
 
 # Run with confirmation token (recommended)
 export LAB_ATTACK_TOKEN=mytoken
@@ -283,7 +284,7 @@ python3 scripts/lab_attack_automation.py --no-safe-mode --report
 
 ### Config file
 
-Create `lab_config.json` with your lab credentials before running. Set credentials via environment variables to avoid storing them in the file:
+No config file is required: the script has built-in lab addresses. Set credentials through environment variables. To change addresses or other settings, write a JSON file and pass it with `--config <file>`.
 
 ```bash
 export LAB_CRED_LABADMIN="LabAdmin123!"

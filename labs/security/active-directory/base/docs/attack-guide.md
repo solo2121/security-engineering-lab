@@ -87,15 +87,15 @@ The lab includes a Python automation framework that runs the techniques in this 
 ### Setup
 
 ```bash
-cd labs/security/active-directory/base
-
+# From the repository root
 pip install -r labs/security/requirements.txt
+cd labs/security/active-directory/base
 
 export LAB_CRED_LABADMIN="LabAdmin123!"
 export LAB_CRED_ADMINISTRATOR="Passw0rd!"
 export LAB_CRED_SVC_ASREP="ServiceP@ss1"
 export LAB_CRED_SVC_KERBEROAST="ServiceP@ss2"
-export LAB_CRED_SVC_JOIN="SvcJoin123!"
+export LAB_CRED_SVC_JOIN="JoinP@ss!"
 export LAB_CRED_SVC_SQL="SqlSvcPass123!"
 export LAB_CRED_SVC_CAADMIN="CaAdminP@ss1"
 export LAB_CRED_JOHN_DOE="Password123!"
@@ -104,7 +104,7 @@ export LAB_CRED_JOHN_DOE="Password123!"
 ### Run all phases
 
 ```bash
-python3 scripts/lab_attack_automation.py --config lab_config.json --report
+python3 scripts/lab_attack_automation.py --report
 export LAB_ATTACK_TOKEN=mytoken
 python3 scripts/lab_attack_automation.py --lab-confirm mytoken --report
 python3 scripts/lab_attack_automation.py --no-safe-mode --report
