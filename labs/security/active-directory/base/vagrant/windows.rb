@@ -77,7 +77,7 @@ def disable_internet_gateway(vm, vm_name)
   vm.vm.provision "shell",
     name: "disable-internet-gateway-#{vm_name}",
     privileged: true,
-    run: "once",
+    run: "always",
     inline: render_provision("windows/disable-internet-gateway.ps1", VM_NAME_UPPER: vm_name.upcase, NAT_MATCH: nat_match_ps, DC_IP: DC_IP, LAB_SUBNET: LAB_SUBNET)
 end
 
