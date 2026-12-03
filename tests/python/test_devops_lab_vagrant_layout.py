@@ -74,3 +74,13 @@ def test_enterprise_linux_boxes_are_overridable_and_default_to_release_10():
     assert '"rocky-lab" => { box: ROCKY_BOX, box_url: ROCKY_BOX_URL' in cluster
     assert '"alma-lab" => { box: ALMA_BOX' in cluster
     assert "vm.vm.box_url = cfg[:box_url] if cfg[:box_url]" in machine
+
+
+def test_k3s_server_and_agents_install_the_same_pinned_version():
+    # An unpinned agent installs the latest stable K3s, which can be newer than the server.
+    for script in ("master/01-base-k3s-harbor.sh", "worker/worker-join.sh"):
+        text = (LAB / "provision" / script).read_text(encoding="utf-8")
+        assert 'K3S_VERSION="@@K3S_VERSION@@"' in text, script
+        installs = [line for line in text.splitlines() if "https://get.k3s.io |" in line]
+        assert installs, script
+        assert all('INSTALL_K3S_VERSION="${K3S_VERSION}"' in line for line in installs), script

@@ -5,6 +5,7 @@
           MASTER="@@MASTER_IP@@"
           WORKER_IP="@@CFG_IP@@"
           WORKER_NAME="@@NAME@@"
+          K3S_VERSION="@@K3S_VERSION@@"
           TOKEN_FILE=/vagrant/.k3s_token
           CLUSTER_STATE=/vagrant/.cluster_state.json
 
@@ -81,7 +82,7 @@ EOF
           IFACE=$(get_iface "${WORKER_IP}")
           echo "Detected interface for worker: ${IFACE}"
 
-          curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="agent             --node-name ${WORKER_NAME}             --server https://$MASTER:6443             --token $TOKEN             --node-ip $WORKER_IP" sh -
+          curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION="${K3S_VERSION}" INSTALL_K3S_EXEC="agent             --node-name ${WORKER_NAME}             --server https://$MASTER:6443             --token $TOKEN             --node-ip $WORKER_IP" sh -
 
           systemctl enable --now k3s-agent || true
           echo "Worker ${WORKER_NAME} joined successfully"
