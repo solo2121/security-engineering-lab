@@ -179,7 +179,7 @@ k3d-lab VM (Docker host)
 4. worker-1 and worker-2 wait for .cluster_state.json, then join K3s.
 5. kind-lab: Docker install → Kind install → cluster creation.
 6. k3d-lab: Docker install → K3d install → cluster creation.
-7. Linux labs: base packages plus extra lab disks.
+7. Linux labs: clean system, extra lab disks and the practice-VM hosts entries.
 8. Ansible nodes: base packages plus SSH key distribution.
 ```
 

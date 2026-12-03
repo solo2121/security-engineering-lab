@@ -46,6 +46,10 @@ ansible-playbook site.yml --tags docker --limit linux_labs
 ansible-playbook site.yml --limit k8s_master
 ```
 
+The Linux practice VMs boot without the Ansible SSH key. Create them with
+`LINUX_LAB_EXTRAS=true` before running playbooks against `linux_labs`, or
+limit the run to other groups.
+
 ## Shell steps these roles can stand in for
 
 * The duplicated "install curl/wget/git/jq/..." apt/dnf/zypper blocks for

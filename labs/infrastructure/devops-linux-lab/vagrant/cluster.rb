@@ -59,3 +59,4 @@ all_vms = cluster.merge(LINUX_LABS).merge(ansible_nodes).merge(kind_labs).merge(
 cli_vms = ARGV.select { |arg| all_vms.key?(arg) }
 VMS_TO_START = all_vms.select { |name, _| should_start?(name, LAB_PROFILE, START_VMS | cli_vms) }
 HOSTS_ENTRIES = all_vms.map { |n, c| "#{c[:ip]} #{n}" }.join("\n")
+LINUX_HOSTS_ENTRIES = LINUX_LABS.map { |n, c| "#{c[:ip]} #{n}" }.join("\n")

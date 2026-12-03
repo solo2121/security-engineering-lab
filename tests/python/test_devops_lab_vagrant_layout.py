@@ -84,3 +84,11 @@ def test_k3s_server_and_agents_install_the_same_pinned_version():
         installs = [line for line in text.splitlines() if "https://get.k3s.io |" in line]
         assert installs, script
         assert all('INSTALL_K3S_VERSION="${K3S_VERSION}"' in line for line in installs), script
+
+
+def test_linux_practice_vms_boot_clean_unless_extras_are_requested():
+    settings = (LAB / "vagrant" / "settings.rb").read_text(encoding="utf-8")
+    machine = (LAB / "vagrant" / "machine.rb").read_text(encoding="utf-8")
+    assert "ENV.fetch('LINUX_LAB_EXTRAS', 'false')" in settings
+    skip = machine.index("if clean_practice_vm?(cfg)")
+    assert skip < machine.index("provision_lab_env(vm)") < machine.index("common/base.sh")

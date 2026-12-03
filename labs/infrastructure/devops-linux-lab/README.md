@@ -440,6 +440,14 @@ vagrant ssh suse-lab     # openSUSE / SLES
 
 Practice topics: LVM, SELinux, networking, systemd, users and permissions, package management, cron, firewalls.
 
+These four VMs boot as clean systems for Linux+, LFCS and RHCSA study. They get the extra practice disks and the other practice VMs in `/etc/hosts`, and nothing else: no added packages, no `/vagrant` folder, no `lab.env` and no Ansible SSH key. Install what an exercise needs yourself. To get the DevOps setup instead:
+
+```bash
+LINUX_LAB_EXTRAS=true vagrant up ubuntu-lab
+```
+
+A VM created earlier keeps what was already installed. Recreate it with `vagrant destroy <vm>` and `vagrant up <vm>` (this deletes the VM and your work on it).
+
 `rocky-lab` and `alma-lab` run release 10 (the official Rocky image from `dl.rockylinux.org` and the `almalinux/10` box). Release 10 needs a CPU with x86-64-v3 support; if a VM does not boot, use the older boxes or Alma's `x86_64_v2` build. Override the boxes with environment variables:
 
 ```bash

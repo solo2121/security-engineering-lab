@@ -56,12 +56,14 @@ def configure_global(config)
     }
   end
 
-  # Lab environment file
-  config.vm.provision "shell", inline: render_provision("common/lab-env.sh", MASTER_IP: MASTER_IP, NETWORK_BASE: NETWORK_BASE, PROVIDER: PROVIDER, OPENTOFU_VERSION: OPENTOFU_VERSION, KIND_VERSION: KIND_VERSION, K3D_VERSION: K3D_VERSION, KUBECTL_VERSION: KUBECTL_VERSION, HARBOR_PASS: HARBOR_PASSWORD)
-
   # Snapshot trigger
   config.trigger.before :destroy do |trigger|
     trigger.name = "Snapshot warning"
     trigger.info = "VM will be destroyed. Consider taking a snapshot first: vagrant snapshot save pre-destroy"
   end
+end
+
+# Lab environment file (/vagrant/lab.env), for the DevOps lab VMs
+def provision_lab_env(vm)
+  vm.vm.provision "shell", inline: render_provision("common/lab-env.sh", MASTER_IP: MASTER_IP, NETWORK_BASE: NETWORK_BASE, PROVIDER: PROVIDER, OPENTOFU_VERSION: OPENTOFU_VERSION, KIND_VERSION: KIND_VERSION, K3D_VERSION: K3D_VERSION, KUBECTL_VERSION: KUBECTL_VERSION, HARBOR_PASS: HARBOR_PASSWORD)
 end

@@ -20,4 +20,9 @@ def should_start?(vm_name, profile, start_list)
   end
 end
 
+# True for a Linux practice VM that should get no DevOps lab setup.
+def clean_practice_vm?(cfg)
+  cfg[:role] == "lab" && !LINUX_LAB_EXTRAS
+end
+
 DEFAULT = { memory: 1024, cpus: 1 }.freeze

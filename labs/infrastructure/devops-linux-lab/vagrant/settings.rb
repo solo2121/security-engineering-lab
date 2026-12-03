@@ -12,6 +12,10 @@ FAST_BOOT = ENV['FAST_BOOT'] || 'false'
 K8S_API_HOST_PORT = ENV['K8S_API_HOST_PORT'] || '16443'
 DEBUG = ENV['DEBUG'] || 'false'
 CACHE_MODE = ENV['CACHE_MODE'] || 'zero'
+# The Linux practice VMs (ubuntu-lab, rocky-lab, alma-lab, suse-lab) boot as
+# clean systems for Linux+, LFCS and RHCSA study. LINUX_LAB_EXTRAS=true adds the
+# DevOps setup back: base packages, /vagrant, lab.env and the Ansible SSH key.
+LINUX_LAB_EXTRAS = ENV.fetch('LINUX_LAB_EXTRAS', 'false').downcase == 'true'
 # Boxes for the Enterprise Linux practice VMs. Override to try another build,
 # e.g. ROCKY_BOX=bento/rockylinux-9.6 ALMA_BOX=almalinux/9 vagrant up rocky-lab alma-lab
 #

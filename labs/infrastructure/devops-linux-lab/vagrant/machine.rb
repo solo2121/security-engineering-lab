@@ -47,6 +47,13 @@ def define_vm(config, name, cfg)
     # Attach extra disks for lab VMs
     attach_disks(vm, name) if LINUX_LABS.key?(name)
 
+    if clean_practice_vm?(cfg)
+      configure_clean_practice_vm(vm)
+      next
+    end
+
+    provision_lab_env(vm)
+
     # /etc/hosts configuration
     vm.vm.provision "shell", run: "always", inline: render_provision("common/lab-hosts.sh", HOSTS_ENTRIES: HOSTS_ENTRIES)
 
