@@ -205,10 +205,20 @@ temp/
 # ==========================================================
 
 .gitconfig
-.gitconfig.locallabs/infrastructure/devops-linux-lab/.cluster_state.json
+.gitconfig.local
+
+# DevOps lab files written into the lab directory while provisioning
+labs/infrastructure/devops-linux-lab/.cluster_state.json
+labs/infrastructure/devops-linux-lab/.cluster_state.json.tmp
+labs/infrastructure/devops-linux-lab/.cluster_ready
 labs/infrastructure/devops-linux-lab/.k3s_token
+labs/infrastructure/devops-linux-lab/kubeconfig.yaml
+labs/infrastructure/devops-linux-lab/lab.env
+labs/infrastructure/devops-linux-lab/ansible_key.pub
+labs/infrastructure/devops-linux-lab/terraform.tfstate
+labs/infrastructure/devops-linux-lab/.kube/
+labs/infrastructure/devops-linux-lab/.ssh/
 
 # Full demo recordings live in the media-v1 GitHub Release, not in Git.
 assets/demos/*.webm
 assets/demos/*.mp4
-labs/infrastructure/devops-linux-lab/.cluster_state.json
