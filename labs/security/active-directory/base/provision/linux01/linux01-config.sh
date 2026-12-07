@@ -21,7 +21,7 @@
       # Install vulnerable polkit version (CVE-2021-3560)
       echo "=== Installing vulnerable polkit version (CVE-2021-3560) ==="
       apt-get update
-      apt-get install -y policykit-1
+      apt-get install -y policykit-1 bash-completion
       cat > /etc/polkit-1/localauthority/50-local.d/vulnerable.pkla << 'EOF'
 [Vulnerable Policy]
 Identity=unix-user:*

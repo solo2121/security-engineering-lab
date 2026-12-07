@@ -2,7 +2,7 @@
 echo "Configuring Juice Shop"
 mkdir -p /var/log/lab
 apt-get update
-apt-get install -y docker.io
+apt-get install -y docker.io bash-completion
 systemctl start docker
 systemctl enable docker
 docker pull bkimminich/juice-shop

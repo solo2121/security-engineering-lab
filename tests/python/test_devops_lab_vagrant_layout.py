@@ -92,6 +92,11 @@ def test_linux_practice_vms_boot_clean_unless_extras_are_requested():
     assert "ENV.fetch('LINUX_LAB_EXTRAS', 'false')" in settings
     skip = machine.index("if clean_practice_vm?(cfg)")
     assert skip < machine.index("provision_lab_env(vm)") < machine.index("common/base.sh")
+    # Tab completion is the one package the clean VMs still get.
+    lab = (LAB / "vagrant" / "roles" / "lab.rb").read_text(encoding="utf-8")
+    assert "common/bash-completion.sh" in lab
+    base = (LAB / "provision" / "common" / "base.sh").read_text(encoding="utf-8")
+    assert base.count("bash-completion") == 3, "apt, dnf and zypper installs"
 
 
 def test_docker_roles_install_docker_when_the_box_has_none():
