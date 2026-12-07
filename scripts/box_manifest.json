@@ -1,18 +1,18 @@
 {
-  "_comment": "Every Vagrant box the labs download. tests/python/test_check_box_availability.py keeps this list in step with the Vagrantfiles; scripts/check_box_availability.py checks it against Vagrant Cloud. 'providers' must exist; 'optional_providers' are best effort and only reported.",
+  "_comment": "Every Vagrant box the labs download. tests/python/test_check_box_availability.py keeps this list in step with the Vagrantfiles; scripts/check_box_availability.py checks it against Vagrant Cloud. 'providers' must exist; 'optional_providers' and boxes marked 'optional' are best effort and only reported.",
   "boxes": [
     {"name": "almalinux/10", "providers": ["libvirt", "virtualbox"], "used_by": "devops-linux-lab alma-lab"},
     {"name": "bento/opensuse-leap-15.6", "providers": ["libvirt", "virtualbox"], "used_by": "devops-linux-lab suse-lab"},
     {"name": "bento/ubuntu-24.04", "providers": ["libvirt", "virtualbox"], "used_by": "devops-linux-lab"},
-    {"name": "deargle/metasploitable2", "version": "0.1.0", "providers": ["virtualbox"], "optional_providers": ["libvirt"], "used_by": "active-directory labs"},
+    {"name": "deargle/metasploitable2", "version": "0.0.4", "providers": ["virtualbox"], "optional_providers": ["libvirt"], "used_by": "active-directory labs"},
     {"name": "generic/ubuntu2204", "providers": ["libvirt", "virtualbox"], "used_by": "active-directory labs"},
-    {"name": "harmonnine/opnsense", "providers": ["virtualbox"], "used_by": "vlan-segmented opnsense"},
+    {"name": "harmonnine/opnsense", "providers": ["virtualbox"], "optional": true, "used_by": "vlan-segmented opnsense"},
     {"name": "harmonnine/opnsense-kvm", "providers": ["libvirt"], "used_by": "vlan-segmented opnsense"},
     {"name": "kalilinux/rolling", "version": "2026.1.0", "providers": ["libvirt", "virtualbox"], "used_by": "attacker VM"},
-    {"name": "peru/windows-10-enterprise-x64-eval", "providers": ["libvirt", "virtualbox"], "used_by": "active-directory labs"},
-    {"name": "peru/windows-server-2019-standard-x64-eval", "providers": ["libvirt", "virtualbox"], "used_by": "vlan-segmented"},
-    {"name": "peru/windows-server-2022-standard-x64-eval", "providers": ["libvirt", "virtualbox"], "used_by": "active-directory and hardening labs"},
-    {"name": "ubuntu/jammy64", "version": "20241007.0.0", "providers": ["virtualbox"], "optional_providers": ["libvirt"], "used_by": "juice-shop"}
+    {"name": "peru/windows-10-enterprise-x64-eval", "providers": ["libvirt"], "optional_providers": ["virtualbox"], "used_by": "active-directory labs"},
+    {"name": "peru/windows-server-2019-standard-x64-eval", "providers": ["libvirt"], "optional_providers": ["virtualbox"], "used_by": "vlan-segmented"},
+    {"name": "peru/windows-server-2022-standard-x64-eval", "providers": ["libvirt"], "optional_providers": ["virtualbox"], "used_by": "active-directory and hardening labs"},
+    {"name": "ubuntu/jammy64", "version": "20241002.0.0", "providers": ["virtualbox"], "optional_providers": ["libvirt"], "used_by": "juice-shop"}
   ],
   "urls": [
     {"name": "Rocky Linux 10 (libvirt)", "url": "https://dl.rockylinux.org/pub/rocky/10/images/x86_64/Rocky-10-Vagrant-Libvirt.latest.x86_64.vagrant.libvirt.box", "used_by": "devops-linux-lab rocky-lab"},

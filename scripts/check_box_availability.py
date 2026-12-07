@@ -88,6 +88,8 @@ def check_box(entry: dict, fetch: Callable[[str], dict] = fetch_box) -> tuple[st
     try:
         box = fetch(name)
     except NotFound:
+        if entry.get("optional"):
+            return OK, f"{name}: best-effort box no longer exists on Vagrant Cloud (not required)"
         return MISSING, f"{name}: the box no longer exists on Vagrant Cloud"
     except OSError as exc:
         return UNKNOWN, f"{name}: could not reach Vagrant Cloud ({exc})"

@@ -55,12 +55,12 @@ VM_CONFIG = {
     hostname: 'cloud-pentest', guest: :linux, vlan: 30, host_number: 80, autostart: true
   },
   'metasploitable2' => {
-    box: 'deargle/metasploitable2', box_version: '0.1.0', memory: 512, cpus: 1, disk_size: 10,
+    box: 'deargle/metasploitable2', box_version: '0.0.4', memory: 512, cpus: 1, disk_size: 10,
     hostname: 'metasploitable2', guest: :linux, vlan: 40, host_number: 12, autostart: true,
     ssh_username: 'msfadmin', ssh_password: 'msfadmin'
   },
   'juice-shop' => {
-    box: 'ubuntu/jammy64', box_version: '20241007.0.0', memory: 2048, cpus: 2, disk_size: 20,
+    box: 'ubuntu/jammy64', box_version: '20241002.0.0', memory: 2048, cpus: 2, disk_size: 20,
     hostname: 'juice-shop', guest: :linux, vlan: 40, host_number: 15, autostart: true
   }
 }

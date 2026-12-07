@@ -7,7 +7,7 @@ def define_juice_shop(config)
   # ===========================================================================
   config.vm.define "juice-shop" do |vm|
     vm.vm.box = "ubuntu/jammy64"
-    vm.vm.box_version = "20241007.0.0"
+    vm.vm.box_version = "20241002.0.0"
     vm.vm.hostname = "juice-shop"
 
     configure_network(vm, VM_IPS[:juice_shop])

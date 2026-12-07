@@ -70,6 +70,14 @@ def test_pinned_version_is_checked_not_the_current_one():
     assert gone == cba.MISSING and "9.9" in detail
 
 
+def test_optional_box_may_be_gone():
+    def gone(name):
+        raise cba.NotFound(name)
+
+    assert cba.check_box({"name": "a/b", "providers": ["virtualbox"], "optional": True}, gone)[0] == cba.OK
+    assert cba.check_box({"name": "a/b", "providers": ["virtualbox"]}, gone)[0] == cba.MISSING
+
+
 def test_unpinned_box_counts_older_versions_with_the_provider():
     # Vagrant installs the newest version that has the requested provider.
     older = {"version": "0.9", "providers": [{"name": "libvirt"}]}

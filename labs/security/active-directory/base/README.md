@@ -486,6 +486,13 @@ vagrant destroy -f
 
 ## VirtualBox Provider
 
+> [!NOTE]
+> **Windows boxes and VirtualBox:** as of December 2026 the `peru/windows-*-eval` boxes
+> on Vagrant Cloud are published for libvirt only, and the weekly box check
+> (`scripts/box_manifest.json`) reports it. The Windows VMs in this lab need
+> `--provider=libvirt`, or a VirtualBox-compatible Windows box that you supply and set
+> in the Vagrantfile.
+
 This lab's [`Vagrantfile`](Vagrantfile) supports both KVM/libvirt and
 VirtualBox from the same file — select the provider with `--provider` (or
 `VAGRANT_DEFAULT_PROVIDER`). It defines the same VM names, hostnames,

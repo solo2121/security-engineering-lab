@@ -194,6 +194,13 @@ bridge-utils
 
 ## VirtualBox Provider
 
+> [!NOTE]
+> **VirtualBox boxes:** as of December 2026 the weekly box check
+> (`scripts/box_manifest.json`) finds no VirtualBox build of the `peru/windows-*-eval`
+> boxes, and the `harmonnine/opnsense` box no longer exists. The Windows VMs and the
+> OPNsense router need `--provider=libvirt` (`harmonnine/opnsense-kvm`), or boxes that
+> you supply and set in `vagrant/vm_config.rb`.
+
 This lab's [`Vagrantfile`](Vagrantfile) supports both KVM/libvirt and
 VirtualBox from the same file — select the provider with `--provider` (or
 `VAGRANT_DEFAULT_PROVIDER`). It defines the same VLAN topology, VM
