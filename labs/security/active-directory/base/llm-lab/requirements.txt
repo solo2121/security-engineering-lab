@@ -3,4 +3,4 @@ uvicorn[standard]==0.55.0
 pydantic==2.14.4
 # opentelemetry-api 1.46.0 breaks FastAPI's telemetry, so every request returns 500.
 # Drop this pin once a FastAPI release works with the newer API.
-opentelemetry-api==1.45.3
+opentelemetry-api==1.46.1
