@@ -29,7 +29,7 @@ banner).
 
 - **One VM's provisioners:** edit `roles/<vm>.rb`.
 - **A VM's box, size, VLAN or IP:** edit `vm_config.rb`.
-- **A VLAN subnet:** edit `network.rb` (and `scripts/generate_topology_diagram.py`, which mirrors it).
+- **A VLAN subnet:** edit `network.rb` (and the VLAN table in `scripts/generate_lab_diagrams.py`; a test fails if they differ).
 - **Add a VM:** add it to `VM_CONFIG` and to the profiles, add a `roles/<vm>.rb` with a
   `provision_<vm>` function, a `require_relative` line in the Vagrantfile and a branch in `machine.rb`.
 - **Add a provisioner script:** put it under `provision/` and call `render_provision`.

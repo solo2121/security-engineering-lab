@@ -21,6 +21,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **VLAN and DevOps topology diagrams are SVG, generated and checked.** `vlan-topology.svg` and
+  `devops-topology.svg` replace the two 1.4 MB PNGs and use the style of the architecture diagrams. The DevOps PNG
+  had drifted from the lab (separate GitLab, Nexus and PostgreSQL hosts that do not exist, wrong IPs, no `kind-lab`,
+  `k3d-lab` or `cicd-server`, and "no internet access"). `scripts/generate_lab_diagrams.py` draws both, and
+  `tests/python/test_lab_diagrams.py` fails if the VLANs, VM names, IPs, sizes or services stop matching the Vagrant
+  files and README. It replaces `scripts/generate_topology_diagram.py`, its Graphviz CI job and
+  `test_topology_diagram_sync.py`.
+
 - **Architecture diagrams are generated SVGs.** `assets/diagrams/architecture-overview.svg` (about 10 KB, sized for
   the README) and `architecture-detail.svg` (for `docs/architecture/architecture.md`) replace the 3.3 MB PNG. They
   come from `scripts/generate_architecture_diagram.py`, and a test fails if they drift from the script or from the labs'

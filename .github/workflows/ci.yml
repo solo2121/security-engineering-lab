@@ -673,48 +673,6 @@ jobs:
           exit 0
 
   # ---------------------------------------------------------------------------
-  # Job 6b: Topology diagram smoke check (informational, never blocks)
-  #
-  # scripts/generate_topology_diagram.py renders the segmented AD lab's
-  # network diagram from a hand-maintained data mirror of the
-  # Vagrantfile's VLAN_CONFIG (see that script's docstring for the sync
-  # caveat). This job only confirms the script still runs and produces a
-  # PNG -- it does NOT diff the output against the Vagrantfile, so it
-  # catches library/API breakage, not semantic drift between the two
-  # files. It does not commit the generated image anywhere; regenerating
-  # and committing an updated diagram, if you want one, remains a manual
-  # step.
-  # ---------------------------------------------------------------------------
-  topology-diagram-smoke-check:
-    name: Topology Diagram Smoke Check (informational — never blocks)
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Set up Python 3.12
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: '3.12'
-          cache: 'pip'
-
-      - name: Install Graphviz and diagrams
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y graphviz
-          pip install diagrams --quiet
-
-      - name: Render the segmented AD topology diagram (informational)
-        run: |
-          python3 scripts/generate_topology_diagram.py --output /tmp/topology-smoke-check || {
-            echo "::warning::Topology diagram generation failed -- see log above. Not blocking the build."
-            exit 0
-          }
-          echo "Topology diagram rendered successfully (not committed anywhere)."
-
-  # ---------------------------------------------------------------------------
   # Job 6c: Ansible role linting
   #
   # Lints the DevOps lab roles under labs/infrastructure/devops-linux-lab/
