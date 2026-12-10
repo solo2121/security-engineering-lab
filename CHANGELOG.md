@@ -21,6 +21,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **AD base lab topology diagram is SVG, generated and checked.** `ad-pentest-topology.svg` replaces the PNG, which
+  still drew `exch01` and `sp01` (removed in v1.11), said "13+ components" and listed 6 workstations and servers. It
+  comes from `scripts/generate_lab_diagrams.py`, and `tests/python/test_lab_diagrams.py` checks the VMs, IPs, memory,
+  vCPUs and profile membership against `vagrant/constants.rb` and `vagrant/profiles.rb`.
 - **VLAN and DevOps topology diagrams are SVG, generated and checked.** `vlan-topology.svg` and
   `devops-topology.svg` replace the two 1.4 MB PNGs and use the style of the architecture diagrams. The DevOps PNG
   had drifted from the lab (separate GitLab, Nexus and PostgreSQL hosts that do not exist, wrong IPs, no `kind-lab`,

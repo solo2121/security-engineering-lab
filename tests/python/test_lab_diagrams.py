@@ -16,6 +16,7 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = PROJECT_ROOT / "scripts" / "generate_lab_diagrams.py"
+AD_DIR = PROJECT_ROOT / "labs/security/active-directory/base"
 VLAN_DIR = PROJECT_ROOT / "labs/security/active-directory/vlan-segmented/vagrant"
 DEVOPS_DIR = PROJECT_ROOT / "labs/infrastructure/devops-linux-lab"
 SVG_NS = "{http://www.w3.org/2000/svg}"
@@ -64,8 +65,68 @@ def test_each_readme_embeds_its_svg_and_the_pngs_are_gone():
     devops_readme = (DEVOPS_DIR / "README.md").read_text(encoding="utf-8")
     assert "diagrams/vlan-topology.svg" in vlan_readme
     assert "diagrams/devops-topology.svg" in devops_readme
-    for png in (VLAN_DIR.parent / "diagrams" / "vlan-topology.png", DEVOPS_DIR / "diagrams" / "devops-topology.png"):
+    ad_readme = (AD_DIR / "README.md").read_text(encoding="utf-8")
+    ad_guide = (AD_DIR / "docs" / "attack-guide.md").read_text(encoding="utf-8")
+    assert "diagrams/ad-pentest-topology.svg" in ad_readme and "diagrams/ad-pentest-topology.svg" in ad_guide
+    pngs = (
+        AD_DIR / "diagrams" / "ad-pentest-topology.png",
+        VLAN_DIR.parent / "diagrams" / "vlan-topology.png",
+        DEVOPS_DIR / "diagrams" / "devops-topology.png",
+    )
+    for png in pngs:
         assert not png.exists(), f"{png.name} should be replaced by the SVG"
+
+
+# --- AD base lab ---------------------------------------------------------------
+def _ad_table(name):
+    text = (AD_DIR / "vagrant/constants.rb").read_text(encoding="utf-8")
+    body = (
+        text.split(f"{name} = {{", 1)[1].split("}.freeze", 1)[0]
+        if "}.freeze" in text
+        else text.split(f"{name} = {{", 1)[1].split("\n}", 1)[0]
+    )
+    rows = re.findall(r"(\w+):\s*ENV\.fetch\('\w+',\s*'?([^',)]+)'?\)", body)
+    return {key.replace("_", "-"): value for key, value in rows}
+
+
+def _ad_drawn():
+    return {vm[0]: vm for _, _, vms in gen.AD_PANELS for vm in vms}
+
+
+def test_ad_vms_match_constants_rb():
+    ips, memory, cpus = _ad_table("VM_IPS"), _ad_table("VM_MEMORY"), _ad_table("VM_CPUS")
+    assert len(ips) == 11, "expected 11 VMs; the parse is broken"
+    drawn = _ad_drawn()
+    assert set(drawn) == set(ips) == set(memory) == set(cpus)
+    for name, (_, octet, _, _, mem, cpu) in drawn.items():
+        assert ips[name] == f"{gen.AD_PREFIX}{octet}", name
+        assert int(memory[name]) == mem and int(cpus[name]) == cpu, name
+
+
+def test_ad_subnet_and_guest_os_match_the_vagrant_files():
+    constants = (AD_DIR / "vagrant/constants.rb").read_text(encoding="utf-8")
+    assert f"'LAB_SUBNET', '{gen.AD_SUBNET}'" in constants
+    for name, (_, _, guest, _, _, _) in _ad_drawn().items():
+        machine = (AD_DIR / "vagrant/machines" / f"{name}.rb").read_text(encoding="utf-8")
+        box = re.search(r"vm\.vm\.box = (.+)", machine).group(1)
+        assert ("windows" in box) == (guest == "windows"), name
+
+
+def test_ad_profiles_match_profiles_rb():
+    text = (AD_DIR / "vagrant/profiles.rb").read_text(encoding="utf-8")
+    profiles = {k: v.split() for k, v in re.findall(r"'(\w+)'\s*=>\s*%w\[([^\]]*)\]", text)}
+    assert "kali" in text and "always created" in text
+    assert tuple(profiles["ad"]) == gen.AD_DEFAULT
+    everything = {"kali", "dc01", *profiles["full"], *gen.AD_DEFAULT}
+    assert everything == set(_ad_drawn())
+    assert set(gen.AD_ALWAYS) == {"kali", "dc01"}
+
+
+def test_ad_diagram_says_eleven_vms_and_six_by_default():
+    text = gen.AD_SVG.read_text(encoding="utf-8")
+    assert len(_ad_drawn()) == 11 and "11 VMs" in text
+    assert len(gen.AD_ALWAYS) + len(gen.AD_DEFAULT) == 6 and "starts 6" in text
+    assert not {"exch01", "sp01", "pnpt-internal"} & set(_ad_drawn())
 
 
 # --- VLAN lab ----------------------------------------------------------------

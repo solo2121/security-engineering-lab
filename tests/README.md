@@ -27,7 +27,7 @@ which CI runs separately.
 | `test_check_box_availability.py` | The Vagrant box availability check, and that `scripts/box_manifest.json` matches the boxes the labs really use |
 | `test_check_own_urls.py` | The check for dead links to this repository's own releases |
 | `test_base_lab_vagrant_layout.py`, `test_devops_lab_vagrant_layout.py`, `test_vlan_lab_vagrant_layout.py`, `test_hardening_lab_vagrant_layout.py` | That each lab's Vagrantfile loads every file under its `vagrant/` directory, in a valid order |
-| `test_lab_diagrams.py` | That the VLAN and DevOps topology SVGs match the generator, the Vagrant files and the README |
+| `test_lab_diagrams.py` | That the AD base, VLAN and DevOps topology SVGs match the generator, the Vagrant files and the README |
 | `test_detection_map.py` | That every link in the attack guides' Detection Map resolves |
 
 ## Running the Python tests

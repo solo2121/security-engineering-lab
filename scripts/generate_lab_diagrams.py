@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Generate the VLAN lab and DevOps lab topology diagrams as SVG.
+"""Generate the AD base lab, VLAN lab and DevOps lab topology diagrams as SVG.
 
+* labs/security/active-directory/base/diagrams/ad-pentest-topology.svg
 * labs/security/active-directory/vlan-segmented/diagrams/vlan-topology.svg
 * labs/infrastructure/devops-linux-lab/diagrams/devops-topology.svg
 
@@ -37,11 +38,50 @@ from generate_architecture_diagram import (  # noqa: E402
 )
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+AD_SVG = PROJECT_ROOT / "labs/security/active-directory/base/diagrams/ad-pentest-topology.svg"
 VLAN_SVG = PROJECT_ROOT / "labs/security/active-directory/vlan-segmented/diagrams/vlan-topology.svg"
 DEVOPS_SVG = PROJECT_ROOT / "labs/infrastructure/devops-linux-lab/diagrams/devops-topology.svg"
 
 PURPLE = "#a78bfa"
 CARD = "#0e1628"
+
+# --- AD base lab data (checked against vagrant/constants.rb, vagrant/profiles.rb and vagrant/machines/) ---
+AD_SUBNET = "172.28.128.0/24"
+AD_PREFIX = "172.28.128."
+# (panel, accent colour, VMs); a VM is (name, last octet, guest OS, role, memory in MB, vCPUs).
+AD_PANELS = (
+    ("ATTACKER", RED, (("kali", 10, "linux", "Attacker system", 4096, 2),)),
+    (
+        "ACTIVE DIRECTORY",
+        AMBER,
+        (
+            ("dc01", 21, "windows", "Domain controller", 4096, 2),
+            ("db01", 23, "windows", "Simulated SQL / SMB target", 4096, 2),
+            ("ca01-esc", 25, "windows", "Certificate authority (AD CS)", 4096, 2),
+        ),
+    ),
+    (
+        "DOMAIN MEMBERS",
+        BLUE,
+        (
+            ("win10", 30, "windows", "Domain workstation", 2048, 2),
+            ("linux01", 72, "linux", "Linux domain member", 1024, 1),
+            ("print01", 73, "windows", "Print server", 2048, 2),
+        ),
+    ),
+    (
+        "LAB TARGETS",
+        PURPLE,
+        (
+            ("llm01", 60, "linux", "LLM / AI platform", 4096, 4),
+            ("juice-shop", 15, "linux", "OWASP Juice Shop", 2048, 2),
+            ("cloud-pentest", 80, "linux", "LocalStack AWS lab", 2048, 2),
+            ("metasploitable2", 12, "linux", "Legacy vulnerable target", 512, 1),
+        ),
+    ),
+)
+AD_ALWAYS = ("kali", "dc01")  # created by every profile
+AD_DEFAULT = ("db01", "ca01-esc", "win10", "linux01")  # the default "ad" profile adds these
 
 # --- VLAN lab data (checked against vagrant/network.rb and vagrant/vm_config.rb) ---
 # (VLAN id, name, colour), in the order the columns are drawn.
@@ -106,6 +146,85 @@ def _vm(name: str) -> tuple[str, int, int, int]:
 def _spec(name: str) -> str:
     _, octet, memory, cpus = _vm(name)
     return f".{octet}  ·  {memory // 1024} GB  ·  {cpus} vCPU"
+
+
+# --- AD base lab diagram -----------------------------------------------------
+AD_DESC = (
+    "Network topology of the Active Directory pentest lab. Eleven VMs share one isolated network, "
+    "172.28.128.0/24 (lab.local), with static IPs. The attacker kali is at .10. The Active Directory VMs are "
+    "dc01 (.21), db01 (.23) and ca01-esc (.25). The domain members are win10 (.30), linux01 (.72) and print01 (.73). "
+    "The lab targets are llm01 (.60), juice-shop (.15), cloud-pentest (.80) and metasploitable2 (.12). kali and dc01 "
+    "start in every profile, the default ad profile adds db01, ca01-esc, win10 and linux01, and the rest are optional."
+)
+
+
+def _gb(memory_mb: int) -> str:
+    return f"{memory_mb // 1024} GB" if memory_mb >= 1024 else f"{memory_mb} MB"
+
+
+def build_ad() -> str:
+    width, height = 1200, 704
+    c = Canvas(width, height, "Active Directory Pentest Lab network topology", AD_DESC)
+    c.text(600, 36, "NETWORK TOPOLOGY", 13, RED, 700, "middle", spacing="2.4")
+    c.text(600, 78, "Active Directory Pentest Lab", 34, TEXT, 700, "middle")
+    c.text(600, 106, "One isolated network  ·  11 VMs  ·  the default profile starts 6", 15, MUTED, 400, "middle")
+
+    c.rect(40, 128, 1120, 34, PANEL, RED, 1.2, 17, stroke_opacity=0.7)
+    c.text(
+        600,
+        150,
+        f"Lab network {AD_SUBNET}  ·  lab.local  ·  static IPs, no DHCP, isolated from the internet",
+        12.5,
+        TEXT,
+        600,
+        "middle",
+    )
+
+    col_w, gap, x0, panel_y = 268, 16, 40, 196
+    card_h, step = 82, 92
+    panel_h = 52 + 4 * step
+    for i, (label, accent, vms) in enumerate(AD_PANELS):
+        x = x0 + i * (col_w + gap)
+        c.line(x + col_w / 2, 162, x + col_w / 2, panel_y - 2, arrow=True)
+        c.rect(x, panel_y, col_w, panel_h, PANEL, accent, 1.6, 14, stroke_opacity=0.85)
+        count = f"{len(vms)} VM{'S' if len(vms) > 1 else ''}"
+        c.text(x + 18, panel_y + 28, f"{label}  ·  {count}", 11.5, accent, 700, spacing="1.3")
+        for j, (name, octet, guest, role, memory, cpus) in enumerate(vms):
+            y = panel_y + 44 + j * step
+            c.rect(x + 12, y, col_w - 24, card_h, CARD, LINE, 1.2, 10)
+            c.text(x + 26, y + 25, name, 15, TEXT, 700)
+            c.text(x + col_w - 26, y + 24, guest.upper(), 9.5, MUTED, 700, "end", spacing="1")
+            c.text(
+                x + 26, y + 45, f"{AD_PREFIX}{octet}  ·  {_gb(memory)}  ·  {cpus} vCPU", 11.5, MUTED, 400, family=MONO
+            )
+            c.text(x + 26, y + 65, role, 12, TEXT)
+            if name in AD_ALWAYS:
+                c.text(x + col_w - 26, y + 65, "ALWAYS", 9.5, accent, 700, "end", spacing="1")
+            elif name not in AD_DEFAULT:
+                c.text(x + col_w - 26, y + 65, "OPTIONAL", 9.5, accent, 700, "end", spacing="1")
+
+    foot = panel_y + panel_h + 26
+    c.text(
+        600,
+        foot,
+        "ALWAYS starts in every profile. The default ad profile adds db01, ca01-esc, win10 and linux01. "
+        "OPTIONAL VMs start with LAB_PROFILE=web, cloud, llm or full.",
+        12,
+        MUTED,
+        400,
+        "middle",
+    )
+    c.text(
+        600,
+        foot + 20,
+        "Each VM also has a NAT interface for provisioning and package updates; the Windows VMs have its gateway "
+        "disabled. Intentionally vulnerable: run only on isolated systems you are authorized to test.",
+        12,
+        MUTED,
+        400,
+        "middle",
+    )
+    return c.render()
 
 
 # --- VLAN diagram -----------------------------------------------------------
@@ -268,11 +387,11 @@ def build_devops() -> str:
 
 def render_all() -> dict[Path, str]:
     """Output path -> SVG text for every diagram this script owns."""
-    return {VLAN_SVG: build_vlan(), DEVOPS_SVG: build_devops()}
+    return {AD_SVG: build_ad(), VLAN_SVG: build_vlan(), DEVOPS_SVG: build_devops()}
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Generate the VLAN and DevOps lab topology SVG diagrams.")
+    parser = argparse.ArgumentParser(description="Generate the AD base, VLAN and DevOps lab topology SVG diagrams.")
     parser.add_argument("--check", action="store_true", help="Do not write; exit 1 if the SVGs on disk differ.")
     args = parser.parse_args(argv)
 

@@ -32,7 +32,7 @@ Blue team: the [Detection Map](#detection-map) points each attack to the evidenc
 
 ### Network Map
 
-![AD Pentest Lab network topology diagram](../diagrams/ad-pentest-topology.png)
+![Topology of the AD pentest lab: 11 VMs on the isolated network 172.28.128.0/24 (lab.local)](../diagrams/ad-pentest-topology.svg)
 
 | Host | IP | OS | Role |
 |------|----|----|------|
