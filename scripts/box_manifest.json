@@ -4,7 +4,7 @@
     {"name": "almalinux/10", "providers": ["libvirt", "virtualbox"], "used_by": "devops-linux-lab alma-lab"},
     {"name": "bento/opensuse-leap-15.6", "providers": ["libvirt", "virtualbox"], "used_by": "devops-linux-lab suse-lab"},
     {"name": "bento/ubuntu-24.04", "providers": ["libvirt", "virtualbox"], "used_by": "devops-linux-lab"},
-    {"name": "deargle/metasploitable2", "version": "0.0.4", "providers": ["virtualbox"], "optional_providers": ["libvirt"], "used_by": "active-directory labs"},
+    {"name": "deargle/metasploitable2", "version": "0.0.4", "providers": ["libvirt"], "optional_providers": ["virtualbox"], "used_by": "active-directory labs"},
     {"name": "generic/ubuntu2204", "providers": ["libvirt", "virtualbox"], "used_by": "active-directory labs"},
     {"name": "harmonnine/opnsense", "providers": ["virtualbox"], "optional": true, "used_by": "vlan-segmented opnsense"},
     {"name": "harmonnine/opnsense-kvm", "providers": ["libvirt"], "used_by": "vlan-segmented opnsense"},
