@@ -5,7 +5,7 @@ This guide provides comprehensive instructions for setting up a host to deploy t
 - **KVM/libvirt** (default, Linux hosts only) — the environment each lab is developed and tested against, with the best performance for nested virtualization.
 - **VirtualBox** (cross-platform: Linux, macOS, Windows) — for hosts without KVM/libvirt, or non-Linux hosts. VirtualBox itself is Intel/AMD (x86_64) only and does not run on Apple Silicon/ARM.
 
-Each lab includes a Vagrantfile for both providers: the KVM/libvirt Vagrantfile at the lab root, and a VirtualBox Vagrantfile under `<lab-path>/virtualbox/`. Pick the section below that matches your host.
+Each lab includes a Vagrantfile for both providers: one `Vagrantfile` at the lab root that supports both providers, chosen with `--provider` or `VAGRANT_DEFAULT_PROVIDER`. Pick the section below that matches your host. Some third-party boxes (the Windows evaluation boxes, for example) are published for libvirt only; see [Known limitations](../known-limitations.md).
 
 ---
 
@@ -448,7 +448,7 @@ Before you continue using the labs, confirm the following:
   - **KVM/libvirt:** Libvirt is installed and running, KVM modules are loaded, and your user can manage libvirt domains.
   - **VirtualBox:** VirtualBox is installed, `VBoxManage --version` succeeds, and the `vboxdrv` kernel module is loaded (Linux only).
 - Required Vagrant plugins are installed for your provider.
-- The lab directory contains the expected `Vagrantfile` (root for KVM/libvirt, `virtualbox/` for VirtualBox).
+- The lab directory contains the expected `Vagrantfile` at the lab root (it supports both providers).
 - `vagrant up` starts the environment successfully.
 
 ---

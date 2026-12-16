@@ -28,6 +28,8 @@ which CI runs separately.
 | `test_check_own_urls.py` | The check for dead links to this repository's own releases |
 | `test_base_lab_vagrant_layout.py`, `test_devops_lab_vagrant_layout.py`, `test_vlan_lab_vagrant_layout.py`, `test_hardening_lab_vagrant_layout.py` | That each lab's Vagrantfile loads every file under its `vagrant/` directory, in a valid order |
 | `test_lab_diagrams.py` | That the AD base, VLAN and DevOps topology SVGs match the generator, the Vagrant files and the README |
+| `test_architecture_diagram.py` | That the two architecture SVGs match their generator and the labs' VM and profile counts |
+| `test_windows_isolation.py` | That Windows guests in the AD labs stay off the internet after a reboot |
 | `test_detection_map.py` | That every link in the attack guides' Detection Map resolves |
 
 ## Running the Python tests

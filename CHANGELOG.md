@@ -21,6 +21,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **The four Linux practice VMs boot clean.** `ubuntu-lab`, `rocky-lab`, `alma-lab` and `suse-lab` skip the lab
+  tooling by default and keep their three practice disks, for Linux+, LFCS and RHCSA study; `LINUX_LAB_EXTRAS=true`
+  restores the old setup. All Linux VMs, in the DevOps lab and the AD labs, also install `bash-completion`.
 - **AD base lab topology diagram is SVG, generated and checked.** `ad-pentest-topology.svg` replaces the PNG, which
   still drew `exch01` and `sp01` (removed in v1.11), said "13+ components" and listed 6 workstations and servers. It
   comes from `scripts/generate_lab_diagrams.py`, and `tests/python/test_lab_diagrams.py` checks the VMs, IPs, memory,
@@ -83,6 +86,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   secrets committed; DevOps port forwards are bound to `127.0.0.1`).
 - **VLAN Vagrantfile banner** says KVM/libvirt and VirtualBox, matching the unified file.
 - **CONTRIBUTING** lists every Make target.
+- **Provider support is stated honestly.** The `peru/windows-*-eval` boxes (every Windows VM, and the whole Windows
+  Server Hardening Lab) and `deargle/metasploitable2` are published for libvirt only, and the VLAN lab's OPNsense
+  router needs `harmonnine/opnsense-kvm`. The provider matrix, the known limitations, the Windows Hardening README
+  and both AD READMEs now say so, and `scripts/box_manifest.json` requires libvirt and treats VirtualBox as best
+  effort (`optional_providers`), so the weekly box check stops failing on builds that were never published.
+  `ubuntu/jammy64` and `deargle/metasploitable2` are pinned to the newest published versions.
+- **Setup guide no longer points to a `virtualbox/` folder.** Each lab has one `Vagrantfile` that supports both
+  providers; `docs/setup/installation.md` said otherwise.
+- **Docker is installed on `kind-lab`, `k3d-lab` and `cicd-server`.** The base box has no Docker, so the Kind and
+  K3d scripts failed. A new `provision/common/enable-docker.sh` installs it when it is missing.
+- **LLM lab CI pins `opentelemetry-api`.** Release 1.46.0 broke FastAPI (every request returned 500, so the
+  container never became healthy); the lab's `requirements.txt` pins the package (now 1.46.1) until a FastAPI
+  release makes the pin unnecessary.
+- **CI runs the VirtualBox Vagrantfile check on Ubuntu 24.04.** `ubuntu-latest` is Ubuntu 26.04, which Oracle's
+  `virtualbox-7.1` package does not install on. The Oracle key download now falls back to the keyserver quickly and
+  checks the fingerprint.
+- **Test and asset docs are current.** `tests/README.md` lists `test_architecture_diagram.py` and
+  `test_windows_isolation.py`, `docs/development.md` explains the box manifest fields, and `assets/README.md`
+  prefers generated SVG diagrams.
 
 ---
 

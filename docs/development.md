@@ -82,6 +82,9 @@ python3 scripts/check_own_urls.py           # links to this repo's own releases 
 
 The first also runs weekly in `.github/workflows/box-availability.yml`; when you add or
 change a box in a lab, update `scripts/box_manifest.json` (a test fails if they drift).
+Each entry lists the `providers` that must be published. Use `optional_providers` for a
+provider the labs support on a best-effort basis (it is reported, never fails the check), and
+`"optional": true` for a box that may disappear without failing it.
 
 List all available targets:
 

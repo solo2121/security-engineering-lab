@@ -109,10 +109,12 @@ On a small machine, see [Minimal Resource Deployment](./docs/guides/optimization
 
 | Lab | Linux x86_64 + libvirt | Intel/AMD x86_64 + VirtualBox | Apple Silicon (ARM64) |
 |---|:---:|:---:|:---:|
-| Active Directory Security Lab | Supported | Supported | Not supported |
-| Segmented Active Directory Lab | Supported | Supported | Not supported |
+| Active Directory Security Lab | Supported | Linux VMs only ¹ | Not supported |
+| Segmented Active Directory Lab | Supported | Linux VMs only ¹ | Not supported |
 | DevOps/DevSecOps Platform Lab | Supported | Supported | Not supported |
-| Windows Server Hardening Lab (experimental) | Supported | Supported | Not supported |
+| Windows Server Hardening Lab (experimental) | Supported | Not available ¹ | Not supported |
+
+¹ As of December 2026 the `peru/windows-*-eval` boxes are published for libvirt only, so the Windows VMs need libvirt, or a VirtualBox Windows box that you supply. `deargle/metasploitable2` is also libvirt only, and the VLAN lab's OPNsense router needs `harmonnine/opnsense-kvm` (libvirt). The weekly box check tracks this.
 
 "Supported" means the workflow is maintained and was validated on a reference host. It does not promise identical behavior on every kernel, provider release, plugin version or third-party box revision. Host requirements and Vagrant plugins are in [Platform support](./docs/setup/platform-support.md).
 
@@ -232,7 +234,7 @@ Use this project only for education, authorized research and defensive practice,
 
 - Full-profile deployments need 32 GB or more of host RAM and about 200 GB of free disk, depending on the lab and provider.
 - Libvirt needs a Linux host; VirtualBox targets Intel/AMD x86_64. Apple Silicon has no supported path.
-- Windows labs use Microsoft evaluation media; you are responsible for the Microsoft license terms.
+- Windows labs use Microsoft evaluation media; you are responsible for the Microsoft license terms. Those Windows boxes are published for libvirt only, so the Windows VMs do not deploy on VirtualBox without a box you supply (see the footnote under [Provider compatibility](#provider-compatibility)).
 - The Windows Server Hardening Lab is an experimental `v0.1.0` MVP.
 - The LLM lab's injection filter is heuristic and its offline mock model is deliberately gullible, so results with a real model differ. Ollama support is tested against a stub server only.
 - CI boots the LLM lab container but does not boot any VM or deploy every environment on every push.
