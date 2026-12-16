@@ -31,7 +31,7 @@ virsh nodeinfo                 # Hypervisor info
 # CPU: 16 cores available
 # RAM: 32GB available
 # Disk: 500GB available SSD
-# Can run: Full AD pentest lab (14 VMs) + DevOps lab (3 VMs)
+# Can run: Full AD pentest lab (11 VMs) + DevOps lab (3 core VMs)
 ```
 
 ### Storage Planning
@@ -39,8 +39,8 @@ virsh nodeinfo                 # Hypervisor info
 | Lab | VMs | Est. Disk/VM | Total Disk | Build Time |
 |-----|-----|--------------|-----------|-----------|
 | DevOps Linux | 3 | 20GB | 60GB | 15-20 min |
-| AD Pentest | 14 | 25-40GB | 250-350GB | 60-90 min |
-| Both Labs | 17 | Mixed | 310-410GB | 120+ min |
+| AD Pentest | 11 | 25-40GB | 250-350GB | 60-90 min |
+| Both Labs | 14 | Mixed | 310-410GB | 120+ min |
 
 ### Memory Planning
 
@@ -92,14 +92,14 @@ ping -c 1 8.8.8.8
 
 ```bash
 # 1. Pre-download base box (can be very slow first time)
-vagrant box add ubuntu/jammy64 --provider libvirt
+vagrant box add bento/ubuntu-24.04 --provider libvirt
 
 # Monitor download (in another terminal)
-watch -n 2 'du -sh ~/.vagrant.d/boxes/ubuntu-jammy64/*/provider_libvirt/box.img'
+watch -n 2 'du -sh ~/.vagrant.d/boxes/bento-VAGRANTSLASH-ubuntu-24.04/*/libvirt/box.img'
 
 # 2. Verify box is cached
 vagrant box list
-# Expected: ubuntu/jammy64 (libvirt, 20260530.0.0)
+# Expected: bento/ubuntu-24.04 (libvirt, <version>)
 
 # 3. Optional: Import into libvirt directly for speed
 sudo virsh vol-list --pool default
@@ -117,10 +117,10 @@ watch -n 5 'virsh list'
 watch -n 2 'free -h | head -2'
 
 # 3. Expected sequence:
-# - k3s-cp boots first
+# - devops-1 boots first
 # - Network provisioning
 # - k3s installation
-# - k3s-w1 and k3s-w2 boot in parallel
+# - worker-1 and worker-2 boot in parallel
 # - Worker registration to cluster
 
 # 4. Check progress
@@ -134,7 +134,7 @@ tail -f deployment.log | grep -E "Running provisioner|k3s|cluster"
 vagrant status
 
 # 2. SSH into control plane
-vagrant ssh k3s-cp
+vagrant ssh devops-1
 
 # Inside VM:
 # - Check nodes
@@ -153,11 +153,11 @@ systemctl status k3s
 exit
 
 # 3. Test network
-vagrant ssh k3s-cp -c 'ping -c 1 192.168.122.11'
+vagrant ssh devops-1 -c 'ping -c 1 worker-1'
 
 # 4. Document services
 echo "=== Lab Services ===" > lab-services.txt
-for vm in k3s-cp k3s-w1 k3s-w2; do
+for vm in devops-1 worker-1 worker-2; do
   echo "VM: $vm" >> lab-services.txt
   vagrant ssh $vm -c 'ip addr show eth1' >> lab-services.txt
 done
@@ -176,8 +176,7 @@ Phase 1: Domain Controller (Critical - must be ready first)
   
 Phase 2: Directory Services (Dependent on DC)
   ├─ CA01-ESC (Certificate Authority - AD CS ESC1/3/4/6/7/8 vulnerabilities)
-  ├─ DB01 (SQL Server)
-  └─ EXCH01 (Exchange)
+  └─ DB01 (SQL Server)
   
 Phase 3: Client/Attacker Systems (Once DC is ready)
   ├─ Kali (Attacker)
@@ -195,6 +194,7 @@ cd ~/labs/security-engineering-lab/labs/security/active-directory/base
 vagrant up dc01
 
 # 2. Monitor initialization (WILL BE SLOW - DC is large)
+# (vagrant-libvirt names domains <lab-directory>_<vm>, e.g. base_dc01; list them with `virsh list --all`)
 watch -n 10 'virsh dominfo dc01 | grep -E "State|CPU"'
 
 # 3. Check DC readiness
@@ -255,8 +255,8 @@ vagrant up llm01 cloud-pentest
 vagrant up
 
 # Option B: Selective start (to save resources)
-export VAGRANT_VMS="dc01,kali,llm01,cloud-pentest"
-vagrant up
+vagrant up dc01 kali
+LAB_PROFILE=full vagrant up llm01 cloud-pentest
 ```
 
 ### Phase 4: Lab Verification (10 minutes)
@@ -309,7 +309,7 @@ vagrant status
 # Check Kubernetes (if applicable)
 echo
 echo "=== Kubernetes Status ==="
-vagrant ssh k3s-cp -c 'kubectl get nodes' 2>/dev/null || echo "K3s not deployed"
+vagrant ssh devops-1 -c 'kubectl get nodes' 2>/dev/null || echo "K3s not deployed"
 
 # Check network
 echo
@@ -396,11 +396,11 @@ done
 # List all snapshots
 virsh snapshot-list --all
 
-# Revert to snapshot
-virsh snapshot-revert --domain k3s-cp initial
+# Revert to snapshot (use the domain name from `virsh list --all`, e.g. devops-linux-lab_devops-1)
+virsh snapshot-revert --domain devops-1 initial
 
 # Delete old snapshots
-virsh snapshot-delete --domain k3s-cp old-state
+virsh snapshot-delete --domain devops-1 old-state
 ```
 
 ### Strategy 2: Resource Monitoring
@@ -430,19 +430,17 @@ tar -czf vm-images-backup.tar.gz /var/lib/libvirt/images/
 vagrant resume
 
 # Export VM definition
-virsh dumpxml k3s-cp > k3s-cp.xml
+virsh dumpxml devops-1 > devops-1.xml
 ```
 
 ### Strategy 4: Scaling Management
 
 ```bash
 # Deploy only essential services
-export VAGRANT_VMS="dc01,kali"
-vagrant up
+vagrant up dc01 kali
 
-# Later, add more services
-unset VAGRANT_VMS
-vagrant up llm01 cloud-pentest
+# Later, add more services (these VMs are in the full profile)
+LAB_PROFILE=full vagrant up llm01 cloud-pentest
 
 # Monitor resource impact
 free -h before_and_after
@@ -483,7 +481,7 @@ sudo systemctl mask apt-daily-upgrade
 virt-top
 
 # 3. If sluggish, reduce VM count
-vagrant suspend k3s-w2
+vagrant suspend worker-2
 
 # 4. Re-enable when done
 sudo systemctl unmask apt-daily-upgrade
@@ -563,7 +561,7 @@ free -h
 # libvirt.memory = 1024  # Reduce from 2048
 
 # Or suspend non-essential VMs
-vagrant suspend k3s-w2
+vagrant suspend worker-2
 
 # Monitor memory
 watch -n 2 'free -h'

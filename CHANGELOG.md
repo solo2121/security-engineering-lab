@@ -105,6 +105,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Attack automation script no longer lists removed VMs.** `lab_attack_automation.py` still carried `exch01`,
   `sp01` and `pnpt-internal` (removed in v1.11) in its config, default addresses, host list and hostname pattern; the
   pattern now names the VMs that exist. An old `lab_config.json` that still has those keys keeps working.
+- **Deployment workflow guide matches the labs.** `docs/guides/workflows/lab-deployment-workflow.md` used
+  `ubuntu/jammy64` (no libvirt build) for the DevOps lab, the old `k3s-cp`, `k3s-w1` and `k3s-w2` VM names,
+  `EXCH01`, and 14 AD VMs, and started VMs with a `VAGRANT_VMS` variable that nothing reads. It now uses
+  `bento/ubuntu-24.04`, `devops-1`, `worker-1` and `worker-2`, 11 AD VMs, and `vagrant up <vm>` with
+  `LAB_PROFILE=full` for the optional VMs.
 - **Quickstart examples use a box that exists for both providers.** They used `ubuntu/jammy64`, which has no libvirt
   build, and labelled the VirtualBox example `virtualbox/Vagrantfile`; they now use `generic/ubuntu2204` and
   `Vagrantfile`.
