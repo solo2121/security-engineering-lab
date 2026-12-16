@@ -162,10 +162,10 @@ vagrant plugin list
 
 ```bash
 # KVM/libvirt
-vagrant box add ubuntu/jammy64 --provider libvirt
+vagrant box add generic/ubuntu2204 --provider libvirt
 
 # VirtualBox
-vagrant box add ubuntu/jammy64 --provider virtualbox
+vagrant box add generic/ubuntu2204 --provider virtualbox
 
 vagrant box list
 ```
@@ -180,7 +180,7 @@ vagrant box list
 # File: Vagrantfile
 Vagrant.configure("2") do |config|
   config.vm.define "web" do |web|
-    web.vm.box = "ubuntu/jammy64"
+    web.vm.box = "generic/ubuntu2204"
     web.vm.hostname = "web-server"
     web.vm.network "private_network", ip: "192.168.122.10"
 
@@ -202,10 +202,10 @@ end
 ### Basic Vagrantfile Example (VirtualBox)
 
 ```ruby
-# File: virtualbox/Vagrantfile
+# File: Vagrantfile
 Vagrant.configure("2") do |config|
   config.vm.define "web" do |web|
-    web.vm.box = "ubuntu/jammy64"
+    web.vm.box = "generic/ubuntu2204"
     web.vm.hostname = "web-server"
     web.vm.network "private_network", ip: "192.168.56.10"
 
@@ -238,7 +238,7 @@ Vagrant.configure("2") do |config|
 
   vms.each do |name, settings|
     config.vm.define name do |node|
-      node.vm.box = "ubuntu/jammy64"
+      node.vm.box = "generic/ubuntu2204"
       node.vm.hostname = name
       node.vm.network "private_network", ip: settings[:ip]
 
@@ -270,10 +270,10 @@ ls -la
 
 ```bash
 # KVM/libvirt
-vagrant box add ubuntu/jammy64 --provider libvirt
+vagrant box add generic/ubuntu2204 --provider libvirt
 
 # VirtualBox
-vagrant box add ubuntu/jammy64 --provider virtualbox
+vagrant box add generic/ubuntu2204 --provider virtualbox
 
 vagrant box list
 ```

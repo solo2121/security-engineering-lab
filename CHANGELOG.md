@@ -102,6 +102,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **CI runs the VirtualBox Vagrantfile check on Ubuntu 24.04.** `ubuntu-latest` is Ubuntu 26.04, which Oracle's
   `virtualbox-7.1` package does not install on. The Oracle key download now falls back to the keyserver quickly and
   checks the fingerprint.
+- **Attack automation script no longer lists removed VMs.** `lab_attack_automation.py` still carried `exch01`,
+  `sp01` and `pnpt-internal` (removed in v1.11) in its config, default addresses, host list and hostname pattern; the
+  pattern now names the VMs that exist. An old `lab_config.json` that still has those keys keeps working.
+- **Quickstart examples use a box that exists for both providers.** They used `ubuntu/jammy64`, which has no libvirt
+  build, and labelled the VirtualBox example `virtualbox/Vagrantfile`; they now use `generic/ubuntu2204` and
+  `Vagrantfile`.
 - **Test and asset docs are current.** `tests/README.md` lists `test_architecture_diagram.py` and
   `test_windows_isolation.py`, `docs/development.md` explains the box manifest fields, and `assets/README.md`
   prefers generated SVG diagrams.

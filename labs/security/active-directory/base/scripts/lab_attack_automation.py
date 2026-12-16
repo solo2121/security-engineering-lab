@@ -119,10 +119,7 @@ class LabConfig:
     win10_ip: str
     db01_ip: str
     ca01_esc_ip: str
-    exch01_ip: str
-    sp01_ip: str
     print01_ip: str
-    pnpt_internal_ip: str
     llm01_ip: str
     cloud_pentest_ip: str
     domain: str
@@ -131,7 +128,7 @@ class LabConfig:
     service_accounts: List[str]
     expected_subnet: str = "172.28.128.0/24"
     expected_hostname_pattern: str = (
-        r"^(dc01|kali|win10|db01|ca01-esc|exch01|sp01|print01|pnpt-internal|llm01|cloud-pentest)$"
+        r"^(dc01|kali|win10|db01|ca01-esc|linux01|print01|llm01|metasploitable2|juice-shop|cloud-pentest)$"
     )
     responder_interface: str = "eth0"
 
@@ -155,10 +152,7 @@ class LabConfig:
             win10_ip=data.get("win10_ip", "172.28.128.30"),
             db01_ip=data.get("db01_ip", "172.28.128.23"),
             ca01_esc_ip=data.get("ca01_esc_ip", "172.28.128.25"),
-            exch01_ip=data.get("exch01_ip", "172.28.128.70"),
-            sp01_ip=data.get("sp01_ip", "172.28.128.71"),
             print01_ip=data.get("print01_ip", "172.28.128.73"),
-            pnpt_internal_ip=data.get("pnpt_internal_ip", "172.28.128.50"),
             llm01_ip=data.get("llm01_ip", "172.28.128.60"),
             cloud_pentest_ip=data.get("cloud_pentest_ip", "172.28.128.80"),
             domain=data.get("domain", "lab.local"),
@@ -168,7 +162,7 @@ class LabConfig:
             expected_subnet=data.get("expected_subnet", "172.28.128.0/24"),
             expected_hostname_pattern=data.get(
                 "expected_hostname_pattern",
-                r"^(dc01|kali|win10|db01|ca01-esc|exch01|sp01|print01|pnpt-internal|llm01|cloud-pentest)$",
+                r"^(dc01|kali|win10|db01|ca01-esc|linux01|print01|llm01|metasploitable2|juice-shop|cloud-pentest)$",
             ),
             responder_interface=data.get("responder_interface", "eth0"),
             ca_name=data.get("ca_name", "LAB-ESC-CA"),
@@ -188,10 +182,7 @@ class LabConfig:
             "win10": self.win10_ip,
             "db01": self.db01_ip,
             "ca01_esc": self.ca01_esc_ip,
-            "exch01": self.exch01_ip,
-            "sp01": self.sp01_ip,
             "print01": self.print01_ip,
-            "pnpt": self.pnpt_internal_ip,
             "llm01": self.llm01_ip,
             "cloud": self.cloud_pentest_ip,
         }
@@ -510,10 +501,7 @@ class LabAttackAutomation:
                 "win10_ip": "172.28.128.30",
                 "db01_ip": "172.28.128.23",
                 "ca01_esc_ip": "172.28.128.25",
-                "exch01_ip": "172.28.128.70",
-                "sp01_ip": "172.28.128.71",
                 "print01_ip": "172.28.128.73",
-                "pnpt_internal_ip": "172.28.128.50",
                 "llm01_ip": "172.28.128.60",
                 "cloud_pentest_ip": "172.28.128.80",
                 "domain": "lab.local",
