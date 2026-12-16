@@ -194,7 +194,7 @@ cd ~/labs/security-engineering-lab/labs/security/active-directory/base
 vagrant up dc01
 
 # 2. Monitor initialization (WILL BE SLOW - DC is large)
-# (vagrant-libvirt names domains <lab-directory>_<vm>, e.g. base_dc01; list them with `virsh list --all`)
+# (the AD base lab sets an empty libvirt prefix, so its domains are named exactly like the VMs: dc01, kali, ...)
 watch -n 10 'virsh dominfo dc01 | grep -E "State|CPU"'
 
 # 3. Check DC readiness
@@ -388,6 +388,7 @@ vagrant winrm-command "sqlcmd -Q 'SELECT @@VERSION;'" --elevated
 
 ```bash
 # Create snapshots after successful deployment
+# (AD base lab: the domain name is the VM name. DevOps lab: prefix it with devops-linux-lab_)
 for vm in $(vagrant status | awk '/running/ {print $1}'); do
   virsh snapshot-create-as --domain $vm initial \
       --description "Clean deployment state"
@@ -396,11 +397,13 @@ done
 # List all snapshots
 virsh snapshot-list --all
 
-# Revert to snapshot (use the domain name from `virsh list --all`, e.g. devops-linux-lab_devops-1)
-virsh snapshot-revert --domain devops-1 initial
+# Revert to snapshot
+# DevOps lab domains are named <lab-folder>_<vm> (devops-linux-lab_devops-1); AD base lab domains
+# are just the VM name (dc01). Check yours with `virsh list --all`.
+virsh snapshot-revert --domain devops-linux-lab_devops-1 initial
 
 # Delete old snapshots
-virsh snapshot-delete --domain devops-1 old-state
+virsh snapshot-delete --domain devops-linux-lab_devops-1 old-state
 ```
 
 ### Strategy 2: Resource Monitoring
@@ -430,7 +433,7 @@ tar -czf vm-images-backup.tar.gz /var/lib/libvirt/images/
 vagrant resume
 
 # Export VM definition
-virsh dumpxml devops-1 > devops-1.xml
+virsh dumpxml devops-linux-lab_devops-1 > devops-1.xml
 ```
 
 ### Strategy 4: Scaling Management
