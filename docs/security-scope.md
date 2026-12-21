@@ -105,7 +105,7 @@ Before running any lab, ensure:
 
 ### Active Directory Attacks Lab
 ```
-⚠️ WARNING: This lab contains techniques for compromising Active Directory domains.
+WARNING: This lab contains techniques for compromising Active Directory domains.
 
 This content is ONLY for:
 - Internal security testing within your organization
@@ -134,7 +134,7 @@ Prohibited:
 
 ### Credential Attacks
 ```
-⚠️ WARNING: This lab includes brute force, credential spraying, and hash cracking.
+WARNING: This lab includes brute force, credential spraying, and hash cracking.
 
 Authorized use:
 - Testing account security on systems you manage
@@ -149,7 +149,7 @@ Prohibited:
 
 ---
 
-## 📋 Checklist Before Running Labs
+## Checklist Before Running Labs
 
 Before launching ANY security lab:
 
@@ -165,7 +165,7 @@ Before launching ANY security lab:
 
 ---
 
-## 🔄 Responsible Disclosure
+## Responsible Disclosure
 
 If you discover a vulnerability in this repository (e.g., security issue, malicious code):
 
@@ -182,33 +182,33 @@ See `SECURITY.md` for full vulnerability reporting policy.
 
 ---
 
-## 🏫 Teaching This Content
+## Teaching This Content
 
 If you're an educator using this repository:
 
 ### Required
-- ✅ Students sign acceptable use policy before accessing labs
-- ✅ Labs are isolated from institutional networks
-- ✅ Clear learning objectives for each exercise
-- ✅ Assessment focuses on defense/remediation, not just attacks
-- ✅ Content is covered in classroom context (not independent)
+- Students sign acceptable use policy before accessing labs
+- Labs are isolated from institutional networks
+- Clear learning objectives for each exercise
+- Assessment focuses on defense/remediation, not just attacks
+- Content is covered in classroom context (not independent)
 
 ### Recommended
-- 🎯 Combine attack labs with corresponding defense labs
-- 🎯 Use labs for red team / blue team exercises
-- 🎯 Teach threat modeling and risk assessment alongside techniques
-- 🎯 Require students to demonstrate ethical reasoning
-- 🎯 Document attendance and training records
+- Combine attack labs with corresponding defense labs
+- Use labs for red team / blue team exercises
+- Teach threat modeling and risk assessment alongside techniques
+- Require students to demonstrate ethical reasoning
+- Document attendance and training records
 
 ### Not Allowed
-- ❌ Providing lab access without supervision
-- ❌ Using labs to teach only offensive techniques (no defense component)
-- ❌ Allowing labs to be used for unauthorized testing
-- ❌ Sharing lab VMs or credentials with external parties
+- Providing lab access without supervision
+- Using labs to teach only offensive techniques (no defense component)
+- Allowing labs to be used for unauthorized testing
+- Sharing lab VMs or credentials with external parties
 
 ---
 
-## 📚 References
+## References
 
 - **Ethical Hacking**: EC-Council Code of Ethics
 - **Penetration Testing**: PTES (Penetration Testing Execution Standard)
