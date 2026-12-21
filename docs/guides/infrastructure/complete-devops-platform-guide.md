@@ -13,7 +13,7 @@
 
 ## Table of Contents
 
-1. [Executive Overview](#executive-overview)
+1. [Overview](#overview)
 2. [Architecture](#architecture)
 3. [Prerequisites & System Requirements](#prerequisites--system-requirements)
 4. [Phase 0: Local Lab Setup](#phase-0-local-lab-setup)
@@ -33,9 +33,9 @@
 
 ---
 
-## Executive Overview
+## Overview
 
-This guide builds a **production-grade DevOps platform** suitable for learning, testing, and portfolio development. It integrates:
+This guide builds a DevOps stack on one VM, for learning and testing. It uses:
 
 - **Vagrant + KVM/QEMU** → Reproducible VM infrastructure
 - **Docker** → Containerization runtime
@@ -50,12 +50,7 @@ This guide builds a **production-grade DevOps platform** suitable for learning, 
 - **Kyverno** → Policy as Code
 - **Chaos Mesh** → Resilience testing
 
-**Why consolidated into one guide?**
-- Single source of truth
-- Seamless progression from basics to production concepts
-- Elimination of redundancy
-- Clear, professional structure
-- Easily adjustable for different hardware profiles
+I put it all in one guide so each phase builds on the last and nothing is repeated.
 
 ---
 
@@ -216,7 +211,7 @@ virsh list --all
 echo "KVM is ready!" || echo "KVM setup failed"
 ```
 
-### 0.2 Production-Grade Vagrantfile
+### 0.2 Vagrantfile
 
 Create `Vagrantfile` in your lab directory:
 
