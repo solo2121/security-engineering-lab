@@ -1,6 +1,6 @@
 # llm01 — OWASP Top 10 for LLM Applications Training Lab
 
-> **⚠️ SAFETY WARNING**
+> **SAFETY WARNING**
 > This application intentionally contains vulnerable code paths for education. It runs
 > **only** on the isolated `llm01` VM, on the lab's private network. It must never be
 > exposed to the public internet or run on a production host. Every "vulnerable"
