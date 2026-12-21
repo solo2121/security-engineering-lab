@@ -48,13 +48,13 @@ Libvirt with KVM runs guests on the Linux kernel's own hypervisor, with no emula
 
 ### Verify KVM Support:
 
-```bash id="kvmchk1"
+```bash
 egrep -c '(vmx|svm)' /proc/cpuinfo
 ```
 
 If output is greater than 0, virtualization is supported.
 
-```bash id="kvmchk2"
+```bash
 kvm-ok
 lsmod | grep kvm
 ```
@@ -65,7 +65,7 @@ lsmod | grep kvm
 
 ### 3.1 Install Base Packages
 
-```bash id="inst1"
+```bash
 sudo apt update && sudo apt full-upgrade -y
 
 sudo apt install -y qemu qemu-kvm libvirt-daemon-system libvirt-clients \
@@ -76,7 +76,7 @@ bridge-utils virt-manager cpu-checker libguestfs-tools
 
 ### 3.2 Configure User Permissions
 
-```bash id="perm1"
+```bash
 sudo usermod -aG libvirt $(whoami)
 sudo usermod -aG kvm $(whoami)
 newgrp libvirt
@@ -86,17 +86,17 @@ newgrp libvirt
 
 ### 3.3 Install Vagrant and Plugins
 
-```bash id="vg1"
-curl -fsSL https://apt.releases.hashicorp.com/gpg | sudo apt-key add -
+```bash
+curl -fsSL https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
 
-sudo apt-add-repository "deb [arch=amd64] https://apt.releases.hashicorp.com $(lsb_release -cs) main"
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
 
 sudo apt update && sudo apt install vagrant -y
 ```
 
 Install plugins:
 
-```bash id="vg2"
+```bash
 vagrant plugin install vagrant-libvirt
 vagrant plugin install vagrant-mutate
 ```
@@ -105,7 +105,7 @@ vagrant plugin install vagrant-mutate
 
 ### 3.4 Verify Installation
 
-```bash id="ver1"
+```bash
 virsh list --all
 systemctl is-active libvirtd
 vagrant --version
@@ -117,7 +117,7 @@ vagrant --version
 
 ### 4.1 Check Storage Pools
 
-```bash id="pool1"
+```bash
 virsh pool-list --all
 virsh pool-info default
 ```
@@ -126,7 +126,7 @@ virsh pool-info default
 
 ### 4.2 Recreate Default Pool
 
-```bash id="pool2"
+```bash
 sudo mkdir -p /var/lib/libvirt/images
 sudo chown -R root:libvirt /var/lib/libvirt/images
 sudo chmod -R 775 /var/lib/libvirt/images
@@ -140,7 +140,7 @@ virsh pool-autostart default
 
 ### 4.3 Additional Storage Pool
 
-```bash id="pool3"
+```bash
 sudo mkdir -p /mnt/vm-storage
 sudo chown root:libvirt /mnt/vm-storage
 sudo chmod 775 /mnt/vm-storage
@@ -156,7 +156,7 @@ virsh pool-autostart fast-storage
 
 ### Initialize VM
 
-```bash id="vm1"
+```bash
 mkdir -p ~/vagrant-projects/ubuntu && cd ~/vagrant-projects/ubuntu
 vagrant init generic/ubuntu2204
 ```
@@ -165,7 +165,7 @@ vagrant init generic/ubuntu2204
 
 ### Start VM
 
-```bash id="vm2"
+```bash
 vagrant up --provider=libvirt
 ```
 
@@ -173,7 +173,7 @@ vagrant up --provider=libvirt
 
 ### SSH Access
 
-```bash id="vm3"
+```bash
 vagrant ssh
 ```
 
@@ -181,7 +181,7 @@ vagrant ssh
 
 ### VM Control
 
-```bash id="vm4"
+```bash
 vagrant suspend
 vagrant resume
 vagrant halt
@@ -192,7 +192,7 @@ vagrant destroy
 
 ### Status
 
-```bash id="vm5"
+```bash
 vagrant status
 vagrant global-status
 ```
@@ -203,7 +203,7 @@ vagrant global-status
 
 ### CPU and Memory
 
-```ruby id="adv1"
+```ruby
 config.vm.provider :libvirt do |libvirt|
   libvirt.memory = 4096
   libvirt.cpus = 4
@@ -216,7 +216,7 @@ end
 
 ### Disk Configuration
 
-```ruby id="adv2"
+```ruby
 libvirt.disk_bus = "virtio"
 libvirt.disk_size = "50G"
 ```
@@ -225,7 +225,7 @@ libvirt.disk_size = "50G"
 
 ### Additional Disks
 
-```ruby id="adv3"
+```ruby
 libvirt.storage :file, size: "20G", type: "qcow2"
 ```
 
@@ -235,7 +235,7 @@ libvirt.storage :file, size: "20G", type: "qcow2"
 
 ### NAT Network
 
-```ruby id="net1"
+```ruby
 config.vm.network "private_network", type: "nat"
 ```
 
@@ -243,7 +243,7 @@ config.vm.network "private_network", type: "nat"
 
 ### Bridged Network
 
-```ruby id="net2"
+```ruby
 config.vm.network "public_network", dev: "br0", mode: "bridge"
 ```
 
@@ -251,7 +251,7 @@ config.vm.network "public_network", dev: "br0", mode: "bridge"
 
 ### Static IP Network
 
-```ruby id="net3"
+```ruby
 config.vm.network "private_network", ip: "192.168.50.4"
 ```
 
@@ -259,7 +259,7 @@ config.vm.network "private_network", ip: "192.168.50.4"
 
 ## 8. Snapshot Management
 
-```bash id="snap1"
+```bash
 vagrant snapshot save "clean-install"
 vagrant snapshot list
 vagrant snapshot restore "clean-install"
@@ -272,7 +272,7 @@ vagrant snapshot delete "clean-install"
 
 ### Hugepages
 
-```ruby id="perf1"
+```ruby
 libvirt.memory_backing :hugepages
 ```
 
@@ -280,7 +280,7 @@ libvirt.memory_backing :hugepages
 
 ### CPU Pinning
 
-```ruby id="perf2"
+```ruby
 libvirt.cputune :vcpupin => [
   { :vcpu => 0, :cpuset => "0" },
   { :vcpu => 1, :cpuset => "1" }
@@ -291,7 +291,7 @@ libvirt.cputune :vcpupin => [
 
 ### IO Threads
 
-```ruby id="perf3"
+```ruby
 libvirt.io_threads = 4
 ```
 
@@ -301,7 +301,7 @@ libvirt.io_threads = 4
 
 ### Storage Pool Issues
 
-```bash id="tr1"
+```bash
 virsh pool-destroy default
 virsh pool-undefine default
 ```
@@ -310,7 +310,7 @@ virsh pool-undefine default
 
 ### Permission Issues
 
-```bash id="tr2"
+```bash
 sudo chown -R root:libvirt /var/lib/libvirt
 sudo chmod -R 775 /var/lib/libvirt
 ```
@@ -319,7 +319,7 @@ sudo chmod -R 775 /var/lib/libvirt
 
 ### Logs
 
-```bash id="tr3"
+```bash
 journalctl -u libvirtd -f
 sudo cat /var/log/libvirt/qemu/*.log
 vagrant up --debug > vagrant.log
@@ -331,7 +331,7 @@ vagrant up --debug > vagrant.log
 
 ### Basic
 
-```ruby id="ex1"
+```ruby
 Vagrant.configure("2") do |config|
   config.vm.box = "generic/ubuntu2204"
 
@@ -346,9 +346,9 @@ end
 
 ### Advanced
 
-```ruby id="ex2"
+```ruby
 Vagrant.configure("2") do |config|
-  config.vm.box = "centos/8"
+  config.vm.box = "almalinux/10"
 
   config.vm.provider :libvirt do |libvirt|
     libvirt.memory = 4096
