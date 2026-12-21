@@ -1,6 +1,6 @@
 # Lab Deployment Workflow Guide
 
-Detailed workflows and best practices for deploying and managing the security-engineering-lab. For the reverse operation — snapshot revert, VM rebuild, full teardown, and host network cleanup — see [`lab-reset-and-cleanup.md`](lab-reset-and-cleanup.md).
+Workflows for deploying and managing the security-engineering-lab. For the reverse operation — snapshot revert, VM rebuild, full teardown, and host network cleanup — see [`lab-reset-and-cleanup.md`](lab-reset-and-cleanup.md).
 
 ---
 
@@ -291,7 +291,7 @@ vagrant status >> lab-status.txt
 
 ## Post-Deployment Verification
 
-### Comprehensive Lab Validation
+### Lab Validation
 
 ```bash
 # Create validation script
