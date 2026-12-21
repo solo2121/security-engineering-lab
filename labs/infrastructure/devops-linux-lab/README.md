@@ -5,9 +5,9 @@
 [![Version](https://img.shields.io/badge/version-8.2.0-green)](https://github.com/solo2121/security-engineering-lab)
 [![Vagrant](https://img.shields.io/badge/Vagrant-%3E%3D2.4-1563FF)](https://www.vagrantup.com/)
 
-**Version 8.2.0 — Enterprise DevSecOps Lab with Integrated CI/CD Platform**
+**Version 8.2.0: DevSecOps lab with an integrated CI/CD server**
 
-A full enterprise-grade cloud-native lab built with Vagrant and KVM/libvirt. Designed for hands-on learning, certification practice, and portfolio development across Kubernetes, GitOps, IaC, observability, and runtime security.
+A multi-VM lab built with Vagrant on KVM/libvirt or VirtualBox, for practice with Kubernetes, GitOps, IaC, observability and runtime security, and for certification study.
 
 ---
 
