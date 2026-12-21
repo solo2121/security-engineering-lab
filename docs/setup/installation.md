@@ -1,11 +1,11 @@
 # Installation Guide
 
-This guide provides comprehensive instructions for setting up a host to deploy the lab environments in this repository. The labs are provisioned using Vagrant and support two providers:
+This guide covers setting up a host to deploy the lab environments in this repository. The labs are provisioned using Vagrant and support two providers:
 
 - **KVM/libvirt** (default, Linux hosts only) — the environment each lab is developed and tested against, with the best performance for nested virtualization.
 - **VirtualBox** (cross-platform: Linux, macOS, Windows) — for hosts without KVM/libvirt, or non-Linux hosts. VirtualBox itself is Intel/AMD (x86_64) only and does not run on Apple Silicon/ARM.
 
-Each lab includes a Vagrantfile for both providers: one `Vagrantfile` at the lab root that supports both providers, chosen with `--provider` or `VAGRANT_DEFAULT_PROVIDER`. Pick the section below that matches your host. Some third-party boxes (the Windows evaluation boxes, for example) are published for libvirt only; see [Known limitations](../known-limitations.md).
+Each lab has one `Vagrantfile` at its root that supports both providers; choose with `--provider` or `VAGRANT_DEFAULT_PROVIDER`. Pick the section below that matches your host. Some third-party boxes (the Windows evaluation boxes, for example) are published for libvirt only; see [Known limitations](../known-limitations.md).
 
 ---
 
