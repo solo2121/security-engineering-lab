@@ -1,7 +1,7 @@
 
 ---
 
-# LLM Security Hands-On Lab 2026
+# LLM Security Lab 2026
 
 **CompTIA SecAI+ Aligned • OWASP LLM Top 10 • MITRE ATLAS • EU AI Act • NIST RMF**
 
@@ -29,7 +29,7 @@ No single control is sufficient — **layered defenses are required**.
 11. [OWASP LLM08: Excessive Agency](#10-owasp-llm08-excessive-agency)
 12. [OWASP LLM09: Overreliance on LLM Output](#11-owasp-llm09-overreliance-on-llm-output)
 13. [OWASP LLM10: Model Theft](#12-owasp-llm10-model-theft)
-14. [RAG Attack & Defense Deep Dive](#13-rag-attack--defense-deep-dive)
+14. [RAG Attack & Defense](#13-rag-attack--defense)
 15. [AI Agent Security](#14-ai-agent-security)
 16. [Output-to-Tool Injection (Critical Modern Risk)](#15-output-to-tool-injection-critical-modern-risk)
 17. [Evasion Attacks vs Prompt Injection](#16-evasion-attacks-vs-prompt-injection)
@@ -918,7 +918,7 @@ class ModelTheftPrevention:
 
 ---
 
-# 13. RAG Attack & Defense Deep Dive
+# 13. RAG Attack & Defense
 
 ## Attack: Poisoned Document in Vector DB
 
