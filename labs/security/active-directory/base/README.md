@@ -4,8 +4,6 @@
 [![Platform](https://img.shields.io/badge/platform-KVM%2Flibvirt%20%7C%20VirtualBox-blue)](https://www.linux-kvm.org/)
 [![VMs](https://img.shields.io/badge/VMs-11-orange)](https://www.vagrantup.com/)
 [![Attack Paths](https://img.shields.io/badge/Attack%20Paths-60%2B-red)](https://github.com/solo2121/security-engineering-lab)
-[![Python](https://img.shields.io/badge/Python-57%25-blue)](https://www.python.org/)
-[![Shell](https://img.shields.io/badge/Shell-42%25-darkgreen)](https://www.gnu.org/software/bash/)
 
 Active Directory penetration testing lab built with Vagrant, supporting both KVM/libvirt and VirtualBox from a single unified Vagrantfile. Simulates modern corporate attack surfaces with up to 11 VMs and 60+ realistic attack paths, selectable via [Lab Profiles](#lab-profiles) — the default `ad` profile brings up 6 VMs (~19GB RAM); `LAB_PROFILE=full` brings up all 11 (~29.5GB RAM).
 
@@ -67,7 +65,7 @@ Users are responsible for complying with all applicable laws.
 | Resource Requirements | 24GB+ RAM, 150GB+ storage |
 
 > **Note:** Exchange Server (`exch01`), SharePoint (`sp01`), and the internal
-> pentest node (`pnpt-internal`) were removed in v1.11 to streamline the lab.
+> pentest node (`pnpt-internal`) were removed in v1.11.
 > See [Changelog](#changelog) for details.
 
 ### Components
