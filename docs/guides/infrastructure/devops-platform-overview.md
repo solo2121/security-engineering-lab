@@ -47,7 +47,7 @@
 
 # Lab Overview
 
-A fully structured end-to-end DevOps lab using:
+A single-host DevOps lab using:
 
 - CI/CD: Jenkins
 
@@ -77,7 +77,7 @@ This lab is designed for:
 - Debian-based systems with minor adjustments
 
 
-This project avoids hardcoded OS versions to ensure long-term compatibility.
+OS versions are not hardcoded, so the lab keeps working when a distribution releases a new version.
 
 ---
 
