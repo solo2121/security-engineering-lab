@@ -13,11 +13,11 @@ A multi-VM lab built with Vagrant on KVM/libvirt or VirtualBox, for practice wit
 
 ## Recent Additions
 
-- **Integrated CI/CD Platform:** Added a dedicated `cicd-server` VM running Gitea, Jenkins, SonarQube, Vault, and OWASP ZAP for end-to-end DevSecOps pipeline practice.
-- **Realistic Attack Scenarios:** Expanded the lab with modern, realistic attack scenarios and intentionally vulnerable deployments to bridge the gap between infrastructure engineering and security.
-- **IaC Security Practice:** Added a Terraform state file with exposed secrets to practice secret management and IaC security scanning.
-- **AI Security Testing:** Added an indirect prompt injection (RAG) scenario to practice securing AI/LLM pipelines integrated with enterprise infrastructure.
-- **Active Directory Threat Coverage:** Added modern enterprise attack scenarios to reflect current real-world Active Directory threats.
+- **CI/CD server:** a `cicd-server` VM running Gitea, Jenkins, SonarQube, Vault and OWASP ZAP (details below).
+- **Vulnerable deployments:** intentionally vulnerable deployments and attack scenarios for security practice.
+- **IaC security:** a Terraform state file with exposed secrets, for secret-management and IaC scanning practice.
+- **AI security:** an indirect prompt injection (RAG) scenario.
+- **Active Directory:** additional attack scenarios.
 
 ---
 
