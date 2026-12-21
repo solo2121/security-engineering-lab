@@ -7,9 +7,9 @@
 [![Python](https://img.shields.io/badge/Python-57%25-blue)](https://www.python.org/)
 [![Shell](https://img.shields.io/badge/Shell-42%25-darkgreen)](https://www.gnu.org/software/bash/)
 
-Enterprise-grade Active Directory penetration testing lab built with Vagrant, supporting both KVM/libvirt and VirtualBox from a single unified Vagrantfile. Simulates modern corporate attack surfaces with up to 11 VMs and 60+ realistic attack paths, selectable via [Lab Profiles](#lab-profiles) — the default `ad` profile brings up 6 VMs (~19GB RAM); `LAB_PROFILE=full` brings up all 11 (~29.5GB RAM).
+Active Directory penetration testing lab built with Vagrant, supporting both KVM/libvirt and VirtualBox from a single unified Vagrantfile. Simulates modern corporate attack surfaces with up to 11 VMs and 60+ realistic attack paths, selectable via [Lab Profiles](#lab-profiles) — the default `ad` profile brings up 6 VMs (~19GB RAM); `LAB_PROFILE=full` brings up all 11 (~29.5GB RAM).
 
-> **VirtualBox users:** this lab's `Vagrantfile` supports VirtualBox as well as KVM/libvirt (for hosts without KVM/libvirt, including macOS and Windows) — select it with `--provider=virtualbox`. See [VirtualBox Provider](#virtualbox-provider).
+> **VirtualBox users:** this lab's `Vagrantfile` supports VirtualBox as well as KVM/libvirt (for hosts without KVM/libvirt, including macOS and Windows) — select it with `--provider=virtualbox`. The Windows VMs and `metasploitable2` have no VirtualBox box, so on VirtualBox only the Linux VMs deploy unless you supply your own boxes. See [VirtualBox Provider](#virtualbox-provider).
 
 ---
 
@@ -91,7 +91,7 @@ Users are responsible for complying with all applicable laws.
 ## Target Audience
 
 - Red Teamers — Full exploitation and evasion techniques.
-- Penetration Testers — Real-world assessment scenarios.
+- Penetration Testers — Practice assessing a full domain.
 - Security Engineers — Defensive controls and remediation.
 - Students preparing for cloud security certifications, including AWS, Azure, and GCP.
 
