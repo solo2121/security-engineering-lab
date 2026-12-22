@@ -1,7 +1,7 @@
 # Platform support and prerequisites
 
 Provider support, host requirements and Vagrant plugins. The short version is in the
-[root README](../../README.md#provider-compatibility).
+[root README](../../README.md#supported-virtualization-platforms).
 
 ## Provider compatibility
 

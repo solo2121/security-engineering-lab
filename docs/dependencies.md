@@ -12,7 +12,7 @@ replacing them.
 
 The labs are provisioned with Vagrant and support two providers: **KVM/libvirt**
 (the default, Linux-only) and **VirtualBox** (cross-platform). See the
-[README's Provider compatibility section](../README.md#provider-compatibility) for
+[README's Supported virtualization platforms section](../README.md#supported-virtualization-platforms) for
 an overview and [`docs/setup/installation.md`](setup/installation.md) for
 full setup steps.
 
