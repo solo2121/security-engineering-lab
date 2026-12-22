@@ -7,10 +7,10 @@
 
 ---
 
-## SECURITY NOTE
+## Security note
 
-All LLM inputs, outputs, and retrieved documents must be treated as **UNTRUSTED by default**.
-No single control is sufficient — **layered defenses are required**.
+Treat all LLM inputs, outputs and retrieved documents as **untrusted by default**.
+No single control is enough, so layer your defenses.
 
 ---
 
