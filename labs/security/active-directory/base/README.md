@@ -5,7 +5,7 @@
 [![VMs](https://img.shields.io/badge/VMs-11-orange)](https://www.vagrantup.com/)
 [![Attack Paths](https://img.shields.io/badge/Attack%20Paths-60%2B-red)](https://github.com/solo2121/security-engineering-lab)
 
-Active Directory penetration testing lab built with Vagrant, supporting both KVM/libvirt and VirtualBox from a single unified Vagrantfile. Simulates modern corporate attack surfaces with up to 11 VMs and 60+ realistic attack paths, selectable via [Lab Profiles](#lab-profiles) — the default `ad` profile brings up 6 VMs (~19GB RAM); `LAB_PROFILE=full` brings up all 11 (~29.5GB RAM).
+Active Directory penetration testing lab built with Vagrant, supporting both KVM/libvirt and VirtualBox from a single unified Vagrantfile. Simulates a corporate Active Directory environment with up to 11 VMs and 60+ attack paths, selectable via [Lab Profiles](#lab-profiles) — the default `ad` profile brings up 6 VMs (~19GB RAM); `LAB_PROFILE=full` brings up all 11 (~29.5GB RAM).
 
 > **VirtualBox users:** this lab's `Vagrantfile` supports VirtualBox as well as KVM/libvirt (for hosts without KVM/libvirt, including macOS and Windows) — select it with `--provider=virtualbox`. The Windows VMs and `metasploitable2` have no VirtualBox box, so on VirtualBox only the Linux VMs deploy unless you supply your own boxes. See [VirtualBox Provider](#virtualbox-provider).
 
