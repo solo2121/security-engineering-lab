@@ -181,17 +181,17 @@ A green build therefore does not prove that a given `vagrant up` works on your h
 
 ---
 
-## What this project demonstrates
+## What the repository covers
 
-| Area | Evidence | Where |
+| Area | What is there | Where |
 |---|---|---|
-| Active Directory security | Domain deployment, AD CS, attack-path simulation, detection concepts | `labs/security/active-directory/base/` |
+| Active Directory security | Domain deployment, AD CS, attack paths, detection guidance | `labs/security/active-directory/base/` |
 | LLM application security | OWASP Top 10 for LLM Applications (2026): vulnerable and defended pair for each risk, challenges, RAG, agent | `labs/security/active-directory/base/llm-lab/` |
 | Network segmentation | Firewalled VLANs, routing separation, trust boundaries | `labs/security/active-directory/vlan-segmented/` |
 | DevOps/DevSecOps | Kubernetes, GitOps, observability, runtime security, policy | `labs/infrastructure/devops-linux-lab/` |
 | Defensive hardening | CIS-inspired controls mapped to attack techniques | `labs/security/windows-hardening/` |
 | Infrastructure as Code | Vagrant, Ansible, Bash and Python automation | repository-wide |
-| Quality engineering | Tests, linting, documentation checks, CI | `.github/`, `tests/`, `scripts/` |
+| Testing and CI | Tests, linting, documentation checks, CI | `.github/`, `tests/`, `scripts/` |
 
 ---
 
