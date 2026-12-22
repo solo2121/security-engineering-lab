@@ -1,7 +1,6 @@
-# HOW TO USE THIS DOCUMENT (IMPORTANT)
+# How to use this document
 
-This file is **NOT a cheat sheet**.
-Each phase contains:
+This is not a cheat sheet. Each phase contains:
 
 - **Red-Team Goal**
 - **Student Lab (hands-on)**
@@ -16,20 +15,20 @@ Each phase contains:
 
 Students cannot advance without explaining what a defender would see.
 
-# MITRE ATT&CK LOG SOURCE DETECTION MATRIX
+# MITRE ATT&CK log source detection matrix
 
 ## Purpose
 
 This tutorial maps **MITRE ATT&CK techniques** to **real Windows Active Directory log sources** and **practical SOC detections**.
 
-It is designed to:
+Use it to:
 
 - Teach SOC analysts _where attacks appear_
 - Help detection engineers validate **log coverage**
 - Support purple-team exercises and gap analysis
 - Serve as an instructor reference for AD attack labs
 
-This is **not theory**. Every section answers:
+Every section answers three questions:
 
 1. What technique is used?
 2. What logs expose it?
@@ -37,7 +36,7 @@ This is **not theory**. Every section answers:
 
 ---
 
-## LOGGING PREREQUISITES (CRITICAL)
+## Logging prerequisites
 
 Before any detection is possible, the following **must be enabled**:
 
@@ -63,7 +62,7 @@ If these are not enabled, **detections will fail regardless of tooling**.
 
 ---
 
-# PHASE 1 – RECONNAISSANCE
+# Phase 1: Reconnaissance
 
 ## Red-Team Goal
 
@@ -166,7 +165,7 @@ detection:
 
 ---
 
-# PHASE 2 – SMB ENUMERATION & NTLM POISONING
+# Phase 2: SMB enumeration and NTLM poisoning
 
 ## Red-Team Goal
 
@@ -289,7 +288,7 @@ detection:
 
 ---
 
-# PHASE 3 – LDAP ENUMERATION
+# Phase 3: LDAP enumeration
 
 ## Red-Team Goal
 
@@ -412,7 +411,7 @@ detection:
 
 ---
 
-# PHASE 4 – BLOODHOUND / AD MAPPING
+# Phase 4: BloodHound and AD mapping
 
 ## Red-Team Goal
 
@@ -529,7 +528,7 @@ detection:
 
 ---
 
-# PHASE 5 – KERBEROS ABUSE
+# Phase 5: Kerberos abuse
 
 ## Red-Team Goal
 
@@ -657,7 +656,7 @@ detection:
 
 ---
 
-# PHASE 5.5 – OFFLINE CREDENTIAL CRACKING
+# Phase 5.5: Offline credential cracking
 
 ## Red-Team Goal
 
@@ -722,7 +721,7 @@ hashcat -m 13100 -w 4 -O -u 256 --kernel-accel=1600 kerberoast.txt combined.txt
 
 ---
 
-# PHASE 5.6 – NTLM RELAY & COERCION ATTACKS
+# Phase 5.6: NTLM relay and coercion attacks
 
 ## Red-Team Goal
 
@@ -832,7 +831,7 @@ detection:
 
 ---
 
-# PHASE 6 – ADCS (CERTIFICATE ABUSE)
+# Phase 6: AD CS (certificate abuse)
 
 ## Red-Team Goal
 
@@ -976,7 +975,7 @@ level: high
 
 ---
 
-# PHASE 7 – METASPLOIT FRAMEWORK (MODERN)
+# Phase 7: Metasploit Framework
 
 ## Red-Team Goal
 
@@ -1106,7 +1105,7 @@ detection:
 
 ---
 
-# PHASE 8 – PRIVILEGE ESCALATION
+# Phase 8: Privilege escalation
 
 ## Red-Team Goal
 
@@ -1209,7 +1208,7 @@ detection:
 
 ---
 
-# PHASE 9 – LATERAL MOVEMENT
+# Phase 9: Lateral movement
 
 ## Red-Team Goal
 
@@ -1318,7 +1317,7 @@ detection:
 
 ---
 
-# PHASE 10 – DOMAIN DOMINANCE
+# Phase 10: Domain dominance
 
 ## Red-Team Goal
 
@@ -1438,7 +1437,7 @@ detection:
 
 ---
 
-# PURPLE TEAM EXERCISES
+# Purple team exercises
 
 ## Exercise 1: Full Attack Chain Simulation
 
@@ -1501,7 +1500,7 @@ detection:
 
 ---
 
-# FAILURE LABS (LEARNING FROM MISTAKES)
+# Failure labs
 
 ## Lab 1: OpSec Failures
 
@@ -1557,7 +1556,7 @@ Tier 4 (Low): Port scans, failed logins
 
 ---
 
-# SOC INVESTIGATION TABLES
+# SOC investigation tables
 
 ## Table 1: Event ID Quick Reference
 
@@ -1599,7 +1598,7 @@ Tier 4 (Low): Port scans, failed logins
 
 ---
 
-# CAPSTONE PROJECT: ENTERPRISE ATTACK SIMULATION
+# Capstone project: enterprise attack simulation
 
 ## Scenario: Financial Institution Breach
 
@@ -1660,7 +1659,7 @@ dnscat2 --secret MySecret --dns domain=bank.internal
 
 ---
 
-# METRICS AND MEASUREMENT
+# Metrics
 
 ## Key Performance Indicators (KPIs)
 
@@ -1684,7 +1683,7 @@ dnscat2 --secret MySecret --dns domain=bank.internal
 
 ---
 
-# TOOL MAINTENANCE AND UPDATES
+# Keeping the tools current
 
 ## Weekly Tool Updates
 
@@ -1724,14 +1723,14 @@ class StealthCollector(BloodHound):
 
 ---
 
-# INSTRUCTOR NOTES
+# Instructor notes
 
 ## Teaching Methodology
 
 1. **Theory → Demonstration → Practice** cycle
-2. **Failure is learning:** Encourage students to get caught
+2. **Getting caught is part of it:** let students get caught and talk through why
 3. **Blue team perspective:** Every attack must include detection discussion
-4. **Real-world context:** Use actual enterprise scenarios
+4. **Real scenarios:** use actual enterprise cases
 
 ## Assessment Criteria
 
