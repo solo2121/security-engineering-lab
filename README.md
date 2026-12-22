@@ -59,7 +59,7 @@ If you're new to the project, the [Learning Path](./docs/project/learning-path.m
 
 - **DevOps/DevSecOps Platform Lab.** A K3s cluster with Harbor, Argo CD, Prometheus, Grafana, Loki, Falco, and Kyverno. It also includes Kind and K3d clusters, a CI/CD server, and Linux practice nodes running Ubuntu, Rocky, Alma, and openSUSE.
 
-- **Windows Server Hardening Lab.** A CIS-inspired baseline. Each control is documented alongside the attack technique it is meant to address. This lab is still experimental (`v0.1.0`), so start with the AD lab first.
+- **Windows Server Hardening Lab.** A CIS-inspired baseline. Each control is documented alongside the attack technique it is meant to address. This lab is Experimental (`v0.1.0`), so start with the AD lab first.
 
 ---
 
