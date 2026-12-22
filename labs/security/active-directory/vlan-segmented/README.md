@@ -6,15 +6,7 @@
 
 This directory contains an **enterprise-style, VLAN-segmented Active Directory penetration testing lab** built on Vagrant, supporting both KVM/libvirt and VirtualBox from a single unified Vagrantfile.
 
-The lab provides a realistic security training environment featuring:
-
-- VLAN-based network segmentation
-- Multi-NIC virtual machines
-- Active Directory attack scenarios
-- AD CS certificate abuse scenarios
-- Enterprise-style routing and firewall architecture
-- Cloud security simulation
-- LLM security testing scenarios
+It covers VLAN segmentation, multi-NIC VMs, routing and firewall rules, Active Directory and AD CS attack scenarios, a cloud (LocalStack) target and LLM security testing.
 
 This lab is part of the broader `security-engineering-lab` project.
 
@@ -52,7 +44,7 @@ For the simpler flat network Active Directory environment, see:
 
 ## Overview
 
-This lab simulates a realistic enterprise Active Directory environment with:
+This lab simulates an enterprise Active Directory environment with:
 
 - VLAN-based segmentation
 - Multi-NIC virtual machines
@@ -367,7 +359,7 @@ The intended architecture uses OPNsense as the enterprise-style routing and fire
 
 Depending on the current Vagrant/libvirt implementation, OPNsense provisioning and automation features may vary between versions.
 
-The architecture is designed to simulate:
+The network setup covers:
 
 - Inter-VLAN routing
 - Firewall policy enforcement
@@ -428,7 +420,7 @@ are no longer defined or deployed.
 | print01 | 172.28.30.73 | Windows Server 2019 | Print server / PrintNightmare scenarios |
 | cloud-pentest | 172.28.30.80 | Ubuntu 22.04 | LocalStack AWS security simulation |
 
-`print01` is intentionally located in the server VLAN to better represent a realistic enterprise deployment.
+`print01` is intentionally located in the server VLAN to better represent an enterprise deployment.
 
 ---
 
