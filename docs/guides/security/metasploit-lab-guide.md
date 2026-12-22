@@ -973,7 +973,7 @@ msfconsole -r /tmp/handler.rc
 
 ## 13. Detection and Evasion Awareness
 
-This section helps you understand what the blue team sees when you use Metasploit, so you can better interpret your lab results and understand the detection side.
+This section covers what the blue team sees when you use Metasploit.
 
 ### What Metasploit Generates That Gets Detected
 
