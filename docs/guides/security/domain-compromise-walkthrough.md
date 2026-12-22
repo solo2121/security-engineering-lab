@@ -242,9 +242,9 @@ GUIDs, from a non-DC source, is the signature to alert on.
 | Domain compromise | DCSync | T1003.006 |
 
 Five steps, one unauthenticated starting point, zero interactive logons to
-the domain controller, zero malware. This is also the realistic shape of a
-real-world AD compromise — which is the point of building the lab this way
-rather than just handing out Domain Admin credentials on day one.
+the domain controller, zero malware. Real AD compromises often look like
+this, which is why the lab starts from zero credentials and does not hand out
+Domain Admin on day one.
 
 ---
 
