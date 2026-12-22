@@ -98,7 +98,7 @@ them:
   repository as a whole, as distinct from the `permissions:` block
   already declared per-workflow in `ci.yml`).
 
-## Security Best Practices for Users
+## Security practices for users
 
 - Run all lab environments in an isolated VM or network.
 - Never expose Vagrant lab ports to public IP addresses.
