@@ -6,8 +6,8 @@ def define_metasploitable2(config)
   # METASPLOITABLE2
   # ===========================================================================
   config.vm.define "metasploitable2" do |vm|
-    vm.vm.box = "deargle/metasploitable2"
-    vm.vm.box_version = "0.0.4"
+    vm.vm.box = METASPLOITABLE2_BOX
+    vm.vm.box_version = METASPLOITABLE2_BOX_VERSION
     vm.vm.hostname = "metasploitable2"
 
     configure_network(vm, VM_IPS[:metasploitable2])

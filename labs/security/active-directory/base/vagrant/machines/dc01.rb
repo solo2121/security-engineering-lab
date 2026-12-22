@@ -7,7 +7,7 @@ def define_dc01(config)
   # CRITICAL: DC01 needs longer timeouts for AD promotion
   # ===========================================================================
   config.vm.define "dc01", primary: true do |vm|
-    vm.vm.box = "peru/windows-server-2022-standard-x64-eval"
+    vm.vm.box = WIN2022_BOX
     vm.vm.hostname = "dc01"
     vm.vm.synced_folder ".", "/vagrant", disabled: true
 

@@ -7,6 +7,7 @@
     {"name": "deargle/metasploitable2", "version": "0.0.4", "providers": ["libvirt"], "optional_providers": ["virtualbox"], "used_by": "active-directory labs"},
     {"name": "generic/ubuntu2204", "providers": ["libvirt", "virtualbox"], "used_by": "active-directory labs"},
     {"name": "harmonnine/opnsense", "providers": ["virtualbox"], "optional": true, "used_by": "vlan-segmented opnsense"},
+    {"name": "gusztavvargadr/windows-server-2022-standard", "providers": ["virtualbox"], "optional": true, "used_by": "active-directory and hardening labs on VirtualBox"},
     {"name": "harmonnine/opnsense-kvm", "providers": ["libvirt"], "used_by": "vlan-segmented opnsense"},
     {"name": "kalilinux/rolling", "version": "2026.1.0", "providers": ["libvirt", "virtualbox"], "used_by": "attacker VM"},
     {"name": "peru/windows-10-enterprise-x64-eval", "providers": ["libvirt"], "optional_providers": ["virtualbox"], "used_by": "active-directory labs"},

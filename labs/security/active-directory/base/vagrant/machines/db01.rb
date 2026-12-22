@@ -6,7 +6,7 @@ def define_db01(config)
   # DB01
   # ===========================================================================
   config.vm.define "db01" do |vm|
-    vm.vm.box = "peru/windows-server-2022-standard-x64-eval"
+    vm.vm.box = WIN2022_BOX
     vm.vm.hostname = "db01"
     vm.vm.synced_folder ".", "/vagrant", disabled: true
     # Use default timeouts for non-DC VMs

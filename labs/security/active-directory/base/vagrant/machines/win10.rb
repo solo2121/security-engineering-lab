@@ -6,7 +6,7 @@ def define_win10(config)
   # WIN10
   # ===========================================================================
   config.vm.define "win10" do |vm|
-    vm.vm.box = "peru/windows-10-enterprise-x64-eval"
+    vm.vm.box = WIN10_BOX
     vm.vm.hostname = "win10"
     vm.vm.synced_folder ".", "/vagrant", disabled: true
     # Use default timeouts for non-DC VMs

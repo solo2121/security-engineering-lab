@@ -109,7 +109,8 @@ def test_ad_subnet_and_guest_os_match_the_vagrant_files():
     for name, (_, _, guest, _, _, _) in _ad_drawn().items():
         machine = (AD_DIR / "vagrant/machines" / f"{name}.rb").read_text(encoding="utf-8")
         box = re.search(r"vm\.vm\.box = (.+)", machine).group(1)
-        assert ("windows" in box) == (guest == "windows"), name
+        is_windows = "windows" in box or re.match(r"WIN\d+_BOX\b", box) is not None
+        assert is_windows == (guest == "windows"), name
 
 
 def test_ad_profiles_match_profiles_rb():

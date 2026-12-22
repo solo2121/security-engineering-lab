@@ -2,6 +2,10 @@
 # DEFAULT_CONFIG and WINDOWS_CONFIG, merged with per-VM overrides by providers.rb.
 # Loaded in order by the Vagrantfile (require_relative); see vagrant/README.md.
 
+# The peru evaluation box is published for libvirt only, so VirtualBox defaults
+# to the gusztavvargadr box. Override with WIN2022_BOX (for example a box you built).
+WIN2022_BOX = ENV.fetch('WIN2022_BOX', PROVIDER == :virtualbox ? 'gusztavvargadr/windows-server-2022-standard' : 'peru/windows-server-2022-standard-x64-eval')
+
 DEFAULT_CONFIG = {
   memory: 1024,
   cpus: 1,

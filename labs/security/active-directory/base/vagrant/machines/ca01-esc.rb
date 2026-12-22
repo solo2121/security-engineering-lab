@@ -6,7 +6,7 @@ def define_ca01_esc(config)
   # CA01-ESC - FULL AD CS VULNERABILITIES FOR ESC ATTACKS
   # ===========================================================================
   config.vm.define "ca01-esc" do |vm|
-    vm.vm.box = "peru/windows-server-2022-standard-x64-eval"
+    vm.vm.box = WIN2022_BOX
     vm.vm.hostname = "ca01-esc"
     vm.vm.synced_folder ".", "/vagrant", disabled: true
     # Use default timeouts for non-DC VMs

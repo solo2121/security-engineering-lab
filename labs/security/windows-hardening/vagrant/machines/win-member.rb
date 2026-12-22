@@ -5,7 +5,7 @@
 def define_win_member(config)
   if profile_includes?('win-member')
     config.vm.define "win-member" do |vm|
-      vm.vm.box = "peru/windows-server-2022-standard-x64-eval"
+      vm.vm.box = WIN2022_BOX
       vm.vm.hostname = "win-member"
       vm.vm.synced_folder ".", "/vagrant", disabled: true
 

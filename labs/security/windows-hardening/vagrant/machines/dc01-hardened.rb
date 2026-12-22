@@ -4,7 +4,7 @@
 
 def define_dc01_hardened(config)
   config.vm.define "dc01-hardened", primary: true do |vm|
-    vm.vm.box = "peru/windows-server-2022-standard-x64-eval"
+    vm.vm.box = WIN2022_BOX
     vm.vm.hostname = "dc01-hardened"
     vm.vm.synced_folder ".", "/vagrant", disabled: true
 
