@@ -2,7 +2,7 @@
 
 ## Overview
 
-This lab uses a hybrid networking model that combines NAT, Linux bridges, and VLAN-style segmentation to simulate a realistic enterprise environment on a single host.
+This lab uses a hybrid networking model that combines NAT, Linux bridges, and VLAN-style segmentation to simulate an enterprise environment on a single host.
 
 The design separates convenience networking (internet access and updates) from attack-surface networking (enterprise-style VLANs).
 
@@ -96,7 +96,7 @@ This section will be updated with full configuration details once the OPNsense V
 
 ## Design Decisions
 
-- Linux bridges were chosen over NAT-only networking to model realistic east–west traffic and segmentation.
+- Linux bridges were chosen over NAT-only networking to model east–west traffic and segmentation.
 - No host-level routing is configured to avoid unrealistic shortcuts.
 - Cross-segment attack paths must be earned through exploitation of future routing/firewall misconfigurations, not assumed connectivity.
 
