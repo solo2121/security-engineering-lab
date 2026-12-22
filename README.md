@@ -4,7 +4,7 @@
 
 **A collection of Vagrant labs I built to practice security engineering, Linux administration, and DevSecOps.**
 
-I use these labs to work through Active Directory attacks and defenses, VLAN segmentation, LLM security, Kubernetes, and Windows hardening. They run as virtual machines, mainly on KVM/QEMU with libvirt. VirtualBox is also available for supported x86_64 hosts.
+I use these labs to work through Active Directory attacks and defenses, VLAN segmentation, LLM security, Kubernetes, and Windows hardening. They run as virtual machines, mainly on KVM/QEMU with libvirt. VirtualBox works for the Linux VMs on x86_64 hosts; the Windows VMs are mostly libvirt only (see the platform table).
 
 The project is built with Vagrant, Ansible, Bash, and Python. GitHub Actions runs the automated checks whenever I push a change.
 
@@ -27,7 +27,7 @@ The project is built with Vagrant, Ansible, Bash, and Python. GitHub Actions run
 > These labs include intentionally vulnerable systems and configurations for security testing. Run them only on an isolated host and virtual network. The lab networks must not have a route to production, personal, or public networks. Read the [Security Scope](./docs/security-scope.md) and [Emergency Isolation Runbook](./docs/architecture/emergency-isolation-runbook.md) before starting.
 
 > [!IMPORTANT]
-> **Supported hosts:** Linux with KVM/QEMU and libvirt is the main setup. VirtualBox is also maintained for Intel/AMD x86_64 hosts running Linux, macOS, or Windows. **Apple Silicon (ARM64) is not supported.** See [Apple Silicon status](#apple-silicon-status).
+> **Supported hosts:** Linux with KVM/QEMU and libvirt is the main setup. VirtualBox is maintained for Intel/AMD x86_64 hosts running Linux, macOS, or Windows, but only the Linux VMs have boxes for it (see the platform table). **Apple Silicon (ARM64) is not supported.** See [Apple Silicon status](#apple-silicon-status).
 
 **Maintained by:** Miguel A. Carlo ([@solo2121](https://github.com/solo2121)) · **Status:** Active development · [Roadmap](./docs/project/roadmap.md) · [CHANGELOG](./CHANGELOG.md)
 
@@ -43,7 +43,7 @@ The project is built with Vagrant, Ansible, Bash, and Python. GitHub Actions run
 | Set up Kubernetes, GitOps, monitoring, and runtime security tools | [DevOps/DevSecOps Platform Lab](./labs/infrastructure/devops-linux-lab/) | 2 by default, up to 12 |
 | Work through Windows hardening controls and see which attacks they address | [Windows Server Hardening Lab](./labs/security/windows-hardening/) (experimental) | 1 or 2 |
 
-If you're new to the project, the [Learning Path](./docs/project/learning-path.md) gives you an order to follow.
+New here? Follow the [Learning Path](./docs/project/learning-path.md).
 
 ### What you'll find in each lab
 
@@ -130,7 +130,7 @@ LAB_PROFILE=<name> vagrant up
 >
 > The AD lab also has `web`, `cloud`, and `llm` profiles. The segmented lab has `cloud` and `llm` profiles as well. Check the README for each lab for the exact VM and disk requirements.
 
-If you're running on a machine with limited resources, see [Minimal Resource Deployment](./docs/guides/optimization/minimal-resource-deployment.md).
+On a small machine, see [Minimal Resource Deployment](./docs/guides/optimization/minimal-resource-deployment.md).
 
 ---
 
@@ -159,8 +159,6 @@ A **DevSecOps Lite (ARM64)** profile is planned, but it is not available to depl
 
 ## Lab demonstrations
 
-Here are a few recordings from the labs.
-
 **DevOps/DevSecOps lab:** K3s starting up, images being loaded into Harbor for an air-gapped setup, and security-test scenarios.
 
 | 1. K3s readiness | 2. Harbor image seeding | 3. Security-test scenarios |
@@ -185,7 +183,7 @@ Here are a few recordings from the labs.
 
 </details>
 
-You can also watch the full, unedited recordings:
+Full, unedited recordings:
 
 - [Active Directory lab](https://github.com/solo2121/security-engineering-lab/releases/download/media-v1/dc01.webm)
 - [DevOps lab](https://github.com/solo2121/security-engineering-lab/releases/download/media-v1/devops1.webm)
@@ -211,8 +209,6 @@ For more detail, see [Provisioning Philosophy](./docs/architecture/architecture.
 
 ### Automated checks
 
-I use GitHub Actions and local checks to catch problems before changes are merged or used.
-
 | Check | What it covers | Runs |
 |---|---|---|
 | CI | black, ruff and mypy, pytest with a 70% product-code coverage floor, Bats, ShellCheck, secret scanning, `vagrant validate`, documentation and reference checks | Every push |
@@ -225,8 +221,6 @@ A passing CI run does not mean every VM has been started and tested. CI checks t
 ---
 
 ## Documentation
-
-These pages have more detail about setting up and using the labs.
 
 | Document | What it's for |
 |---|---|
@@ -258,7 +252,7 @@ make lint test validate security docs-refs
 
 Use `make help` to see the available targets.
 
-If you want to contribute, open an issue before making a large change. Keep pull requests focused, update the documentation when behavior changes, and add tests where needed. Run the checks above before submitting your work.
+To contribute, open an issue before a large change. Keep pull requests focused, update the documentation when behavior changes, and add tests where needed. Run the checks above before submitting your work.
 
 Please don't commit credentials, private keys, or details about your host. For ARM64-related changes, include compatibility evidence and be clear about anything that still does not work.
 
@@ -275,8 +269,6 @@ Before deploying anything, read the [Security Scope](./docs/security-scope.md), 
 ---
 
 ## Known limitations
-
-A few things are worth knowing before you start:
 
 - Full-profile deployments can need 32 GB or more of host RAM and around 200 GB of free disk. The exact amount depends on the lab and provider.
 - Libvirt requires a Linux host. VirtualBox is for Intel/AMD x86_64 hosts. Apple Silicon is not supported.
