@@ -1161,7 +1161,7 @@ class SecureAgent:
 
 > LLM output → parsed → executed as tool call
 
-This is one of the biggest real-world vulnerabilities in agentic systems.
+If an attacker can influence the model's output, they also influence the tool call.
 
 ## Attack Example
 
