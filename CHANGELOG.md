@@ -92,6 +92,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and both AD READMEs now say so, and `scripts/box_manifest.json` requires libvirt and treats VirtualBox as best
   effort (`optional_providers`), so the weekly box check stops failing on builds that were never published.
   `ubuntu/jammy64` and `deargle/metasploitable2` are pinned to the newest published versions.
+- **VirtualBox gets a Windows Server 2022 box.** On VirtualBox the Server 2022 VMs in the AD, VLAN and Windows
+  Hardening labs default to `gusztavvargadr/windows-server-2022-standard` (listed for both libvirt and VirtualBox);
+  libvirt still uses the `peru` box. `WIN2022_BOX`, `WIN2019_BOX`, `WIN10_BOX` and `METASPLOITABLE2_BOX` override the
+  Windows and `metasploitable2` boxes in any lab. `juice-shop` uses `generic/ubuntu2204` on libvirt, because
+  `ubuntu/jammy64` has no libvirt build. The new box is untested with these labs, and Windows 10, Windows Server 2019,
+  `metasploitable2` and the OPNsense router still have no VirtualBox box.
 - **Setup guide no longer points to a `virtualbox/` folder.** Each lab has one `Vagrantfile` that supports both
   providers; `docs/setup/installation.md` said otherwise.
 - **Docker is installed on `kind-lab`, `k3d-lab` and `cicd-server`.** The base box has no Docker, so the Kind and

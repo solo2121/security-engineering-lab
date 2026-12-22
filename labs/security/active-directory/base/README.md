@@ -7,7 +7,7 @@
 
 Active Directory penetration testing lab built with Vagrant, supporting both KVM/libvirt and VirtualBox from a single unified Vagrantfile. Simulates a corporate Active Directory environment with up to 11 VMs and 60+ attack paths, selectable via [Lab Profiles](#lab-profiles) — the default `ad` profile brings up 6 VMs (~19GB RAM); `LAB_PROFILE=full` brings up all 11 (~29.5GB RAM).
 
-> **VirtualBox users:** this lab's `Vagrantfile` supports VirtualBox as well as KVM/libvirt (for hosts without KVM/libvirt, including macOS and Windows) — select it with `--provider=virtualbox`. The Windows VMs and `metasploitable2` have no VirtualBox box, so on VirtualBox only the Linux VMs deploy unless you supply your own boxes. See [VirtualBox Provider](#virtualbox-provider).
+> **VirtualBox users:** this lab's `Vagrantfile` supports VirtualBox as well as KVM/libvirt (for hosts without KVM/libvirt, including macOS and Windows) — select it with `--provider=virtualbox`. On VirtualBox the Windows Server 2022 VMs use a different box that I have not tested, and `win10` and `metasploitable2` have no VirtualBox box unless you supply one. See [VirtualBox Provider](#virtualbox-provider).
 
 ---
 
@@ -488,12 +488,15 @@ vagrant destroy -f
 
 > [!NOTE]
 > **Windows boxes and VirtualBox:** as of December 2026 the `peru/windows-*-eval` boxes
-> on Vagrant Cloud are published for libvirt only, and the weekly box check
-> (`scripts/box_manifest.json`) reports it. The Windows VMs in this lab need
-> `--provider=libvirt`, or a VirtualBox-compatible Windows box that you supply and set
-> in the Vagrantfile. The same applies to `metasploitable2` (`deargle/metasploitable2`
-> 0.0.4), which is also libvirt only; it is part of the `full` profile only, so the
-> default profile is not affected.
+> are published for libvirt only (the weekly box check, `scripts/box_manifest.json`,
+> reports it). On VirtualBox `dc01`, `db01`, `ca01-esc` and `print01` default to
+> `gusztavvargadr/windows-server-2022-standard`, which I have not tested with this lab.
+> `win10` (Windows 10) and `metasploitable2` (`deargle/metasploitable2`, `full` profile
+> only) have no VirtualBox box. Set `WIN2022_BOX`, `WIN10_BOX` or `METASPLOITABLE2_BOX`
+> to use a box you supply, for example
+> `WIN10_BOX=my/windows-10 vagrant up win10 --provider=virtualbox`. Libvirt is unchanged.
+> `juice-shop` uses `ubuntu/jammy64` on VirtualBox and `generic/ubuntu2204` on libvirt,
+> because `ubuntu/jammy64` has no libvirt build (override with `JUICE_SHOP_BOX`).
 
 This lab's [`Vagrantfile`](Vagrantfile) supports both KVM/libvirt and
 VirtualBox from the same file — select the provider with `--provider` (or

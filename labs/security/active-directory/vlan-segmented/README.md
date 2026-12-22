@@ -190,9 +190,13 @@ bridge-utils
 > **VirtualBox boxes:** as of December 2026 the weekly box check
 > (`scripts/box_manifest.json`) finds no VirtualBox build of the `peru/windows-*-eval`
 > boxes or of `deargle/metasploitable2` (0.0.4), and the `harmonnine/opnsense` box no
-> longer exists. The Windows VMs, `metasploitable2` and the OPNsense router need
-> `--provider=libvirt` (`harmonnine/opnsense-kvm`), or boxes that you supply and set
-> in `vagrant/vm_config.rb`.
+> longer exists. On VirtualBox the Windows Server 2022 VMs (`DC01`, `CA01-ESC`) default
+> to `gusztavvargadr/windows-server-2022-standard`, which I have not tested with this lab.
+> Windows Server 2019 (`DB01`, `print01`), Windows 10, `metasploitable2` and the OPNsense
+> router need `--provider=libvirt` (`harmonnine/opnsense-kvm`), or boxes you supply
+> with `WIN2019_BOX`, `WIN10_BOX`, `METASPLOITABLE2_BOX` (the router box is set in
+> `vagrant/vm_config.rb`). Libvirt is unchanged, except that `juice-shop` uses
+> `generic/ubuntu2204` there because `ubuntu/jammy64` has no libvirt build.
 
 This lab's [`Vagrantfile`](Vagrantfile) supports both KVM/libvirt and
 VirtualBox from the same file — select the provider with `--provider` (or

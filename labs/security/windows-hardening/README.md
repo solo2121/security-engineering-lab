@@ -85,9 +85,10 @@ default when these controls are enabled.
 
 Same host requirements as the [AD Pentest Lab](../active-directory/base/):
 
-- Linux host with KVM/QEMU + libvirt (primary). VirtualBox needs a Windows
-  Server 2022 box that you supply: as of December 2026 the
-  `peru/windows-server-2022-standard-x64-eval` box is published for libvirt only.
+- Linux host with KVM/QEMU + libvirt (primary). On VirtualBox the VMs default to
+  `gusztavvargadr/windows-server-2022-standard`, which I have not tested with this lab,
+  because `peru/windows-server-2022-standard-x64-eval` is published for libvirt only.
+  Set `WIN2022_BOX` to use a different box.
 - 8 GB RAM minimum for `dc01-hardened` alone; 16 GB+ recommended for the
   `full` profile.
 - ~60 GB free disk for `dc01-hardened`, ~100 GB for the `full` profile.
