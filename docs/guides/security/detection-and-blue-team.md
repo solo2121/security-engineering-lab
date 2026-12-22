@@ -84,7 +84,7 @@ wevtutil sl Microsoft-Windows-Sysmon/Operational /ms:536870912
 
 ## 2. Sysmon Deployment
 
-Sysmon dramatically improves visibility into process creation, network connections, file writes, and registry changes.
+Sysmon logs process creation, network connections, file writes and registry changes that the default Windows logs don't.
 
 ### Install Sysmon
 
