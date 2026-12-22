@@ -153,7 +153,7 @@ PHASE 5: COMPLETE DC CONFIGURATION
 
 ## Active Directory Lab Environment
 
-The automated deployment creates a realistic enterprise Active Directory
+The automated deployment creates an enterprise-style Active Directory
 environment.
 
 ```text
