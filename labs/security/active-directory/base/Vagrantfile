@@ -72,6 +72,7 @@ end
 # LAB CODE (vagrant/) - loaded in this order; the order matters
 # because each file may use constants defined by the ones before it.
 # ------------------------------------------------------------
+require_relative '../../../boxes'  # LAB_BOXES, set_own_box_url (load first)
 require_relative 'vagrant/provider_detect'  # PROVIDER, LAB_GUI
 require_relative 'vagrant/constants'        # box, domain, VM_IPS / VM_MEMORY / VM_CPUS
 require_relative 'vagrant/profiles'         # LAB_PROFILES and the active profile

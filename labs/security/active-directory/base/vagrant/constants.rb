@@ -23,6 +23,10 @@ WIN2022_BOX = ENV.fetch('WIN2022_BOX', PROVIDER == :virtualbox ? 'gusztavvargadr
 WIN10_BOX = ENV.fetch('WIN10_BOX', 'peru/windows-10-enterprise-x64-eval')
 METASPLOITABLE2_BOX = ENV.fetch('METASPLOITABLE2_BOX', 'deargle/metasploitable2')
 METASPLOITABLE2_BOX_VERSION = ENV.fetch('METASPLOITABLE2_BOX_VERSION', '0.0.4')
+# Ubuntu 22.04 box for linux01, llm01 and cloud-pentest. A locally built box
+# has no 4.3.10 version, so the pin is dropped when UBUNTU2204_BOX is set.
+UBUNTU2204_BOX = ENV.fetch('UBUNTU2204_BOX', 'generic/ubuntu2204')
+UBUNTU2204_BOX_VERSION = ENV.fetch('UBUNTU2204_BOX_VERSION', ENV['UBUNTU2204_BOX'] ? '>= 0' : '4.3.10')
 JUICE_SHOP_BOX = ENV.fetch('JUICE_SHOP_BOX', PROVIDER == :virtualbox ? 'ubuntu/jammy64' : 'generic/ubuntu2204')
 JUICE_SHOP_BOX_VERSION = ENV.fetch('JUICE_SHOP_BOX_VERSION', PROVIDER == :virtualbox ? '20241002.0.0' : '4.3.10')
 

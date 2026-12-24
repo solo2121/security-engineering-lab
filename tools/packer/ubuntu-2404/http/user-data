@@ -1,0 +1,30 @@
+#cloud-config
+autoinstall:
+  version: 1
+  locale: en_US.UTF-8
+  keyboard:
+    layout: us
+  identity:
+    hostname: ubuntu
+    username: vagrant
+    password: '$6$TeMN7nbbDDKCZ5vA$BEsHio3nLqj3wk23SjFYaoqmnD/I9JUcTFeWsnXyM3HWHyTP3mDQkvx07EtUxJte/FMFtg7HpTGh3Rset33Vf0'
+  storage:
+    layout:
+      name: lvm
+      sizing-policy: all
+  # Stop the installer's SSH server, or Packer connects to it too early.
+  early-commands:
+    - systemctl stop ssh.service
+    - systemctl stop ssh.socket
+  ssh:
+    install-server: true
+    allow-pw: true
+  packages:
+    - curl
+    - git
+    - python3
+    - rsync
+    - nfs-common
+  late-commands:
+    - echo 'vagrant ALL=(ALL) NOPASSWD:ALL' > /target/etc/sudoers.d/vagrant
+    - chmod 440 /target/etc/sudoers.d/vagrant

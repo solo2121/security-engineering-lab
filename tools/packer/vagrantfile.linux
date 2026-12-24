@@ -1,0 +1,14 @@
+# Shipped inside every Linux box. A project's own Vagrantfile can override it.
+Vagrant.configure("2") do |config|
+  config.vm.boot_timeout = 600
+  %w[libvirt virtualbox].each do |name|
+    config.vm.provider name do |v|
+      v.memory = 2048
+      v.cpus = 2
+    end
+  end
+  # rsync needs no NFS server and no sudo password on the host.
+  config.vm.provider :libvirt do |_, override|
+    override.vm.synced_folder ".", "/vagrant", type: "rsync"
+  end
+end

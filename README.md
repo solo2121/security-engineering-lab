@@ -100,6 +100,12 @@ More setup help: [Installation Guide](./docs/setup/installation.md) · [Quicksta
 
 ---
 
+### Own boxes (optional)
+
+I also build my own base boxes, with [Packer templates](tools/packer/README.md)
+you can use too. To run a lab on them, start it with `LAB_BOXES=solo2121 vagrant up`
+(libvirt only). The details are in [using my own boxes](docs/guides/own-boxes.md).
+
 ## Resource planning and profiles
 
 Each lab has profiles that control which VMs are started. This lets you run a smaller setup when your host has limited resources, or bring up more machines when you need them.

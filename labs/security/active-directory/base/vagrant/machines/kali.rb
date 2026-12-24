@@ -10,6 +10,7 @@ def define_kali(config)
   config.vm.define "kali" do |vm|
     vm.vm.box = KALI_BOX
     vm.vm.box_version = KALI_BOX_VERSION
+    set_own_box_url(vm)
     vm.vm.hostname = "kali.lab.local"
     configure_network(vm, VM_IPS[:kali])
 

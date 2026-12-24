@@ -1,0 +1,16 @@
+{
+  "name": "solo2121/almalinux-10",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "providers": [
+        {
+          "name": "libvirt",
+          "url": "https://github.com/solo2121/security-engineering-lab/releases/download/boxes-v1.0.0/almalinux-10-libvirt.box",
+          "checksum_type": "sha256",
+          "checksum": "5fadb1b9de9416715f5029a88142689f39d26a70a2ec604e55144a72804523e5"
+        }
+      ]
+    }
+  ]
+}

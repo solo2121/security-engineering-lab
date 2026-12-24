@@ -1,0 +1,16 @@
+{
+  "name": "solo2121/ubuntu-2404",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "providers": [
+        {
+          "name": "libvirt",
+          "url": "https://github.com/solo2121/security-engineering-lab/releases/download/boxes-v1.0.0/ubuntu-2404-libvirt.box",
+          "checksum_type": "sha256",
+          "checksum": "814ca5bf4fecf508ca2ddefe9df62c58c2daca01c282045366dd142c1f4a0717"
+        }
+      ]
+    }
+  ]
+}

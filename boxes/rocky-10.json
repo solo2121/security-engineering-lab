@@ -1,0 +1,16 @@
+{
+  "name": "solo2121/rocky-10",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "providers": [
+        {
+          "name": "libvirt",
+          "url": "https://github.com/solo2121/security-engineering-lab/releases/download/boxes-v1.0.0/rocky-10-libvirt.box",
+          "checksum_type": "sha256",
+          "checksum": "d05c788541716c73d72a693af614903550fdd691fc345b032006110d6f237f0c"
+        }
+      ]
+    }
+  ]
+}

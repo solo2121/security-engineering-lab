@@ -6,6 +6,7 @@ def define_vm(config, vm_name, vm_config)
   config.vm.define vm_name, primary: vm_config[:primary] || false, autostart: vm_config[:autostart] || true do |vm|
     vm.vm.box = vm_config[:box]
     vm.vm.box_version = vm_config[:box_version] if vm_config[:box_version] && vm_config[:box_version] != 'latest'
+    set_own_box_url(vm)
     vm.vm.hostname = vm_config[:hostname]
     vm.vm.synced_folder ".", "/vagrant", disabled: true
 

@@ -9,8 +9,8 @@ def define_llm01(config)
   # behavior is sandboxed inside the app itself (llm-lab/app/safety.py).
   # ===========================================================================
   config.vm.define "llm01" do |vm|
-    vm.vm.box = "generic/ubuntu2204"
-    vm.vm.box_version = "4.3.10"
+    vm.vm.box = UBUNTU2204_BOX
+    vm.vm.box_version = UBUNTU2204_BOX_VERSION
     vm.vm.hostname = "llm01"
 
     configure_network(vm, VM_IPS[:llm01])

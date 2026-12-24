@@ -1,0 +1,16 @@
+{
+  "name": "solo2121/kali-rolling",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "providers": [
+        {
+          "name": "libvirt",
+          "url": "https://github.com/solo2121/security-engineering-lab/releases/download/boxes-v1.0.0/kali-rolling-libvirt.box",
+          "checksum_type": "sha256",
+          "checksum": "a5a6defcaf50d2c4f766cc4304ec59db89d02187d06f30edb32d81bd2e4acc21"
+        }
+      ]
+    }
+  ]
+}

@@ -941,3 +941,9 @@ This project is intended for:
 - Training environments
 
 Use responsibly.
+
+## Using my own boxes
+
+To run this lab on boxes built from this repository (libvirt only), put
+`LAB_BOXES=solo2121` in front of your Vagrant command. See
+[using my own boxes](../../../../docs/guides/own-boxes.md).

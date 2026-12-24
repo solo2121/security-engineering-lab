@@ -11,13 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Detection Map in both AD attack guides.** A table at the end of each guide points every exercise to the
-  evidence it leaves behind and to the matching section of the Detection and Blue Team Guide (33 rows in the base
-  lab, 14 in the VLAN lab). A test fails if a link in the map stops resolving.
-- **New detection sections** for the exercises that had none: ESC4, ESC7, Pass-the-Ticket, SQL Server abuse on
-  db01 (`xp_cmdshell`), IAM privilege escalation on LocalStack, Juice Shop web attacks and Metasploitable2
-  exploitation. AD CS event IDs and the `xp_cmdshell` Application-log event were checked against Microsoft and
-  detection-vendor documentation.
+- **Own Vagrant boxes.** The lab can now run on boxes built from `tools/packer`. Turn it on with
+  `LAB_BOXES=solo2121` (libvirt only). The default boxes are the same as before, and each one can also be
+  swapped on its own with variables such as `UBUNTU2404_BOX` or `OPNSENSE_BOX`.
 
 ### Changed
 

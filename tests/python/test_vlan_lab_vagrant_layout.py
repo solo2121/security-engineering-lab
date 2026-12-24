@@ -45,8 +45,8 @@ def test_no_orphan_files_under_vagrant_dir():
 
 def test_provider_detection_is_shared_with_the_base_lab():
     shared = [rel for rel in _required() if not rel.startswith("vagrant/")]
-    assert shared == ["../base/vagrant/provider_detect"]
-    assert _target(shared[0]) == (AD / "base" / "vagrant" / "provider_detect.rb").resolve()
+    assert shared == ["../../../boxes", "../base/vagrant/provider_detect"]
+    assert _target(shared[1]) == (AD / "base" / "vagrant" / "provider_detect.rb").resolve()
 
 
 def test_each_vm_has_a_function_and_machine_dispatches_to_it():

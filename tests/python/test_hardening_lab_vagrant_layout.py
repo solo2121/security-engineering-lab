@@ -27,7 +27,7 @@ def test_every_required_file_exists():
 
 def test_no_orphan_files_under_vagrant_dir():
     on_disk = {p.resolve() for p in (LAB / "vagrant").rglob("*.rb")}
-    assert on_disk == {_target(rel) for rel in _required()}
+    assert on_disk == {_target(rel) for rel in _required() if rel.startswith("vagrant/")}
 
 
 def test_each_machine_has_a_function_and_the_vagrantfile_calls_it():

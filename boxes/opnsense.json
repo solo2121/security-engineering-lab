@@ -1,0 +1,16 @@
+{
+  "name": "solo2121/opnsense",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "providers": [
+        {
+          "name": "libvirt",
+          "url": "https://github.com/solo2121/security-engineering-lab/releases/download/boxes-v1.0.0/opnsense-libvirt.box",
+          "checksum_type": "sha256",
+          "checksum": "d7e695bc5d504b30183a1c88345f7d13f66cc5cf6c1edf437259d1690ab9f667"
+        }
+      ]
+    }
+  ]
+}

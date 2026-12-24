@@ -1,0 +1,6 @@
+output/
+drivers/
+packer_cache/
+*.iso
+*.box
+*.img

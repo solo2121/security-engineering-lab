@@ -32,3 +32,5 @@ ROCKY_BOX_URLS = {
 ROCKY_BOX = ENV['ROCKY_BOX'] || 'rocky10'
 ROCKY_BOX_URL = ENV['ROCKY_BOX_URL'] || (ENV['ROCKY_BOX'] ? nil : ROCKY_BOX_URLS[PROVIDER])
 ALMA_BOX = ENV['ALMA_BOX'] || 'almalinux/10'
+# Ubuntu 24.04 box for the cluster and practice VMs. Override with your own build.
+UBUNTU2404_BOX = ENV['UBUNTU2404_BOX'] || 'bento/ubuntu-24.04'

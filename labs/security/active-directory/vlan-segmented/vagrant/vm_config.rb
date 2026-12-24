@@ -17,10 +17,12 @@ METASPLOITABLE2_BOX = ENV.fetch('METASPLOITABLE2_BOX', 'deargle/metasploitable2'
 METASPLOITABLE2_BOX_VERSION = ENV.fetch('METASPLOITABLE2_BOX_VERSION', '0.0.4')
 JUICE_SHOP_BOX = ENV.fetch('JUICE_SHOP_BOX', PROVIDER == :virtualbox ? 'ubuntu/jammy64' : 'generic/ubuntu2204')
 JUICE_SHOP_BOX_VERSION = ENV.fetch('JUICE_SHOP_BOX_VERSION', PROVIDER == :virtualbox ? '20241002.0.0' : '4.3.10')
+UBUNTU2204_BOX = ENV.fetch('UBUNTU2204_BOX', 'generic/ubuntu2204')
+OPNSENSE_BOX = ENV.fetch('OPNSENSE_BOX', PROVIDER == :libvirt ? 'harmonnine/opnsense-kvm' : 'harmonnine/opnsense')
 
 VM_CONFIG = {
   'opnsense' => {
-    box: PROVIDER == :libvirt ? 'harmonnine/opnsense-kvm' : 'harmonnine/opnsense',
+    box: OPNSENSE_BOX,
     box_version: 'latest', memory: 2048, cpus: 2, disk_size: 20,
     hostname: 'opnsense', guest: :linux, vlan: 10, host_number: 1, autostart: true,
     ssh_username: 'root', ssh_password: 'opnsense',
@@ -52,7 +54,7 @@ VM_CONFIG = {
     hostname: 'win10', guest: :windows, vlan: 20, host_number: 30, autostart: true
   },
   'linux01' => {
-    box: 'generic/ubuntu2204', box_version: 'latest', memory: 1024, cpus: 1, disk_size: 20,
+    box: UBUNTU2204_BOX, box_version: 'latest', memory: 1024, cpus: 1, disk_size: 20,
     hostname: 'linux01', guest: :linux, vlan: 30, host_number: 72, autostart: true
   },
   'print01' => {
@@ -60,11 +62,11 @@ VM_CONFIG = {
     hostname: 'print01', guest: :windows, vlan: 30, host_number: 73, autostart: true
   },
   'llm01' => {
-    box: 'generic/ubuntu2204', box_version: 'latest', memory: 8192, cpus: 4, disk_size: 100,
+    box: UBUNTU2204_BOX, box_version: 'latest', memory: 8192, cpus: 4, disk_size: 100,
     hostname: 'llm01', guest: :linux, vlan: 30, host_number: 60, autostart: true
   },
   'cloud-pentest' => {
-    box: 'generic/ubuntu2204', box_version: 'latest', memory: 2048, cpus: 2, disk_size: 40,
+    box: UBUNTU2204_BOX, box_version: 'latest', memory: 2048, cpus: 2, disk_size: 40,
     hostname: 'cloud-pentest', guest: :linux, vlan: 30, host_number: 80, autostart: true
   },
   'metasploitable2' => {

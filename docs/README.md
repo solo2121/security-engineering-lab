@@ -10,6 +10,7 @@ you're not sure where to look.
 | [`project/learning-path.md`](project/learning-path.md) | **Start here.** Which lab to try first, and in what order |
 | [`setup/README.md`](setup/README.md) | Index of the setup documents |
 | [`setup/installation.md`](setup/installation.md) | Host setup, prerequisites, deploying any of the three labs |
+| [`guides/own-boxes.md`](guides/own-boxes.md) | Running the labs on boxes built from this repository |
 | [`setup/troubleshooting.md`](setup/troubleshooting.md) | Common setup and runtime issues |
 | [`setup/platform-support.md`](setup/platform-support.md) | Provider matrix, Apple Silicon status, host requirements, Vagrant plugins |
 | [`known-limitations.md`](known-limitations.md) | Platform, lab-specific and validation limits |
