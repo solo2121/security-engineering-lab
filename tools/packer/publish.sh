@@ -4,6 +4,7 @@
 #
 #   BUILD_DIR=~/Projects/packer-boxes/tools/packer ./publish.sh
 #   VERSION=1.1.0 ./publish.sh      after rebuilding boxes
+#   FORCE=1 ./publish.sh            replace boxes that are already released
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 repo_root=$(cd "$here/../.." && pwd)
@@ -31,6 +32,27 @@ for name in $linux; do
   [ "$size" -lt 2147483648 ] || { echo "$name is over GitHub's 2 GiB limit" >&2; exit 1; }
 done
 
+# A released box must not change under the same version: anyone holding the old
+# catalog would get a checksum error. A box that is already there and identical
+# is skipped, so running this again after a failed upload is safe.
+released=""
+if gh release view "$tag" --repo "$repo" >/dev/null 2>&1; then
+  released=$(gh api "repos/$repo/releases/tags/$tag" --jq '.assets[] | "\(.name) \(.digest)"')
+fi
+declare -A sums uploaded
+for name in $linux; do
+  asset="$name-libvirt.box"
+  sums[$name]=$(sha256sum "$build/$name/output/$asset" | cut -d' ' -f1)
+  current=$(awk -v a="$asset" '$1 == a { print $2 }' <<<"$released")
+  if [ "$current" = "sha256:${sums[$name]}" ]; then
+    uploaded[$name]=yes
+  elif [ -n "$current" ] && [ "${FORCE:-0}" != 1 ]; then
+    echo "$asset is already in $tag and yours is different." >&2
+    echo "Use a new version (VERSION=1.1.0 ./publish.sh) or replace it with FORCE=1." >&2
+    exit 1
+  fi
+done
+
 gh release view "$tag" --repo "$repo" >/dev/null 2>&1 ||
   gh release create "$tag" --repo "$repo" --latest=false --title "Vagrant boxes $version" \
     --notes "libvirt boxes built from tools/packer. Known default passwords: isolated labs only."
@@ -38,8 +60,10 @@ gh release view "$tag" --repo "$repo" >/dev/null 2>&1 ||
 mkdir -p "$repo_root/boxes"
 for name in $linux; do
   file="$build/$name/output/$name-libvirt.box"
-  sum=$(sha256sum "$file" | cut -d' ' -f1)
-  gh release upload "$tag" "$file" --repo "$repo" --clobber
+  sum=${sums[$name]}
+  if [ -z "${uploaded[$name]:-}" ]; then
+    gh release upload "$tag" "$file" --repo "$repo" --clobber
+  fi
   cat > "$repo_root/boxes/$name.json" <<JSON
 {
   "name": "solo2121/$name",
@@ -60,6 +84,10 @@ for name in $linux; do
 JSON
 done
 
+# Point the weekly availability check at this release.
+sed -i "s#/releases/download/boxes-v[^/]*/#/releases/download/$tag/#" \
+  "$repo_root/scripts/box_manifest.json"
+
 # Windows: private copy only. Do not create share links for these.
 for name in $windows; do
   file="$build/$name/output/$name-libvirt.box"
@@ -67,4 +95,4 @@ for name in $windows; do
   (cd "$(dirname "$file")" && sha256sum "$(basename "$file")") | rclone rcat "$remote/$name-libvirt.box.sha256"
 done
 
-echo "Done. Now commit and push the files in boxes/."
+echo "Done. Now commit and push boxes/ and scripts/box_manifest.json."

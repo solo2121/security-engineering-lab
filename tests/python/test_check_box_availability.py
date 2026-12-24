@@ -174,9 +174,22 @@ def test_every_box_literal_in_the_labs_is_in_the_manifest():
 
 def test_rocky_urls_in_manifest_match_the_lab():
     text = (PROJECT_ROOT / "labs/infrastructure/devops-linux-lab/vagrant/settings.rb").read_text()
-    for entry in json.loads(MANIFEST.read_text())["urls"]:
+    urls = [e for e in json.loads(MANIFEST.read_text())["urls"] if "rockylinux.org" in e["url"]]
+    assert urls
+    for entry in urls:
         filename = entry["url"].rsplit("/", 1)[1]
         assert filename in text, f"{filename} is not referenced by the devops lab settings"
+
+
+def test_own_box_urls_in_manifest_match_the_catalogs():
+    listed = {e["url"] for e in json.loads(MANIFEST.read_text())["urls"] if "/releases/download/boxes-v" in e["url"]}
+    published = {
+        provider["url"]
+        for path in (PROJECT_ROOT / "boxes").glob("*.json")
+        for version in json.loads(path.read_text())["versions"]
+        for provider in version["providers"]
+    }
+    assert listed == published
 
 
 # --- HTTP layer ----------------------------------------------------------------

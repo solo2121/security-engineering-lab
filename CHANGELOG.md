@@ -13,7 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Own Vagrant boxes.** The lab can now run on boxes built from `tools/packer`. Turn it on with
   `LAB_BOXES=solo2121` (libvirt only). The default boxes are the same as before, and each one can also be
-  swapped on its own with variables such as `UBUNTU2404_BOX` or `OPNSENSE_BOX`.
+  swapped on its own with variables such as `UBUNTU2404_BOX` or `OPNSENSE_BOX`. The weekly box check also
+  watches the released box files, and `publish.sh` won't overwrite a released box unless told to.
 
 ### Changed
 

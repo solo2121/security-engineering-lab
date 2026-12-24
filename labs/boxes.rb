@@ -31,7 +31,9 @@ if ENV['LAB_BOXES'] == 'solo2121'
 
   vagrant_home = ENV.fetch('VAGRANT_HOME', File.join(Dir.home, '.vagrant.d'))
   OWN_WINDOWS_BOXES.each do |var, name|
-    added = File.directory?(File.join(vagrant_home, 'boxes', "solo2121-VAGRANTSLASH-#{name}"))
+    # A VirtualBox copy of the same name is no use to libvirt.
+    dir = File.join(vagrant_home, 'boxes', "solo2121-VAGRANTSLASH-#{name}")
+    added = Dir.glob('**/libvirt/metadata.json', base: dir).any?
     ENV[var] ||= "solo2121/#{name}" if added
   end
 end

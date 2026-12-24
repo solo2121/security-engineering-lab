@@ -17,6 +17,11 @@
   ],
   "urls": [
     {"name": "Rocky Linux 10 (libvirt)", "url": "https://dl.rockylinux.org/pub/rocky/10/images/x86_64/Rocky-10-Vagrant-Libvirt.latest.x86_64.vagrant.libvirt.box", "used_by": "devops-linux-lab rocky-lab"},
-    {"name": "Rocky Linux 10 (VirtualBox)", "url": "https://dl.rockylinux.org/pub/rocky/10/images/x86_64/Rocky-10-Vagrant-Vbox.latest.x86_64.vagrant.virtualbox.box", "used_by": "devops-linux-lab rocky-lab"}
+    {"name": "Rocky Linux 10 (VirtualBox)", "url": "https://dl.rockylinux.org/pub/rocky/10/images/x86_64/Rocky-10-Vagrant-Vbox.latest.x86_64.vagrant.virtualbox.box", "used_by": "devops-linux-lab rocky-lab"},
+    {"name": "solo2121/ubuntu-2404 (libvirt)", "url": "https://github.com/solo2121/security-engineering-lab/releases/download/boxes-v1.0.0/ubuntu-2404-libvirt.box", "used_by": "LAB_BOXES=solo2121"},
+    {"name": "solo2121/rocky-10 (libvirt)", "url": "https://github.com/solo2121/security-engineering-lab/releases/download/boxes-v1.0.0/rocky-10-libvirt.box", "used_by": "LAB_BOXES=solo2121"},
+    {"name": "solo2121/almalinux-10 (libvirt)", "url": "https://github.com/solo2121/security-engineering-lab/releases/download/boxes-v1.0.0/almalinux-10-libvirt.box", "used_by": "LAB_BOXES=solo2121"},
+    {"name": "solo2121/kali-rolling (libvirt)", "url": "https://github.com/solo2121/security-engineering-lab/releases/download/boxes-v1.0.0/kali-rolling-libvirt.box", "used_by": "LAB_BOXES=solo2121"},
+    {"name": "solo2121/opnsense (libvirt)", "url": "https://github.com/solo2121/security-engineering-lab/releases/download/boxes-v1.0.0/opnsense-libvirt.box", "used_by": "LAB_BOXES=solo2121"}
   ]
 }

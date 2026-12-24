@@ -56,13 +56,14 @@ gh auth login
 rclone config     # new remote called "mega", type "mega"
 cd tools/packer
 BUILD_DIR=/path/to/your/built/packer ./publish.sh
-git add ../../boxes
+git add ../../boxes ../../scripts/box_manifest.json
 git commit -m "Update box catalogs"
 git push
 ```
 
 After rebuilding boxes, use a new version number, for example
-`VERSION=1.1.0 ./publish.sh`.
+`VERSION=1.1.0 ./publish.sh`. The script won't replace a released box with a
+different one unless you add `FORCE=1`.
 
 To get a Windows box back from MEGA:
 
