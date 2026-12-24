@@ -51,7 +51,7 @@ vagrant box add --name solo2121/windows-server-2022 \
 These are my notes for releasing the boxes.
 
 ```bash
-sudo apt install -y gh rclone
+sudo apt install -y gh    # get rclone from rclone.org; older distro builds crash with MEGA
 gh auth login
 rclone config     # new remote called "mega", type "mega"
 cd tools/packer
