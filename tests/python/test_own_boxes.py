@@ -33,3 +33,11 @@ def test_catalogs_are_complete():
 
 def test_no_windows_box_is_published():
     assert not list((ROOT / "boxes").glob("windows*"))
+
+
+def test_catalogs_are_read_from_the_repository():
+    # A raw.githubusercontent.com catalog is served as text/plain, and Vagrant
+    # then tries to unpack it as if it were the box.
+    text = (ROOT / "labs" / "boxes.rb").read_text(encoding="utf-8")
+    assert "https://raw.githubusercontent.com" not in text
+    assert "file://" in text

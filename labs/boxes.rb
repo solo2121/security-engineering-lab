@@ -1,8 +1,12 @@
 # Boxes built from tools/packer. Opt in with LAB_BOXES=solo2121 (libvirt only):
 #   LAB_BOXES=solo2121 vagrant up kali
 # Without it, every lab keeps its default boxes. See docs/guides/own-boxes.md.
-OWN_BOX_CATALOG = ENV.fetch('LAB_BOX_CATALOG',
-  'https://raw.githubusercontent.com/solo2121/security-engineering-lab/main/boxes')
+# The catalogs are read from your copy of the repository. Vagrant only treats a
+# web address as a catalog when the server calls it JSON, and
+# raw.githubusercontent.com serves plain text. "git pull" gets new versions.
+OWN_BOX_CATALOG = ENV.fetch('LAB_BOX_CATALOG') do
+  "file://#{File.expand_path('../boxes', __dir__).gsub('%', '%25').gsub(' ', '%20')}"
+end
 
 # Linux boxes are public: Vagrant downloads them on the first "vagrant up".
 OWN_LINUX_BOXES = {
