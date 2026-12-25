@@ -58,6 +58,11 @@ Packaging a Windows box needs a lot of temporary space. The script uses
 
 ## Using your builds in the lab
 
+The labs use your Windows boxes on their own, as soon as `build.sh` has added
+them. See [Windows boxes](../../docs/guides/windows-boxes.md).
+
+For the Linux boxes you built:
+
 ```bash
 source tools/packer/use-local-boxes.sh
 vagrant up <machine>

@@ -56,7 +56,7 @@ targets:
     vlan: management
     ip: 172.28.10.23
     domain: lab.local
-    os: Windows Server 2019
+    os: Windows Server 2022
     services: [SQL Server, SMB, WinRM, RPC]
     credentials:
       vagrant: vagrant
@@ -115,7 +115,7 @@ targets:
     vlan: servers
     ip: 172.28.30.73
     domain: lab.local
-    os: Windows Server 2019
+    os: Windows Server 2022
     services: [Print Spooler, SMB, RPC]
     vulnerabilities:
       - Print Spooler abuse

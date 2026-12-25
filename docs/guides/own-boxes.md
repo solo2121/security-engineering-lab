@@ -28,23 +28,14 @@ if you want it rebuilt, and remember that this erases the VM.
 | `solo2121/almalinux-10` | `almalinux/10` | GitHub release |
 | `solo2121/kali-rolling` | `kalilinux/rolling` | GitHub release |
 | `solo2121/opnsense` | `harmonnine/opnsense-kvm` | GitHub release |
-| `solo2121/windows-server-2022` | the Server 2022 evaluation box | you build it |
-| `solo2121/windows-10` | the Windows 10 evaluation box | you build it |
 
-Some machines still use other people's boxes: the Ubuntu 22.04, openSUSE,
-Server 2019 ones.
+Some machines still use other people's boxes: the Ubuntu 22.04 and openSUSE
+ones.
 
 ## Windows
 
-I don't share Windows boxes, because Microsoft's evaluation software isn't mine
-to give away. Build your own with the template, then add it under the name the
-lab looks for:
-
-```bash
-cd tools/packer
-vagrant box add --name solo2121/windows-server-2022 \
-  windows-server-2022/output/windows-server-2022-libvirt.box
-```
+The labs use the Windows boxes you build, with or without `LAB_BOXES`. See
+[Windows boxes](windows-boxes.md).
 
 ## Publishing new builds
 

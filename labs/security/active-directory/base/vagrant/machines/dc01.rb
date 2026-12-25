@@ -8,6 +8,7 @@ def define_dc01(config)
   # ===========================================================================
   config.vm.define "dc01", primary: true do |vm|
     vm.vm.box = WIN2022_BOX
+    set_own_box_url(vm)
     vm.vm.hostname = "dc01"
     vm.vm.synced_folder ".", "/vagrant", disabled: true
 

@@ -484,13 +484,12 @@ vagrant destroy -f
 ## VirtualBox Provider
 
 > [!NOTE]
-> **Windows boxes and VirtualBox:** as of December 2026 the `peru/windows-*-eval` boxes
-> are published for libvirt only (the weekly box check, `scripts/box_manifest.json`,
-> reports it). On VirtualBox `dc01`, `db01`, `ca01-esc` and `print01` default to
-> `gusztavvargadr/windows-server-2022-standard`, which I have not tested with this lab.
-> `win10` (Windows 10) has no VirtualBox box. Set `WIN2022_BOX` or `WIN10_BOX` to use
-> a box you supply, for example
-> `WIN10_BOX=my/windows-10 vagrant up win10 --provider=virtualbox`. Libvirt is unchanged.
+> **Windows boxes:** build them yourself with
+> [`tools/packer`](../../../../tools/packer/) before the first `vagrant up`; the lab
+> doesn't download any. See [Windows boxes](../../../../docs/guides/windows-boxes.md).
+> On VirtualBox there's no template: `dc01`, `db01`, `ca01-esc` and `print01` default to
+> `gusztavvargadr/windows-server-2022-standard`, which I have not tested with this lab,
+> and `win10` needs a box you supply (`WIN10_BOX`).
 > `juice-shop` uses `ubuntu/jammy64` on VirtualBox and `generic/ubuntu2204` on libvirt,
 > because `ubuntu/jammy64` has no libvirt build (override with `JUICE_SHOP_BOX`).
 
@@ -569,7 +568,7 @@ All settings are controlled with the same environment variables regardless of pr
 
 An optional `config.rb` in this directory is loaded automatically if present, for host-specific overrides you don't want to export as environment variables — shared between both providers since there's now one Vagrantfile.
 
-Both providers pull the same Vagrant Cloud boxes (`kalilinux/rolling`, `generic/ubuntu2204`, `peru/windows-10-enterprise-x64-eval`, `peru/windows-server-2022-standard-x64-eval`, etc.) — these are pulled automatically by `vagrant up` and require no manual download. The attacker box is the one exception: it follows `KALI_BOX` / `KALI_BOX_VERSION` above.
+`vagrant up` downloads the Linux boxes (`kalilinux/rolling`, `generic/ubuntu2204` and so on) on its own. The Windows boxes are the ones you [build yourself](../../../../docs/guides/windows-boxes.md). The attacker box is the one exception: it follows `KALI_BOX` / `KALI_BOX_VERSION` above.
 
 > **Using Parrot Security instead of Kali:** the `kali` VM only gets `python3-pip`, `python3-venv`, `bloodhound`, `neo4j`, and a handful of `pip`-installed packages from this Vagrantfile - the rest of the attacker toolset comes preinstalled on whichever box you choose. Parrot Security and Kali are both Debian-based and ship a comparable pentesting toolset, so this should work, but it isn't covered by this repo's tests, and any guide elsewhere in these docs that references Kali-specific tool paths or menu locations was written and verified against Kali. Treat Parrot as an unverified, opt-in alternative rather than a fully tested second target.
 
@@ -922,7 +921,7 @@ VAGRANT_LOG=debug vagrant up
 # Download base boxes locally
 vagrant box add kalilinux/rolling
 vagrant box add generic/ubuntu2204
-vagrant box add peru/windows-server-2022-standard
+# Windows boxes are built, not downloaded: see docs/guides/windows-boxes.md
 ```
 
 ### During Operation

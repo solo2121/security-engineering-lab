@@ -9,9 +9,6 @@
     {"name": "gusztavvargadr/windows-server-2022-standard", "providers": ["virtualbox"], "optional": true, "used_by": "active-directory and hardening labs on VirtualBox"},
     {"name": "harmonnine/opnsense-kvm", "providers": ["libvirt"], "used_by": "vlan-segmented opnsense"},
     {"name": "kalilinux/rolling", "version": "2026.1.0", "providers": ["libvirt", "virtualbox"], "used_by": "attacker VM"},
-    {"name": "peru/windows-10-enterprise-x64-eval", "providers": ["libvirt"], "optional_providers": ["virtualbox"], "used_by": "active-directory labs"},
-    {"name": "peru/windows-server-2019-standard-x64-eval", "providers": ["libvirt"], "optional_providers": ["virtualbox"], "used_by": "vlan-segmented"},
-    {"name": "peru/windows-server-2022-standard-x64-eval", "providers": ["libvirt"], "optional_providers": ["virtualbox"], "used_by": "active-directory and hardening labs"},
     {"name": "ubuntu/jammy64", "version": "20241002.0.0", "providers": ["virtualbox"], "optional_providers": ["libvirt"], "used_by": "juice-shop"}
   ],
   "urls": [

@@ -7,6 +7,7 @@ def define_ca01_esc(config)
   # ===========================================================================
   config.vm.define "ca01-esc" do |vm|
     vm.vm.box = WIN2022_BOX
+    set_own_box_url(vm)
     vm.vm.hostname = "ca01-esc"
     vm.vm.synced_folder ".", "/vagrant", disabled: true
     # Use default timeouts for non-DC VMs

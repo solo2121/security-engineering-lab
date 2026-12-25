@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Breaking
+
+- **Windows boxes are yours to build.** The Active Directory, segmented and hardening labs no
+  longer download the `peru/windows-*-eval` boxes. Build `windows-server-2022` and `windows-10`
+  with `tools/packer` first. `DB01` and `print01` in the segmented lab now use Server 2022.
+  See `docs/guides/windows-boxes.md`.
+
 ### Removed
 
 - Metasploitable2 is gone from the Active Directory lab and the segmented lab. It was

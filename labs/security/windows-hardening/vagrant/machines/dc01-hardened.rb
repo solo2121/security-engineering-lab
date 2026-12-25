@@ -5,6 +5,7 @@
 def define_dc01_hardened(config)
   config.vm.define "dc01-hardened", primary: true do |vm|
     vm.vm.box = WIN2022_BOX
+    set_own_box_url(vm)
     vm.vm.hostname = "dc01-hardened"
     vm.vm.synced_folder ".", "/vagrant", disabled: true
 

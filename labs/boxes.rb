@@ -17,31 +17,37 @@ OWN_LINUX_BOXES = {
   'OPNSENSE_BOX' => 'opnsense'
 }.freeze
 
-# Windows boxes are never published. They are used only once added on this
-# computer (tools/packer/get-windows-box.sh, or "vagrant box add").
-OWN_WINDOWS_BOXES = {
-  'WIN2022_BOX' => 'windows-server-2022',
-  'WIN10_BOX' => 'windows-10'
-}.freeze
+# Windows boxes are never published: everyone builds their own with
+# tools/packer. build.sh adds them as local/<name>; solo2121/<name> works too.
+# See docs/guides/windows-boxes.md.
+OWN_WINDOWS_BOXES = %w[windows-server-2022 windows-10].freeze
+
+def libvirt_box_added?(box)
+  home = ENV.fetch('VAGRANT_HOME', File.join(Dir.home, '.vagrant.d'))
+  # A VirtualBox copy of the same name is no use to libvirt.
+  Dir.glob('**/libvirt/metadata.json', base: File.join(home, 'boxes', box.sub('/', '-VAGRANTSLASH-'))).any?
+end
+
+# The name of your Windows box. If none is added yet, the local/ name.
+def own_windows_box(name)
+  ["local/#{name}", "solo2121/#{name}"].find { |box| libvirt_box_added?(box) } || "local/#{name}"
+end
 
 if ENV['LAB_BOXES'] == 'solo2121'
   OWN_LINUX_BOXES.each { |var, name| ENV[var] ||= "solo2121/#{name}" }
   # The default Kali version pin does not exist for our own box.
   ENV['KALI_BOX_VERSION'] ||= '>= 0' if ENV['KALI_BOX'] == 'solo2121/kali-rolling'
-
-  vagrant_home = ENV.fetch('VAGRANT_HOME', File.join(Dir.home, '.vagrant.d'))
-  OWN_WINDOWS_BOXES.each do |var, name|
-    # A VirtualBox copy of the same name is no use to libvirt.
-    dir = File.join(vagrant_home, 'boxes', "solo2121-VAGRANTSLASH-#{name}")
-    added = Dir.glob('**/libvirt/metadata.json', base: dir).any?
-    ENV[var] ||= "solo2121/#{name}" if added
-  end
 end
 
-# Tell Vagrant where to download one of our Linux boxes from.
+# Tell Vagrant where to find one of our boxes. Linux boxes come from the
+# catalogs. A Windows box that isn't added yet is taken from the place build.sh
+# leaves it, so if you haven't built it, the error names tools/packer.
 def set_own_box_url(vm)
   owner, name = vm.vm.box.to_s.split('/', 2)
-  return unless owner == 'solo2121' && OWN_LINUX_BOXES.value?(name)
-
-  vm.vm.box_url = "#{OWN_BOX_CATALOG}/#{name}.json"
+  if owner == 'solo2121' && OWN_LINUX_BOXES.value?(name)
+    vm.vm.box_url = "#{OWN_BOX_CATALOG}/#{name}.json"
+  elsif owner == 'local' && OWN_WINDOWS_BOXES.include?(name) && !libvirt_box_added?(vm.vm.box)
+    built = File.expand_path("../tools/packer/#{name}/output/#{name}-libvirt.box", __dir__)
+    vm.vm.box_url = "file://#{built.gsub('%', '%25').gsub(' ', '%20')}"
+  end
 end

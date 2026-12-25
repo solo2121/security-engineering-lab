@@ -19,7 +19,7 @@
 
 ## Dependencies and validation
 
-- The `peru/windows-*-eval` boxes are published for libvirt only, and the VLAN lab's OPNsense router needs `harmonnine/opnsense-kvm` (libvirt). On VirtualBox the Linux VMs deploy and the Windows Server 2022 VMs default to `gusztavvargadr/windows-server-2022-standard`, which I have not tested with these labs. Windows 10, Windows Server 2019 and the router need boxes you supply (`WIN10_BOX`, `WIN2019_BOX`). Libvirt is unchanged. The weekly box check reports the VirtualBox builds as best effort.
+- The labs don't download Windows boxes on libvirt: you build them with `tools/packer` first (see [Windows boxes](guides/windows-boxes.md)). There is no Windows template for VirtualBox. There, Server 2022 VMs default to `gusztavvargadr/windows-server-2022-standard`, which I have not tested with these labs, and Windows 10 needs a box you supply (`WIN10_BOX`). The VLAN lab's OPNsense router needs libvirt. The weekly box check reports the VirtualBox builds as best effort.
 - Third-party Vagrant boxes may change independently. A weekly job (`box-availability.yml`) checks that every box the labs use is still published and opens an issue if one disappears; it cannot tell you whether a box still provisions correctly.
 - Rocky Linux 10 and AlmaLinux 10 (the `rocky-lab` and `alma-lab` guests in the DevOps lab) need a CPU with x86-64-v3 support. On older hosts use `ALMA_BOX=almalinux/10-x86_64_v2` for AlmaLinux; Rocky publishes no v2 image.
 - CI validates repository quality and selected provider workflows but does not fully deploy every environment on every push. The one exception is the LLM lab container, which CI builds, boots with the compose hardening and smoke-tests on every push. No VM is booted in CI.

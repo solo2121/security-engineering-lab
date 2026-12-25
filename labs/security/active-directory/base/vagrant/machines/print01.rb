@@ -7,6 +7,7 @@ def define_print01(config)
   # ===========================================================================
   config.vm.define "print01" do |vm|
     vm.vm.box = WIN2022_BOX
+    set_own_box_url(vm)
     vm.vm.hostname = "print01"
     vm.vm.synced_folder ".", "/vagrant", disabled: true
     # Use default timeouts for non-DC VMs

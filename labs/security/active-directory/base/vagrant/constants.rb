@@ -14,13 +14,15 @@
 KALI_BOX = ENV.fetch('KALI_BOX', 'kalilinux/rolling')
 KALI_BOX_VERSION = ENV.fetch('KALI_BOX_VERSION', '2026.1.0')
 
-# Windows and a few Linux boxes, by provider. The peru evaluation boxes are
-# published for libvirt only, and ubuntu/jammy64 is published for VirtualBox
-# only, so each default follows the provider.
+# Windows boxes are the ones you build with tools/packer (see labs/boxes.rb).
+# Some Linux boxes differ by provider: ubuntu/jammy64 is published for
+# VirtualBox only, so that default follows the provider.
 # Override any of them (for example with a box you built yourself):
 #   WIN2022_BOX, WIN10_BOX, JUICE_SHOP_BOX
-WIN2022_BOX = ENV.fetch('WIN2022_BOX', PROVIDER == :virtualbox ? 'gusztavvargadr/windows-server-2022-standard' : 'peru/windows-server-2022-standard-x64-eval')
-WIN10_BOX = ENV.fetch('WIN10_BOX', 'peru/windows-10-enterprise-x64-eval')
+WIN2022_BOX = ENV.fetch('WIN2022_BOX') do
+  PROVIDER == :virtualbox ? 'gusztavvargadr/windows-server-2022-standard' : own_windows_box('windows-server-2022')
+end
+WIN10_BOX = ENV.fetch('WIN10_BOX') { own_windows_box('windows-10') }
 # Ubuntu 22.04 box for linux01, llm01 and cloud-pentest. A locally built box
 # has no 4.3.10 version, so the pin is dropped when UBUNTU2204_BOX is set.
 UBUNTU2204_BOX = ENV.fetch('UBUNTU2204_BOX', 'generic/ubuntu2204')

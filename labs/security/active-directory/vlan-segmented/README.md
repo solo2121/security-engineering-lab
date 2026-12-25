@@ -187,16 +187,14 @@ bridge-utils
 ## VirtualBox Provider
 
 > [!NOTE]
-> **VirtualBox boxes:** as of December 2026 the weekly box check
-> (`scripts/box_manifest.json`) finds no VirtualBox build of the `peru/windows-*-eval`
-> boxes, and the `harmonnine/opnsense` box no
-> longer exists. On VirtualBox the Windows Server 2022 VMs (`DC01`, `CA01-ESC`) default
-> to `gusztavvargadr/windows-server-2022-standard`, which I have not tested with this lab.
-> Windows Server 2019 (`DB01`, `print01`), Windows 10 and the OPNsense
-> router need `--provider=libvirt` (`harmonnine/opnsense-kvm`), or boxes you supply
-> with `WIN2019_BOX`, `WIN10_BOX` (the router box is set in
-> `vagrant/vm_config.rb`). Libvirt is unchanged, except that `juice-shop` uses
-> `generic/ubuntu2204` there because `ubuntu/jammy64` has no libvirt build.
+> **Windows boxes:** build them yourself with
+> [`tools/packer`](../../../../tools/packer/) before the first `vagrant up`; the lab
+> doesn't download any. See [Windows boxes](../../../../docs/guides/windows-boxes.md).
+> On VirtualBox there's no template: `DC01` and the other Server VMs default to
+> `gusztavvargadr/windows-server-2022-standard`, which I have not tested with this lab,
+> `WIN10` needs a box you supply (`WIN10_BOX`), and the OPNsense router needs libvirt.
+> `juice-shop` uses `generic/ubuntu2204` on libvirt because `ubuntu/jammy64` has no
+> libvirt build.
 
 This lab's [`Vagrantfile`](Vagrantfile) supports both KVM/libvirt and
 VirtualBox from the same file — select the provider with `--provider` (or
@@ -402,7 +400,7 @@ are no longer defined or deployed.
 | VM | IP | OS | Role |
 |---|---|---|---|
 | DC01 | 172.28.10.21 | Windows Server 2022 | Domain Controller, DNS, Active Directory Domain Services |
-| DB01 | 172.28.10.23 | Windows Server 2019 | SQL Server |
+| DB01 | 172.28.10.23 | Windows Server 2022 | SQL Server |
 | CA01-ESC | 172.28.10.25 | Windows Server 2022 | AD CS Certificate Authority exploitation targets |
 
 ---
@@ -421,7 +419,7 @@ are no longer defined or deployed.
 |---|---|---|---|
 | llm01 | 172.28.30.60 | Ubuntu 22.04 | LLM security testing platform |
 | linux01 | 172.28.30.72 | Ubuntu 22.04 | Internal Linux server |
-| print01 | 172.28.30.73 | Windows Server 2019 | Print server / PrintNightmare scenarios |
+| print01 | 172.28.30.73 | Windows Server 2022 | Print server / PrintNightmare scenarios |
 | cloud-pentest | 172.28.30.80 | Ubuntu 22.04 | LocalStack AWS security simulation |
 
 `print01` is intentionally located in the server VLAN to better represent an enterprise deployment.

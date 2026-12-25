@@ -48,18 +48,50 @@ def test_catalogs_are_read_from_the_repository():
     assert "file://" in text
 
 
-@pytest.mark.skipif(shutil.which("ruby") is None, reason="needs ruby")
-@pytest.mark.parametrize(("provider", "expected"), [("libvirt", "solo2121/windows-10"), ("virtualbox", "")])
-def test_windows_box_counts_only_when_added_for_libvirt(tmp_path, provider, expected):
-    box = tmp_path / "boxes" / "solo2121-VAGRANTSLASH-windows-10" / "0" / "amd64" / provider
-    box.mkdir(parents=True)
-    (box / "metadata.json").write_text("{}")
-    env = {"PATH": os.environ["PATH"], "LAB_BOXES": "solo2121", "VAGRANT_HOME": str(tmp_path)}
-    out = subprocess.run(
-        ["ruby", "-e", 'load ARGV[0]; print ENV["WIN10_BOX"]', str(ROOT / "labs" / "boxes.rb")],
-        env=env,
+def _ruby(tmp_path, code):
+    return subprocess.run(
+        ["ruby", "-e", f"load ARGV[0]; {code}", str(ROOT / "labs" / "boxes.rb")],
+        env={"PATH": os.environ["PATH"], "VAGRANT_HOME": str(tmp_path)},
         capture_output=True,
         text=True,
         check=True,
     ).stdout
-    assert out == expected
+
+
+def _add(tmp_path, owner, provider):
+    box = tmp_path / "boxes" / f"{owner}-VAGRANTSLASH-windows-10" / "0" / "amd64" / provider
+    box.mkdir(parents=True)
+    (box / "metadata.json").write_text("{}")
+
+
+@pytest.mark.skipif(shutil.which("ruby") is None, reason="needs ruby")
+@pytest.mark.parametrize(
+    ("added", "expected"),
+    [
+        ([], "local/windows-10"),
+        ([("local", "libvirt")], "local/windows-10"),
+        ([("solo2121", "libvirt")], "solo2121/windows-10"),
+        ([("solo2121", "virtualbox")], "local/windows-10"),
+        ([("solo2121", "libvirt"), ("local", "libvirt")], "local/windows-10"),
+    ],
+)
+def test_windows_box_is_the_one_you_built(tmp_path, added, expected):
+    for owner, provider in added:
+        _add(tmp_path, owner, provider)
+    assert _ruby(tmp_path, 'print own_windows_box("windows-10")') == expected
+
+
+@pytest.mark.skipif(shutil.which("ruby") is None, reason="needs ruby")
+def test_missing_windows_box_points_to_tools_packer(tmp_path):
+    code = (
+        'B = Struct.new(:box, :box_url); v = Struct.new(:vm).new(B.new("local/windows-10")); '
+        "set_own_box_url(v); print v.vm.box_url"
+    )
+    assert _ruby(tmp_path, code).endswith("/tools/packer/windows-10/output/windows-10-libvirt.box")
+    _add(tmp_path, "local", "libvirt")
+    assert _ruby(tmp_path, code) == ""
+
+
+def test_labs_need_no_third_party_windows_box():
+    for path in (ROOT / "labs").rglob("*.rb"):
+        assert "peru/windows" not in path.read_text(encoding="utf-8"), path

@@ -5,13 +5,16 @@
 # ==============================================================================
 # DATA-DRIVEN VM CONFIGURATION
 # ==============================================================================
-# Boxes that differ by provider. The peru evaluation boxes are published for
-# libvirt only, and ubuntu/jammy64 is published for VirtualBox only, so each
-# default follows the provider.
-# Override any of them with WIN2022_BOX, WIN2019_BOX, WIN10_BOX or JUICE_SHOP_BOX.
-WIN2022_BOX = ENV.fetch('WIN2022_BOX', PROVIDER == :virtualbox ? 'gusztavvargadr/windows-server-2022-standard' : 'peru/windows-server-2022-standard-x64-eval')
-WIN2019_BOX = ENV.fetch('WIN2019_BOX', 'peru/windows-server-2019-standard-x64-eval')
-WIN10_BOX = ENV.fetch('WIN10_BOX', 'peru/windows-10-enterprise-x64-eval')
+# Windows boxes are the ones you build with tools/packer (see labs/boxes.rb).
+# DB01 and print01 use the Server 2022 box too, unless WIN2019_BOX is set.
+# ubuntu/jammy64 is published for VirtualBox only, so that default follows the
+# provider. Override any box with WIN2022_BOX, WIN2019_BOX, WIN10_BOX or
+# JUICE_SHOP_BOX.
+WIN2022_BOX = ENV.fetch('WIN2022_BOX') do
+  PROVIDER == :virtualbox ? 'gusztavvargadr/windows-server-2022-standard' : own_windows_box('windows-server-2022')
+end
+WIN2019_BOX = ENV.fetch('WIN2019_BOX', WIN2022_BOX)
+WIN10_BOX = ENV.fetch('WIN10_BOX') { own_windows_box('windows-10') }
 JUICE_SHOP_BOX = ENV.fetch('JUICE_SHOP_BOX', PROVIDER == :virtualbox ? 'ubuntu/jammy64' : 'generic/ubuntu2204')
 JUICE_SHOP_BOX_VERSION = ENV.fetch('JUICE_SHOP_BOX_VERSION', PROVIDER == :virtualbox ? '20241002.0.0' : '4.3.10')
 UBUNTU2204_BOX = ENV.fetch('UBUNTU2204_BOX', 'generic/ubuntu2204')

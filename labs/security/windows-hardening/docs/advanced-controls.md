@@ -217,8 +217,8 @@ privilege escalation. Pair with the Sysmon Event 10 detection above.
 - Needs hardware virtualization exposed to the guest and UEFI with Secure Boot.
   The lab already sets `host-passthrough` and `nested = true` on libvirt, but it
   does not configure UEFI firmware, and a Windows image installed under BIOS
-  cannot be switched to UEFI afterwards. With the current
-  `peru/windows-server-2022-standard-x64-eval` box, expect a `SKIP` that names
+  cannot be switched to UEFI afterwards. With the
+  `windows-server-2022` box from `tools/packer`, expect a `SKIP` that names
   the firmware as the reason. Making it run requires a UEFI-based Windows box
   plus OVMF/Secure Boot settings on the VM; that setup is host specific and is
   **not** validated by this repository's CI.
