@@ -37,7 +37,8 @@ Blue team: the [Detection Map](#detection-map) points each attack to the evidenc
 
 ### VM Inventory
 
-(Updated to current 12‑VM topology.)
+`WIN11` exists with `LAB_WINDOWS=11` or `both`. The steps below use `WIN10`; on Windows 11
+use `172.28.20.31`. It asks for SMB signing by default, so SMB relay against it can fail.
 
 | Host          | IP             | VLAN | OS                  | Role                                  |
 |---------------|----------------|------|---------------------|---------------------------------------|
@@ -46,6 +47,7 @@ Blue team: the [Detection Map](#detection-map) points each attack to the evidenc
 | DB01          | 172.28.10.23   | 10   | Windows Server 2022 | SQL Server                            |
 | CA01-ESC      | 172.28.10.25   | 10   | Windows Server 2022 | AD CS with ESC misconfigurations      |
 | WIN10         | 172.28.20.30   | 20   | Windows 10          | Domain workstation                    |
+| WIN11         | 172.28.20.31   | 20   | Windows 11          | Optional workstation                  |
 | llm01         | 172.28.30.60   | 30   | Ubuntu 22.04        | LLM security platform                 |
 | linux01       | 172.28.30.72   | 30   | Ubuntu 22.04        | Linux domain member                   |
 | print01       | 172.28.30.73   | 30   | Windows Server 2022 | Print Server                          |
@@ -469,6 +471,6 @@ RBCD, PrintNightmare; lateral movement; DCSync / tickets; LocalStack; LLM;
 web; persistence; reset; summary) follow the same host inventory and
 credentials referenced above.
 
-All host references match the 11-VM list. `exch01`, `sp01`, and
+All host references match the VM list above. `exch01`, `sp01`, and
 `pnpt-internal` were removed from this lab's Vagrantfile during the
 2026-07-17 cleanup and are no longer deployed.

@@ -42,7 +42,7 @@
 <text x="58" y="427" font-size="14" fill="#9fb0c8" font-weight="400" text-anchor="start">in an Active Directory domain</text>
 <text x="58" y="448" font-size="14" fill="#9fb0c8" font-weight="400" text-anchor="start">with cloud, web and LLM targets</text>
 <line x1="58" y1="482" x2="287" y2="482" stroke="#2a3a58" stroke-width="1.6"/>
-<text x="58" y="512" font-size="17" fill="#4c9aff" font-weight="700" text-anchor="start">Up to 10 VMs</text>
+<text x="58" y="512" font-size="17" fill="#4c9aff" font-weight="700" text-anchor="start">Up to 11 VMs</text>
 <text x="58" y="536" font-size="13.5" fill="#9fb0c8" font-weight="400" text-anchor="start">6 profiles, default: ad</text>
 <rect x="325" y="268" width="265" height="292" rx="14" fill="#111a2e" stroke="#f5a524" stroke-opacity="0.85" stroke-width="1.6"/>
 <rect x="343" y="284" width="62" height="26" rx="6" fill="#f5a524" stroke="#f5a524" stroke-width="1"/>
@@ -53,7 +53,7 @@
 <text x="343" y="427" font-size="14" fill="#9fb0c8" font-weight="400" text-anchor="start">an OPNsense firewall, with</text>
 <text x="343" y="448" font-size="14" fill="#9fb0c8" font-weight="400" text-anchor="start">VLAN segmentation</text>
 <line x1="343" y1="482" x2="572" y2="482" stroke="#2a3a58" stroke-width="1.6"/>
-<text x="343" y="512" font-size="17" fill="#f5a524" font-weight="700" text-anchor="start">Up to 11 VMs</text>
+<text x="343" y="512" font-size="17" fill="#f5a524" font-weight="700" text-anchor="start">Up to 12 VMs</text>
 <text x="343" y="536" font-size="13.5" fill="#9fb0c8" font-weight="400" text-anchor="start">5 profiles, default by host RAM</text>
 <rect x="610" y="268" width="265" height="292" rx="14" fill="#111a2e" stroke="#ff5c8a" stroke-opacity="0.85" stroke-width="1.6"/>
 <rect x="628" y="284" width="62" height="26" rx="6" fill="#ff5c8a" stroke="#ff5c8a" stroke-width="1"/>

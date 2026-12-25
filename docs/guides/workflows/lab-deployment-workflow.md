@@ -180,7 +180,7 @@ Phase 2: Directory Services (Dependent on DC)
   
 Phase 3: Client/Attacker Systems (Once DC is ready)
   ├─ Kali (Attacker)
-  ├─ Win10 (Domain workstation)
+  ├─ Win10 or Win11 (Domain workstation, see LAB_WINDOWS)
   ├─ Linux01 (Internal server)
   └─ Others
 ```

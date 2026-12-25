@@ -86,3 +86,20 @@ targets:
       - Credential Reuse
       - Lateral Movement
       - Unconstrained Delegation
+
+  WIN11:
+    name: WIN11
+    ip: 172.28.128.31
+    domain: lab.local
+    os: Windows 11 Enterprise
+    services:
+      - SMB
+      - WinRM
+      - RDP
+    credentials:
+      vagrant: vagrant
+      alice.adams: Passw0rd!
+    vulnerabilities:
+      - Credential Reuse
+      - Lateral Movement
+      - Unconstrained Delegation

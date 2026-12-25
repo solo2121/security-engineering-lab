@@ -95,3 +95,27 @@ def test_missing_windows_box_points_to_tools_packer(tmp_path):
 def test_labs_need_no_third_party_windows_box():
     for path in (ROOT / "labs").rglob("*.rb"):
         assert "peru/windows" not in path.read_text(encoding="utf-8"), path
+
+
+@pytest.mark.skipif(shutil.which("ruby") is None, reason="needs ruby")
+@pytest.mark.parametrize(
+    ("choice", "expected"),
+    [(None, "dc,win10"), ("11", "dc,win11"), ("both", "dc,win10,win11")],
+)
+def test_lab_windows_picks_the_workstations(tmp_path, choice, expected):
+    env = {"PATH": os.environ["PATH"], "VAGRANT_HOME": str(tmp_path)}
+    if choice:
+        env["LAB_WINDOWS"] = choice
+    out = subprocess.run(
+        [
+            "ruby",
+            "-e",
+            'load ARGV[0]; print workstations(%w[dc win10], win10: "win10", win11: "win11").join(",")',
+            str(ROOT / "labs" / "boxes.rb"),
+        ],
+        env=env,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    assert out == expected

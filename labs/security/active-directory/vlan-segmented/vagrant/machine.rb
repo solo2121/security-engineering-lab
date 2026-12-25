@@ -101,6 +101,8 @@ def define_vm(config, vm_name, vm_config)
       provision_db01(vm)
     when 'WIN10'
       provision_win10(vm)
+    when 'WIN11'
+      provision_win11(vm)
     when 'print01'
       provision_print01(vm)
     when 'llm01'

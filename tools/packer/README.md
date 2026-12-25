@@ -7,6 +7,9 @@ I've built these on an Ubuntu host with libvirt: Ubuntu 24.04, Rocky 10,
 AlmaLinux 10, Kali, OPNsense, Windows 10 and Server 2022. The Windows 11
 template and the VirtualBox builds haven't been tried yet.
 
+The labs can run Windows 10, Windows 11 or both (`LAB_WINDOWS`). See
+[Windows boxes](../../docs/guides/windows-boxes.md).
+
 ## What you need
 
 - Packer, QEMU/KVM and Vagrant with the libvirt plugin

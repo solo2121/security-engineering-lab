@@ -38,6 +38,9 @@ PROFILES = {
   }
 }
 
+# LAB_WINDOWS decides whether "WIN10" means WIN10, WIN11 or both.
+PROFILES.each_value { |info| info[:vms] = workstations(info[:vms], win10: 'WIN10', win11: 'WIN11') }
+
 PROFILE_OVERRIDE = ENV['LAB_PROFILE'] ? ENV['LAB_PROFILE'].downcase : nil
 if PROFILE_OVERRIDE && PROFILES.key?(PROFILE_OVERRIDE)
   LAB_PROFILE = PROFILE_OVERRIDE

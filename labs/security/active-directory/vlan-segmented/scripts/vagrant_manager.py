@@ -20,7 +20,7 @@ Features:
   default only target VMs that actually exist under the Vagrantfile's
   current profile (explicit LAB_PROFILE, or its hardware-based
   auto-detection when LAB_PROFILE is unset), instead of always
-  targeting all 11 known VMs.
+  targeting all 12 known VMs.
 
 Requires:
     rich
@@ -92,7 +92,7 @@ SELECTED_PROVIDER: str = "libvirt"
 # infrastructure boots before dependent clients.
 
 VLAN_10 = ("opnsense", "DC01", "DB01", "CA01-ESC")
-VLAN_20 = ("WIN10", "print01")
+VLAN_20 = ("WIN10", "WIN11", "print01")
 VLAN_30 = ("linux01", "llm01", "cloud-pentest")
 VLAN_40 = ("juice-shop",)
 VLAN_99 = ("kali",)
@@ -302,6 +302,13 @@ def resolve_active_vms(
     return (active or list(ALL_VMS)), True
 
 
+def apply_windows_choice(vms: list[str]) -> list[str]:
+    """Mirror labs/boxes.rb: LAB_WINDOWS picks Windows 10, 11 or both."""
+    choice = os.environ.get("LAB_WINDOWS", "10").lower()
+    chosen = {"10": ["WIN10"], "11": ["WIN11"], "both": ["WIN10", "WIN11"]}.get(choice, ["WIN10"])
+    return [name for vm in vms for name in (chosen if vm == "WIN10" else [vm])]
+
+
 def parse_profiles(vagrantfile: Path) -> dict[str, dict] | None:
     """
     Parse the Vagrantfile's PROFILES hash, e.g.:
@@ -319,8 +326,10 @@ def parse_profiles(vagrantfile: Path) -> dict[str, dict] | None:
     Returns None if no PROFILES block is found (older Vagrantfile, or
     a lab without profile support).
     """
+    # PROFILES lives in vagrant/profiles.rb; older labs kept it in the Vagrantfile.
+    split = vagrantfile.parent / "vagrant" / "profiles.rb"
     try:
-        text = vagrantfile.read_text(encoding="utf-8", errors="ignore")
+        text = (split if split.is_file() else vagrantfile).read_text(encoding="utf-8", errors="ignore")
     except OSError:
         return None
 
@@ -343,7 +352,7 @@ def parse_profiles(vagrantfile: Path) -> dict[str, dict] | None:
         rec_match = re.search(r"recommended_ram:\s*(\d+)", body)
 
         profiles[name] = {
-            "vms": vms_match.group(1).split() if vms_match else [],
+            "vms": apply_windows_choice(vms_match.group(1).split()) if vms_match else [],
             "min_ram": int(ram_match.group(1)) if ram_match else None,
             "recommended_ram": (int(rec_match.group(1)) if rec_match else None),
         }
@@ -1244,7 +1253,8 @@ def main() -> int:
                 if found is None:
                     console.print(
                         f"[yellow]'{vm}' isn't assigned to any "
-                        f"profile in this Vagrantfile -- "
+                        f"profile in this Vagrantfile (WIN10/WIN11 "
+                        f"depend on LAB_WINDOWS) -- "
                         f"skipping.[/yellow]"
                     )
                 elif Confirm.ask(

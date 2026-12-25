@@ -97,6 +97,20 @@ targets:
       - Lateral Movement
       - Unconstrained Delegation
 
+  WIN11:
+    vlan: workstations
+    ip: 172.28.20.31
+    domain: lab.local
+    os: Windows 11 Enterprise
+    services: [SMB, WinRM, RDP]
+    credentials:
+      vagrant: vagrant
+      alice.adams: Passw0rd!
+    vulnerabilities:
+      - Credential Reuse
+      - Lateral Movement
+      - Unconstrained Delegation
+
   llm01:
     vlan: servers
     ip: 172.28.30.60

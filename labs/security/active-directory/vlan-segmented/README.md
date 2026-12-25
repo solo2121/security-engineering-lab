@@ -2,7 +2,7 @@
 
 ## Version 2.1.6 – Unified Edition (KVM/libvirt + VirtualBox)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../../../LICENSE) [![Platform](https://img.shields.io/badge/platform-KVM%2Flibvirt%20%7C%20VirtualBox-blue)](https://www.linux-kvm.org/) [![VMs](https://img.shields.io/badge/VMs-11-orange)](https://www.vagrantup.com/) [![Attack Paths](https://img.shields.io/badge/Attack%20Scenarios-55%2B-red)](https://github.com/solo2121/security-engineering-lab)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../../../LICENSE) [![Platform](https://img.shields.io/badge/platform-KVM%2Flibvirt%20%7C%20VirtualBox-blue)](https://www.linux-kvm.org/) [![VMs](https://img.shields.io/badge/VMs-11%20to%2012-orange)](https://www.vagrantup.com/) [![Attack Paths](https://img.shields.io/badge/Attack%20Scenarios-55%2B-red)](https://github.com/solo2121/security-engineering-lab)
 
 This directory contains an **enterprise-style, VLAN-segmented Active Directory penetration testing lab** built on Vagrant, supporting both KVM/libvirt and VirtualBox from a single unified Vagrantfile.
 
@@ -373,7 +373,7 @@ The network setup covers:
 
 ## Target Systems
 
-The lab deploys **11 virtual machines** in the full profile.
+The lab deploys **11 virtual machines** in the full profile, or 12 with `LAB_WINDOWS=both`.
 
 All inventory values below are synchronized with the current `Vagrantfile` configuration.
 
@@ -410,6 +410,10 @@ are no longer defined or deployed.
 | VM | IP | OS | Role |
 |---|---|---|---|
 | WIN10 | 172.28.20.30 | Windows 10 Enterprise | Domain workstation |
+| WIN11 (optional) | 172.28.20.31 | Windows 11 Enterprise | Domain workstation |
+
+`LAB_WINDOWS` picks the workstation: `10` (default), `11` or `both`. See
+[Windows boxes](../../../../docs/guides/windows-boxes.md).
 
 ---
 
@@ -652,6 +656,9 @@ LAB_PROFILE=<profile> vagrant up
 | llm | opnsense, DC01, kali, llm01 | ~18 GB | 18 GB | 24 GB |
 | full | All 11 VMs | ~35 GB | 32 GB | 48 GB |
 
+The table is for Windows 10. `WIN11` has 4 GB of RAM, so `LAB_WINDOWS=11` needs about 2 GB
+more and `both` about 4 GB more.
+
 *Minimum host RAM* is the `min_ram` value in `vagrant/profiles.rb`. Below it, the preflight check prints a warning; it does not stop `vagrant up`. For `minimal`, `ad` and `full` it is lower than the allocated guest RAM, so expect heavy memory pressure at the minimum; use the suggested figure for a reliable run. When `LAB_PROFILE` is unset, the profile is chosen from detected host RAM: `minimal` below about 20 GB, `ad` below about 40 GB, `full` above that.
 
 Examples:
@@ -772,7 +779,7 @@ Full interactive docs: `http://172.28.30.60:8000/docs`.
 
 Full deployment:
 
-- 11 virtual machines
+- 11 virtual machines (12 with `LAB_WINDOWS=both`)
 - 5 segmented networks
 - 45+ Active Directory users
 - 55+ attack scenarios

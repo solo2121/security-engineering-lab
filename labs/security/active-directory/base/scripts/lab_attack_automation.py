@@ -127,7 +127,9 @@ class LabConfig:
     users: Dict[str, str]
     service_accounts: List[str]
     expected_subnet: str = "172.28.128.0/24"
-    expected_hostname_pattern: str = r"^(dc01|kali|win10|db01|ca01-esc|linux01|print01|llm01|juice-shop|cloud-pentest)$"
+    expected_hostname_pattern: str = (
+        r"^(dc01|kali|win10|win11|db01|ca01-esc|linux01|print01|llm01|juice-shop|cloud-pentest)$"
+    )
     responder_interface: str = "eth0"
 
     # ADCS Configuration
@@ -160,7 +162,7 @@ class LabConfig:
             expected_subnet=data.get("expected_subnet", "172.28.128.0/24"),
             expected_hostname_pattern=data.get(
                 "expected_hostname_pattern",
-                r"^(dc01|kali|win10|db01|ca01-esc|linux01|print01|llm01|juice-shop|cloud-pentest)$",
+                r"^(dc01|kali|win10|win11|db01|ca01-esc|linux01|print01|llm01|juice-shop|cloud-pentest)$",
             ),
             responder_interface=data.get("responder_interface", "eth0"),
             ca_name=data.get("ca_name", "LAB-ESC-CA"),

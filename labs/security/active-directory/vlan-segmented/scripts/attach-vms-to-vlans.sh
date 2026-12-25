@@ -52,6 +52,7 @@ declare -A VM_BRIDGES=(
     [CA01-ESC]="br-mgmt"
 
     [WIN10]="br-workstations"
+    [WIN11]="br-workstations"
 
     [linux01]="br-servers"
     [print01]="br-servers"
@@ -76,6 +77,7 @@ declare -A VM_NIC_MODEL=(
     [DB01]="e1000e"
     [CA01-ESC]="e1000e"
     [WIN10]="e1000e"
+    [WIN11]="e1000e"
     [print01]="e1000e"
 )
 

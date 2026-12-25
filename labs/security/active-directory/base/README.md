@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Platform](https://img.shields.io/badge/platform-KVM%2Flibvirt%20%7C%20VirtualBox-blue)](https://www.linux-kvm.org/)
-[![VMs](https://img.shields.io/badge/VMs-10-orange)](https://www.vagrantup.com/)
+[![VMs](https://img.shields.io/badge/VMs-10%20to%2011-orange)](https://www.vagrantup.com/)
 [![Attack Paths](https://img.shields.io/badge/Attack%20Paths-60%2B-red)](https://github.com/solo2121/security-engineering-lab)
 
 Active Directory penetration testing lab built with Vagrant, supporting both KVM/libvirt and VirtualBox from a single unified Vagrantfile. Simulates a corporate Active Directory environment with up to 10 VMs and 60+ attack paths, selectable via [Lab Profiles](#lab-profiles) — the default `ad` profile brings up 6 VMs (~19GB RAM); `LAB_PROFILE=full` brings up all 11 (~29.5GB RAM).
@@ -76,6 +76,7 @@ Users are responsible for complying with all applicable laws.
 | AD Certificate Services | Windows Server 2022 | ESC1–ESC9 vulnerabilities |
 | DB Server (simulated SQL) | Windows Server 2022 | SMB/credential-exposure target (no SQL Server engine installed) |
 | Windows 10 | 22H2 | Domain workstation |
+| Windows 11 | Enterprise (optional) | Domain workstation, with `LAB_WINDOWS=11` or `both` |
 | Kali Linux | Rolling | Attacker platform (default; set `KALI_BOX` to swap in Parrot Security or another Debian-based box - see [Configuration](#configuration)) |
 | AI Platform (LLM01) | Custom | OWASP LLM Top 10 + modern attacks |
 | Cloud Attack VM | LocalStack | AWS simulation (S3, IAM, EC2, Lambda, Secrets Manager, Terraform) |
@@ -162,6 +163,7 @@ Two isolated networks:
 | db01 | 172.28.128.23 | Simulated SQL / SMB target | Windows Server 2022 |
 | ca01-esc | 172.28.128.25 | Certificate Authority | Windows Server 2022 |
 | win10 | 172.28.128.30 | Domain workstation | Windows 10 |
+| win11 (optional) | 172.28.128.31 | Domain workstation | Windows 11 |
 | llm01 | 172.28.128.60 | LLM / AI Platform | Ubuntu + Docker |
 | linux01 | 172.28.128.72 | Linux server | Ubuntu 22.04 |
 | print01 | 172.28.128.73 | Print server | Windows Server 2022 |
@@ -234,6 +236,18 @@ LAB_PROFILE=full vagrant up llm01
 LAB_PROFILE=web vagrant up juice-shop
 LAB_PROFILE=cloud vagrant up cloud-pentest
 ```
+
+**Windows 10, Windows 11, or both:** every profile that lists `win10` follows `LAB_WINDOWS`:
+`10` (the default), `11` (`win11` replaces `win10`) or `both`. The table above is for
+Windows 10. `win11` has 4 GB of RAM, so `11` needs about 2 GB more and `both` about 4 GB
+more. With `both`, the full profile has 11 VMs.
+
+```bash
+LAB_WINDOWS=11 vagrant up
+LAB_WINDOWS=both LAB_PROFILE=full vagrant up
+```
+
+See [Windows boxes](../../../../docs/guides/windows-boxes.md) for how to build them and what is different on Windows 11.
 
 **Per-VM resource overrides** (`DB01_MEMORY`, `WIN10_CPUS`, etc.) and **per-VM IP overrides** (`DB01_IP`, `WIN10_IP`, etc.) are unaffected by `LAB_PROFILE` and continue to work exactly as before.
 

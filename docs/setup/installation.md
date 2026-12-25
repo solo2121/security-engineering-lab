@@ -58,8 +58,8 @@ not estimated. *Allocated* RAM is the sum of the VM memory settings; *suggested 
 
 | Lab | Default profile: suggested host RAM | `full` profile: suggested host RAM | Free disk |
 |---|---|---|---|
-| AD Pentest Lab (`labs/security/active-directory/base`) | `ad`: 24 GB+ (~19 GiB allocated) | 40 GB+ (all 10 VMs, ~29 GiB allocated) | 200 GB+ |
-| AD Pentest VLAN Lab (`labs/security/active-directory/vlan-segmented`) | Chosen from host RAM; `minimal`: 16 GB (~10 GiB allocated) | 48 GB+ (all 11 VMs, ~35 GiB allocated) | 80 GB+ |
+| AD Pentest Lab (`labs/security/active-directory/base`) | `ad`: 24 GB+ (~19 GiB allocated) | 40 GB+ (all 10 VMs, ~29 GiB allocated; 11 VMs, ~33 GiB with `LAB_WINDOWS=both`) | 200 GB+ |
+| AD Pentest VLAN Lab (`labs/security/active-directory/vlan-segmented`) | Chosen from host RAM; `minimal`: 16 GB (~10 GiB allocated) | 48 GB+ (all 11 VMs, ~35 GiB allocated; 12 VMs, ~39 GiB with `LAB_WINDOWS=both`) | 80 GB+ |
 | DevOps/DevSecOps Lab (`labs/infrastructure/devops-linux-lab`) | `minimal`: 16 GB (~10 GiB allocated) | 48 GB+ (every VM, ~34 GiB allocated) | 200 GB+ |
 
 - **CPU**: hardware virtualization (VT-x/AMD-V) must be enabled in BIOS/UEFI regardless of lab or profile.
@@ -268,7 +268,7 @@ labs/security/active-directory/vlan-segmented/
 
 This environment includes Windows Server 2022, domain-joined workstations, AD CS, Kali Linux (the default attacker box; set `KALI_BOX` to use Parrot Security or another Debian-based box instead — see the lab README), LocalStack, and additional research targets.
 
-> **Windows licensing note:** The Windows Server and Windows 10 boxes used in this lab are built from Microsoft's free [Windows Server Evaluation](https://www.microsoft.com/evalcenter/evaluate-windows-server-2022) and [Windows 10/11 Evaluation](https://developer.microsoft.com/windows/downloads/virtual-machines/) media, intended for evaluation, testing, and development use. Evaluation media is time-limited (commonly 180 days for Windows Server) and is not licensed for production use. You are responsible for complying with Microsoft's licensing terms if you use this lab beyond evaluation purposes.
+> **Windows licensing note:** The labs use Windows boxes that you [build yourself](../guides/windows-boxes.md) from Microsoft's free [Windows Server Evaluation](https://www.microsoft.com/evalcenter/evaluate-windows-server-2022) and [Windows 11 Enterprise Evaluation](https://www.microsoft.com/en-us/evalcenter/evaluate-windows-11-enterprise) media, intended for evaluation, testing, and development use. Evaluation media is time-limited (commonly 180 days for Windows Server) and is not licensed for production use. You are responsible for complying with Microsoft's licensing terms if you use this lab beyond evaluation purposes.
 
 ### Install Lab 1 dependencies
 

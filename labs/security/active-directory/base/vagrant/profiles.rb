@@ -41,7 +41,8 @@ unless LAB_PROFILES.key?(LAB_PROFILE)
         "(unset LAB_PROFILE to use the default '#{DEFAULT_LAB_PROFILE}' profile)"
 end
 
-ACTIVE_OPTIONAL_VMS = LAB_PROFILES[LAB_PROFILE]
+# LAB_WINDOWS decides whether "win10" means win10, win11 or both.
+ACTIVE_OPTIONAL_VMS = workstations(LAB_PROFILES[LAB_PROFILE], win10: 'win10', win11: 'win11')
 
 def profile_includes?(vm_name)
   ACTIVE_OPTIONAL_VMS.include?(vm_name)
@@ -52,8 +53,9 @@ puts "=============================================================="
 puts " LAB_PROFILE: #{LAB_PROFILE}"
 puts "=============================================================="
 puts "  Always-on : kali, dc01"
+puts "  Windows   : LAB_WINDOWS=#{LAB_WINDOWS} (10, 11 or both)"
 puts "  Included  : #{ACTIVE_OPTIONAL_VMS.empty? ? '(none)' : ACTIVE_OPTIONAL_VMS.join(', ')}"
-puts "  Excluded  : #{(LAB_PROFILES.values.flatten.uniq - ACTIVE_OPTIONAL_VMS).join(', ')}"
+puts "  Excluded  : #{(workstations(LAB_PROFILES.values.flatten.uniq, win10: 'win10', win11: 'win11') - ACTIVE_OPTIONAL_VMS).join(', ')}"
 puts "  To change : LAB_PROFILE=<#{LAB_PROFILES.keys.join('|')}> vagrant up"
 puts "=============================================================="
 puts ""

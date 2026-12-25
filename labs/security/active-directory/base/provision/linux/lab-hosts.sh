@@ -6,6 +6,7 @@
 @@DC01_IP@@ dc01.lab.local dc01
 @@DB01_IP@@ db01.lab.local db01
 @@WIN10_IP@@ win10.lab.local win10
+@@WIN11_IP@@ win11.lab.local win11
 @@LLM01_IP@@ llm01.lab.local llm01
 @@LINUX01_IP@@ linux01.lab.local linux01
 @@PRINT01_IP@@ print01.lab.local print01

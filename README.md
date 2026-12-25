@@ -149,9 +149,9 @@ On a small machine, see [Minimal Resource Deployment](./docs/guides/optimization
 | DevOps/DevSecOps Platform Lab | Supported | Supported | Not supported |
 | Windows Server Hardening Lab (experimental) | Supported | Untested ¹ | Not supported |
 
-¹ With VirtualBox, the Linux VMs deploy as they do with libvirt. The Windows Server 2022 VMs use `gusztavvargadr/windows-server-2022-standard` by default, but I have not tested that box with these labs. Windows 10 needs a box you supply. The OPNsense router used by the VLAN lab also does not have a VirtualBox box.
+¹ With VirtualBox, the Linux VMs deploy as they do with libvirt. The Windows Server 2022 VMs use `gusztavvargadr/windows-server-2022-standard` by default, but I have not tested that box with these labs. Windows 10 and 11 need a box you supply. The OPNsense router used by the VLAN lab also does not have a VirtualBox box.
 
-The labs don't download Windows boxes on libvirt. Build yours first with [`tools/packer`](./tools/packer/); see [Windows boxes](./docs/guides/windows-boxes.md). `WIN2022_BOX`, `WIN2019_BOX` and `WIN10_BOX` point a lab at a different box.
+The labs don't download Windows boxes on libvirt. Build yours first with [`tools/packer`](./tools/packer/); see [Windows boxes](./docs/guides/windows-boxes.md). The workstation can be Windows 10 (default), Windows 11 or both: set `LAB_WINDOWS` to `10`, `11` or `both`. `WIN2022_BOX`, `WIN2019_BOX`, `WIN10_BOX` and `WIN11_BOX` point a lab at a different box.
 
 When I mark a platform as **Supported**, it means I maintain that workflow and have run it on a reference host. It does not guarantee that every kernel, provider release, plugin version, or third-party box revision will behave exactly the same way. Host requirements and Vagrant plugins are listed in [Platform support](./docs/setup/platform-support.md).
 

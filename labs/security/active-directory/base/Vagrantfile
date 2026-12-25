@@ -88,6 +88,7 @@ require_relative 'vagrant/machines/dc01'
 require_relative 'vagrant/machines/db01'
 require_relative 'vagrant/machines/ca01-esc'
 require_relative 'vagrant/machines/win10'
+require_relative 'vagrant/machines/win11'
 require_relative 'vagrant/machines/linux01'
 require_relative 'vagrant/machines/print01'
 require_relative 'vagrant/machines/llm01'
@@ -105,6 +106,7 @@ Vagrant.configure("2") do |config|
   define_db01(config) if profile_includes?("db01")
   define_ca01_esc(config) if profile_includes?("ca01-esc")
   define_win10(config) if profile_includes?("win10")
+  define_win11(config) if profile_includes?("win11")
   define_linux01(config) if profile_includes?("linux01")
   define_print01(config) if profile_includes?("print01")
   define_llm01(config) if profile_includes?("llm01")

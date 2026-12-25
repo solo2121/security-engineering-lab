@@ -42,10 +42,14 @@ Blue team: the [Detection Map](#detection-map) points each attack to the evidenc
 | db01 | 172.28.128.23 | Windows Server 2022 | SQL Server *(simulated)* |
 | ca01-esc | 172.28.128.25 | Windows Server 2022 | AD CS |
 | win10 | 172.28.128.30 | Windows 10 | Domain workstation |
+| win11 (optional) | 172.28.128.31 | Windows 11 | Domain workstation |
 | llm01 | 172.28.128.60 | Ubuntu 22.04 | LLM platform |
 | linux01 | 172.28.128.72 | Ubuntu 22.04 | Linux domain member |
 | print01 | 172.28.128.73 | Windows Server 2022 | Print Server |
 | cloud-pentest | 172.28.128.80 | Ubuntu 22.04 | LocalStack AWS simulation |
+
+> This guide uses `win10` (`.30`). With `LAB_WINDOWS=11`, use `win11` (`.31`) instead.
+> Windows 11 asks for SMB signing by default, so SMB relay against it can fail.
 
 > **Note:** `db01` is a simulated target — a domain-joined Windows Server 2022
 > host with product-like config files and weak settings for post-exploitation
