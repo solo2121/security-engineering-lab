@@ -131,14 +131,6 @@ targets:
       - GCP credential exposure
       - CI/CD secrets
 
-  metasploitable2:
-    vlan: dmz
-    ip: 172.28.40.12
-    os: Ubuntu 8.04
-    services: [Legacy services]
-    vulnerabilities:
-      - Legacy exploits
-
   juice-shop:
     vlan: dmz
     ip: 172.28.40.15

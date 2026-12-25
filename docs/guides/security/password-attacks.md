@@ -472,19 +472,6 @@ hashcat -m 500 ~/lab/cracks/linux_md5.hash \
   --force
 ```
 
-### Metasploitable2 — `msfadmin:msfadmin`
-
-```bash
-# From /etc/shadow on metasploitable2
-# msfadmin:$1$/avpfBJ1$x0z8w5UF9Iv./DR9E9Lid.:14747:0:99999:7:::
-
-echo '$1$/avpfBJ1$x0z8w5UF9Iv./DR9E9Lid.' > /tmp/meta2.hash
-hashcat -m 500 /tmp/meta2.hash \
-  /usr/share/wordlists/rockyou.txt \
-  --force
-# Expected: msfadmin
-```
-
 ***
 
 ## 9. Wordlists and Rules
@@ -700,7 +687,7 @@ grep -vf /tmp/cracked_usernames.txt ~/lab/cracks/ntlmv2.hashes \
 | Kerberos 5 TGS AES-128 | 19600 | GetUserSPNs | Kerberoasting (AES) |
 | Kerberos 5 TGS AES-256 | 19700 | GetUserSPNs | Kerberoasting (AES) |
 | Linux SHA-512 | 1800 | `/etc/shadow` dump | Linux host compromise |
-| Linux MD5 | 500 | `/etc/shadow` dump | Metasploitable2 |
+| Linux MD5 | 500 | `/etc/shadow` dump | Older Linux hosts |
 | GPP cpassword | N/A (gpp-decrypt) | SYSVOL | GPP extraction |
 
 ### Recommended Attack Sequence for Each Hash Type
@@ -742,7 +729,6 @@ TGS Kerberoast (13100):
 | AS-REP | svc_asrep | ServiceP@ss1 |
 | TGS | svc_kerberoast | ServiceP@ss2 |
 | TGS | svc_sql | SqlSvcPass123! |
-| Linux MD5 | msfadmin | msfadmin |
 | GPP | (GPP account) | GPPmidnight123 |
 
 ***

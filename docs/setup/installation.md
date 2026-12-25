@@ -58,8 +58,8 @@ not estimated. *Allocated* RAM is the sum of the VM memory settings; *suggested 
 
 | Lab | Default profile: suggested host RAM | `full` profile: suggested host RAM | Free disk |
 |---|---|---|---|
-| AD Pentest Lab (`labs/security/active-directory/base`) | `ad`: 24 GB+ (~19 GiB allocated) | 40 GB+ (all 11 VMs, ~29.5 GiB allocated) | 200 GB+ |
-| AD Pentest VLAN Lab (`labs/security/active-directory/vlan-segmented`) | Chosen from host RAM; `minimal`: 16 GB (~10 GiB allocated) | 48 GB+ (all 12 VMs, ~35.5 GiB allocated) | 80 GB+ |
+| AD Pentest Lab (`labs/security/active-directory/base`) | `ad`: 24 GB+ (~19 GiB allocated) | 40 GB+ (all 10 VMs, ~29 GiB allocated) | 200 GB+ |
+| AD Pentest VLAN Lab (`labs/security/active-directory/vlan-segmented`) | Chosen from host RAM; `minimal`: 16 GB (~10 GiB allocated) | 48 GB+ (all 11 VMs, ~35 GiB allocated) | 80 GB+ |
 | DevOps/DevSecOps Lab (`labs/infrastructure/devops-linux-lab`) | `minimal`: 16 GB (~10 GiB allocated) | 48 GB+ (every VM, ~34 GiB allocated) | 200 GB+ |
 
 - **CPU**: hardware virtualization (VT-x/AMD-V) must be enabled in BIOS/UEFI regardless of lab or profile.

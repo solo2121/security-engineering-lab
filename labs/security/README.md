@@ -60,7 +60,6 @@ The **flat AD Pentest Lab** uses a shared `172.28.128.0/24` network with 11 host
 | Host            | IP             | OS                    | Lab Use                      |
 |-----------------|----------------|------------------------|------------------------------|
 | kali            | 172.28.128.10  | Kali Linux             | Attacker position            |
-| metasploitable2 | 172.28.128.12  | Ubuntu 8.04            | Legacy exploitation target   |
 | juice-shop      | 172.28.128.15  | Node.js (Ubuntu base)  | OWASP web app                |
 | dc01            | 172.28.128.21  | Windows Server 2022    | Domain Controller            |
 | db01            | 172.28.128.23  | Windows Server 2022    | SQL Server                   |

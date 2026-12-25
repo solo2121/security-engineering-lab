@@ -38,11 +38,11 @@
 # Changes in v1.13:
 # - Added LAB_PROFILE (minimal/ad/web/cloud/full) to control which
 #   optional VMs are created; "vagrant up" no longer always builds
-#   all 11 VMs. Default profile is "ad" (kali, dc01, db01, ca01-esc,
+#   all 10 VMs. Default profile is "ad" (kali, dc01, db01, ca01-esc,
 #   win10, linux01). See README.md "Lab Profiles" section.
 # - Removed the unenforced "RESTRICTED STARTUP PROFILE" banner.
 # - juice-shop now calls write_lab_hosts for consistent /etc/hosts
-#   entries, matching metasploitable2 and cloud-pentest.
+#   entries, matching cloud-pentest.
 #
 # Changes in v1.12:
 # - Fixed plugin check order to prevent false positives
@@ -91,7 +91,6 @@ require_relative 'vagrant/machines/win10'
 require_relative 'vagrant/machines/linux01'
 require_relative 'vagrant/machines/print01'
 require_relative 'vagrant/machines/llm01'
-require_relative 'vagrant/machines/metasploitable2'
 require_relative 'vagrant/machines/juice-shop'
 require_relative 'vagrant/machines/cloud-pentest'
 
@@ -109,7 +108,6 @@ Vagrant.configure("2") do |config|
   define_linux01(config) if profile_includes?("linux01")
   define_print01(config) if profile_includes?("print01")
   define_llm01(config) if profile_includes?("llm01")
-  define_metasploitable2(config) if profile_includes?("metasploitable2")
   define_juice_shop(config) if profile_includes?("juice-shop")
   define_cloud_pentest(config) if profile_includes?("cloud-pentest")
 end

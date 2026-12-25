@@ -31,7 +31,7 @@ virsh nodeinfo                 # Hypervisor info
 # CPU: 16 cores available
 # RAM: 32GB available
 # Disk: 500GB available SSD
-# Can run: Full AD pentest lab (11 VMs) + DevOps lab (3 core VMs)
+# Can run: Full AD pentest lab (10 VMs) + DevOps lab (3 core VMs)
 ```
 
 ### Storage Planning

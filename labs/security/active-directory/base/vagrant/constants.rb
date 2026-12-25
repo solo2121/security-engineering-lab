@@ -14,15 +14,13 @@
 KALI_BOX = ENV.fetch('KALI_BOX', 'kalilinux/rolling')
 KALI_BOX_VERSION = ENV.fetch('KALI_BOX_VERSION', '2026.1.0')
 
-# Windows and a few Linux boxes, by provider. The peru evaluation boxes and
-# deargle/metasploitable2 are published for libvirt only, and ubuntu/jammy64
-# is published for VirtualBox only, so each default follows the provider.
+# Windows and a few Linux boxes, by provider. The peru evaluation boxes are
+# published for libvirt only, and ubuntu/jammy64 is published for VirtualBox
+# only, so each default follows the provider.
 # Override any of them (for example with a box you built yourself):
-#   WIN2022_BOX, WIN10_BOX, METASPLOITABLE2_BOX, JUICE_SHOP_BOX
+#   WIN2022_BOX, WIN10_BOX, JUICE_SHOP_BOX
 WIN2022_BOX = ENV.fetch('WIN2022_BOX', PROVIDER == :virtualbox ? 'gusztavvargadr/windows-server-2022-standard' : 'peru/windows-server-2022-standard-x64-eval')
 WIN10_BOX = ENV.fetch('WIN10_BOX', 'peru/windows-10-enterprise-x64-eval')
-METASPLOITABLE2_BOX = ENV.fetch('METASPLOITABLE2_BOX', 'deargle/metasploitable2')
-METASPLOITABLE2_BOX_VERSION = ENV.fetch('METASPLOITABLE2_BOX_VERSION', '0.0.4')
 # Ubuntu 22.04 box for linux01, llm01 and cloud-pentest. A locally built box
 # has no 4.3.10 version, so the pin is dropped when UBUNTU2204_BOX is set.
 UBUNTU2204_BOX = ENV.fetch('UBUNTU2204_BOX', 'generic/ubuntu2204')
@@ -51,7 +49,6 @@ VM_IPS = {
   linux01: ENV.fetch('LINUX01_IP', '172.28.128.72'),
   print01: ENV.fetch('PRINT01_IP', '172.28.128.73'),
   llm01: ENV.fetch('LLM01_IP', '172.28.128.60'),
-  metasploitable2: ENV.fetch('METASPLOITABLE2_IP', '172.28.128.12'),
   juice_shop: ENV.fetch('JUICE_SHOP_IP', '172.28.128.15'),
   cloud_pentest: ENV.fetch('CLOUD_PENTEST_IP', '172.28.128.80')
 }
@@ -65,7 +62,6 @@ VM_MEMORY = {
   linux01: ENV.fetch('LINUX01_MEMORY', 1024).to_i,
   print01: ENV.fetch('PRINT01_MEMORY', 2048).to_i,
   llm01: ENV.fetch('LLM01_MEMORY', 4096).to_i,
-  metasploitable2: ENV.fetch('METASPLOITABLE2_MEMORY', 512).to_i,
   juice_shop: ENV.fetch('JUICE_SHOP_MEMORY', 2048).to_i,
   cloud_pentest: ENV.fetch('CLOUD_PENTEST_MEMORY', 2048).to_i
 }
@@ -79,7 +75,6 @@ VM_CPUS = {
   linux01: ENV.fetch('LINUX01_CPUS', 1).to_i,
   print01: ENV.fetch('PRINT01_CPUS', 2).to_i,
   llm01: ENV.fetch('LLM01_CPUS', 4).to_i,
-  metasploitable2: ENV.fetch('METASPLOITABLE2_CPUS', 1).to_i,
   juice_shop: ENV.fetch('JUICE_SHOP_CPUS', 2).to_i,
   cloud_pentest: ENV.fetch('CLOUD_PENTEST_CPUS', 2).to_i
 }

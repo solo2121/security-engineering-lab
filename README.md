@@ -122,10 +122,10 @@ LAB_PROFILE=<name> vagrant up
 |---|---|---:|---:|---:|---:|
 | [Active Directory](./labs/security/active-directory/base/) | `minimal` | 3 | ~10 GB | 16 GB | 200 GB+ |
 | | `ad` (default) | 6 | ~19 GB | 24 GB+ | 200 GB+ |
-| | `full` | 11 | ~29.5 GB | 40 GB+ | 200 GB+ |
+| | `full` | 10 | ~29 GB | 40 GB+ | 200 GB+ |
 | [Segmented AD](./labs/security/active-directory/vlan-segmented/) | `minimal` | 3 | 10 GB | 16 GB | 80 GB+ |
 | | `ad` | 7 | 21 GB | 32 GB+ | 80 GB+ |
-| | `full` | 12 | 35.5 GB | 48 GB+ | 80 GB+ |
+| | `full` | 11 | 35 GB | 48 GB+ | 80 GB+ |
 | [DevOps/DevSecOps](./labs/infrastructure/devops-linux-lab/) | `minimal` (default) | 2 | 10 GB | 16 GB | 200 GB+ |
 | | `full` | 12 | ~34 GB | 48 GB+ | 200 GB+ |
 | [Windows Hardening](./labs/security/windows-hardening/) | default | 1 | 4 GB | 8 GB | 60 GB+ |
@@ -149,9 +149,9 @@ On a small machine, see [Minimal Resource Deployment](./docs/guides/optimization
 | DevOps/DevSecOps Platform Lab | Supported | Supported | Not supported |
 | Windows Server Hardening Lab (experimental) | Supported | Untested ¹ | Not supported |
 
-¹ With VirtualBox, the Linux VMs deploy as they do with libvirt. The Windows Server 2022 VMs use `gusztavvargadr/windows-server-2022-standard` by default, but I have not tested that box with these labs. The Windows 10 and Windows Server 2019 boxes (`peru/windows-*-eval`) and `deargle/metasploitable2` do not have VirtualBox builds. The OPNsense router used by the VLAN lab also does not have a VirtualBox box.
+¹ With VirtualBox, the Linux VMs deploy as they do with libvirt. The Windows Server 2022 VMs use `gusztavvargadr/windows-server-2022-standard` by default, but I have not tested that box with these labs. The Windows 10 and Windows Server 2019 boxes (`peru/windows-*-eval`) do not have VirtualBox builds. The OPNsense router used by the VLAN lab also does not have a VirtualBox box.
 
-If you have your own compatible boxes, you can set `WIN10_BOX`, `WIN2019_BOX`, `WIN2022_BOX`, or `METASPLOITABLE2_BOX` to use them. These settings do not change the libvirt setup. The weekly box check tracks box availability.
+If you have your own compatible boxes, you can set `WIN10_BOX`, `WIN2019_BOX`, or `WIN2022_BOX` to use them. These settings do not change the libvirt setup. The weekly box check tracks box availability.
 
 When I mark a platform as **Supported**, it means I maintain that workflow and have run it on a reference host. It does not guarantee that every kernel, provider release, plugin version, or third-party box revision will behave exactly the same way. Host requirements and Vagrant plugins are listed in [Platform support](./docs/setup/platform-support.md).
 

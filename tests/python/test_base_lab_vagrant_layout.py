@@ -20,7 +20,6 @@ EXPECTED_VMS = [
     "linux01",
     "print01",
     "llm01",
-    "metasploitable2",
     "juice-shop",
     "cloud-pentest",
 ]

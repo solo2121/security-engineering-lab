@@ -20,7 +20,7 @@ Features:
   default only target VMs that actually exist under the Vagrantfile's
   current profile (explicit LAB_PROFILE, or its hardware-based
   auto-detection when LAB_PROFILE is unset), instead of always
-  targeting all 12 known VMs.
+  targeting all 11 known VMs.
 
 Requires:
     rich
@@ -94,7 +94,7 @@ SELECTED_PROVIDER: str = "libvirt"
 VLAN_10 = ("opnsense", "DC01", "DB01", "CA01-ESC")
 VLAN_20 = ("WIN10", "print01")
 VLAN_30 = ("linux01", "llm01", "cloud-pentest")
-VLAN_40 = ("metasploitable2", "juice-shop")
+VLAN_40 = ("juice-shop",)
 VLAN_99 = ("kali",)
 
 # Known attacker-box presets offered by the "Attacker box" menu option.

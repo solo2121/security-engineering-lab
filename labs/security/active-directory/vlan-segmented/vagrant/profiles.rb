@@ -32,7 +32,7 @@ PROFILES = {
   },
   'full' => {
     description: 'Full lab - All VMs',
-    vms: %w[opnsense DC01 kali CA01-ESC DB01 WIN10 linux01 print01 llm01 cloud-pentest metasploitable2 juice-shop],
+    vms: %w[opnsense DC01 kali CA01-ESC DB01 WIN10 linux01 print01 llm01 cloud-pentest juice-shop],
     min_ram: 32768,
     recommended_ram: 49152
   }

@@ -5,16 +5,13 @@
 # ==============================================================================
 # DATA-DRIVEN VM CONFIGURATION
 # ==============================================================================
-# Boxes that differ by provider. The peru evaluation boxes and
-# deargle/metasploitable2 are published for libvirt only, and ubuntu/jammy64 is
-# published for VirtualBox only, so each default follows the provider.
-# Override any of them with WIN2022_BOX, WIN2019_BOX, WIN10_BOX,
-# METASPLOITABLE2_BOX or JUICE_SHOP_BOX.
+# Boxes that differ by provider. The peru evaluation boxes are published for
+# libvirt only, and ubuntu/jammy64 is published for VirtualBox only, so each
+# default follows the provider.
+# Override any of them with WIN2022_BOX, WIN2019_BOX, WIN10_BOX or JUICE_SHOP_BOX.
 WIN2022_BOX = ENV.fetch('WIN2022_BOX', PROVIDER == :virtualbox ? 'gusztavvargadr/windows-server-2022-standard' : 'peru/windows-server-2022-standard-x64-eval')
 WIN2019_BOX = ENV.fetch('WIN2019_BOX', 'peru/windows-server-2019-standard-x64-eval')
 WIN10_BOX = ENV.fetch('WIN10_BOX', 'peru/windows-10-enterprise-x64-eval')
-METASPLOITABLE2_BOX = ENV.fetch('METASPLOITABLE2_BOX', 'deargle/metasploitable2')
-METASPLOITABLE2_BOX_VERSION = ENV.fetch('METASPLOITABLE2_BOX_VERSION', '0.0.4')
 JUICE_SHOP_BOX = ENV.fetch('JUICE_SHOP_BOX', PROVIDER == :virtualbox ? 'ubuntu/jammy64' : 'generic/ubuntu2204')
 JUICE_SHOP_BOX_VERSION = ENV.fetch('JUICE_SHOP_BOX_VERSION', PROVIDER == :virtualbox ? '20241002.0.0' : '4.3.10')
 UBUNTU2204_BOX = ENV.fetch('UBUNTU2204_BOX', 'generic/ubuntu2204')
@@ -68,11 +65,6 @@ VM_CONFIG = {
   'cloud-pentest' => {
     box: UBUNTU2204_BOX, box_version: 'latest', memory: 2048, cpus: 2, disk_size: 40,
     hostname: 'cloud-pentest', guest: :linux, vlan: 30, host_number: 80, autostart: true
-  },
-  'metasploitable2' => {
-    box: METASPLOITABLE2_BOX, box_version: METASPLOITABLE2_BOX_VERSION, memory: 512, cpus: 1, disk_size: 10,
-    hostname: 'metasploitable2', guest: :linux, vlan: 40, host_number: 12, autostart: true,
-    ssh_username: 'msfadmin', ssh_password: 'msfadmin'
   },
   'juice-shop' => {
     box: JUICE_SHOP_BOX, box_version: JUICE_SHOP_BOX_VERSION, memory: 2048, cpus: 2, disk_size: 20,

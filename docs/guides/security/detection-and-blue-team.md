@@ -1046,23 +1046,6 @@ Alert if: /rest/products/search?q= carries a quote or SQL keywords
 
 A reverse proxy or WAF in front of the app is the realistic place for these rules; the Juice Shop access log is the lab stand-in.
 
-### Metasploitable2 Exploitation
-
-Metasploitable2 is an old Linux VM with no Windows-style event logging, so detection is at the network (a firewall log, Zeek or Suricata on the lab network) or in its own service logs.
-
-**Detection:**
-
-```
-Alert if: a connection to TCP 6200 on the target follows an FTP login whose username ends in ":)"
-  (vsftpd 2.3.4 backdoor opens a shell listener on 6200)
-
-Alert if: Samba log shows a username containing shell metacharacters (backticks, ; or |)
-  (usermap_script)
-
-Alert if: web request to /cgi-bin/php with a query string that starts with -d or contains allow_url_include
-  (php-cgi argument injection, CVE-2012-1823)
-```
-
 ### LLM Endpoint Abuse (llm01 VM)
 
 The app logs structured JSON to stdout. On `llm01` it runs in Docker, so the logs come

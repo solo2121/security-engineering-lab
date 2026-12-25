@@ -78,13 +78,13 @@ LABS: tuple[Lab, ...] = (
             "detection in an Active Directory domain,",
             "with optional cloud, web and LLM targets.",
         ),
-        vm_count=11,
-        vm_label="Up to 11 VMs",
+        vm_count=10,
+        vm_label="Up to 10 VMs",
         profile_note="6 profiles, default: ad",
         status=None,
         sections=(
             (
-                "VIRTUAL MACHINES · 11 IN TOTAL",
+                "VIRTUAL MACHINES · 10 IN TOTAL",
                 (
                     "DC01",
                     "kali",
@@ -95,7 +95,6 @@ LABS: tuple[Lab, ...] = (
                     "print01",
                     "llm01 (LLM lab)",
                     "cloud-pentest (LocalStack)",
-                    "metasploitable2",
                     "juice-shop",
                 ),
                 ("DC01", "kali"),
@@ -115,13 +114,13 @@ LABS: tuple[Lab, ...] = (
             "firewall, with VLAN segmentation, controlled",
             "routing and lateral-movement limits.",
         ),
-        vm_count=12,
-        vm_label="Up to 12 VMs",
+        vm_count=11,
+        vm_label="Up to 11 VMs",
         profile_note="5 profiles, default by host RAM",
         status=None,
         sections=(
             (
-                "VIRTUAL MACHINES · 12 IN TOTAL",
+                "VIRTUAL MACHINES · 11 IN TOTAL",
                 (
                     "opnsense (firewall)",
                     "DC01",
@@ -133,7 +132,6 @@ LABS: tuple[Lab, ...] = (
                     "print01",
                     "llm01",
                     "cloud-pentest",
-                    "metasploitable2",
                     "juice-shop",
                 ),
                 ("opnsense (firewall)",),

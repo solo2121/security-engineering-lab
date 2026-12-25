@@ -50,7 +50,6 @@ def configure_plugins(config)
       VM_IPS[:linux01] => ["linux01.lab.local", "linux01"],
       VM_IPS[:print01] => ["print01.lab.local", "print01"],
       VM_IPS[:llm01] => ["llm01.lab.local", "llm01"],
-      VM_IPS[:metasploitable2] => ["metasploitable2.lab.local", "metasploitable2"],
       VM_IPS[:juice_shop] => ["juice-shop.lab.local", "juice-shop"],
       VM_IPS[:cloud_pentest] => ["cloud-pentest.lab.local", "cloud-pentest"]
     }

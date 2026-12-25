@@ -218,7 +218,7 @@ The machine with the name '<vm>' was not found configured for
 this Vagrant environment.
 ```
 
-This happens for VMs like `metasploitable2`, `juice-shop`, `llm01`, `print01`, or `cloud-pentest`.
+This happens for VMs like `juice-shop`, `llm01`, `print01`, or `cloud-pentest`.
 
 ### Cause
 
@@ -230,7 +230,7 @@ Either:
 
 ```bash
 # Re-run with a profile that includes the VM
-LAB_PROFILE=full vagrant up metasploitable2
+LAB_PROFILE=full vagrant up juice-shop
 ```
 
 or, preferably, use `scripts/vagrant_manager.py` (see [Lab Manager](../README.md#lab-manager)) instead of raw `vagrant` commands — its interactive menu shows which profile a VM needs and offers to run that one action under it, without you needing to know or type the right `LAB_PROFILE` value yourself:

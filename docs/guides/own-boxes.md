@@ -32,7 +32,7 @@ if you want it rebuilt, and remember that this erases the VM.
 | `solo2121/windows-10` | the Windows 10 evaluation box | you build it |
 
 Some machines still use other people's boxes: the Ubuntu 22.04, openSUSE,
-Server 2019 and Metasploitable2 ones.
+Server 2019 ones.
 
 ## Windows
 

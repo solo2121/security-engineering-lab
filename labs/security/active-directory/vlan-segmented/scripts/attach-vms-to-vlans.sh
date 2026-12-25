@@ -58,7 +58,6 @@ declare -A VM_BRIDGES=(
     [llm01]="br-servers"
     [cloud-pentest]="br-servers"
 
-    [metasploitable2]="br-dmz"
     [juice-shop]="br-dmz"
 
     [kali]="br-attacker"

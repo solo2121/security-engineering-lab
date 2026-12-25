@@ -76,7 +76,6 @@ AD_PANELS = (
             ("llm01", 60, "linux", "LLM / AI platform", 4096, 4),
             ("juice-shop", 15, "linux", "OWASP Juice Shop", 2048, 2),
             ("cloud-pentest", 80, "linux", "LocalStack AWS lab", 2048, 2),
-            ("metasploitable2", 12, "linux", "Legacy vulnerable target", 512, 1),
         ),
     ),
 )
@@ -103,7 +102,6 @@ VLAN_VMS = (
     (30, "linux01", 72, "linux", "Linux server (polkit)"),
     (30, "print01", 73, "windows", "Print server"),
     (30, "cloud-pentest", 80, "linux", "Cloud lab (LocalStack)"),
-    (40, "metasploitable2", 12, "linux", "Vulnerable Linux"),
     (40, "juice-shop", 15, "linux", "OWASP Juice Shop"),
 )
 VLAN_SUBNET = "172.28.{vlan}.0/24"
@@ -150,10 +148,10 @@ def _spec(name: str) -> str:
 
 # --- AD base lab diagram -----------------------------------------------------
 AD_DESC = (
-    "Network topology of the Active Directory pentest lab. Eleven VMs share one isolated network, "
+    "Network topology of the Active Directory pentest lab. Ten VMs share one isolated network, "
     "172.28.128.0/24 (lab.local), with static IPs. The attacker kali is at .10. The Active Directory VMs are "
     "dc01 (.21), db01 (.23) and ca01-esc (.25). The domain members are win10 (.30), linux01 (.72) and print01 (.73). "
-    "The lab targets are llm01 (.60), juice-shop (.15), cloud-pentest (.80) and metasploitable2 (.12). kali and dc01 "
+    "The lab targets are llm01 (.60), juice-shop (.15) and cloud-pentest (.80). kali and dc01 "
     "start in every profile, the default ad profile adds db01, ca01-esc, win10 and linux01, and the rest are optional."
 )
 
@@ -167,7 +165,7 @@ def build_ad() -> str:
     c = Canvas(width, height, "Active Directory Pentest Lab network topology", AD_DESC)
     c.text(600, 36, "NETWORK TOPOLOGY", 13, RED, 700, "middle", spacing="2.4")
     c.text(600, 78, "Active Directory Pentest Lab", 34, TEXT, 700, "middle")
-    c.text(600, 106, "One isolated network  ·  11 VMs  ·  the default profile starts 6", 15, MUTED, 400, "middle")
+    c.text(600, 106, "One isolated network  ·  10 VMs  ·  the default profile starts 6", 15, MUTED, 400, "middle")
 
     c.rect(40, 128, 1120, 34, PANEL, RED, 1.2, 17, stroke_opacity=0.7)
     c.text(
@@ -233,7 +231,7 @@ VLAN_DESC = (
     "(.1) of five isolated VLANs, 172.28.10.0/24 to 172.28.99.0/24, and routes and filters traffic between "
     "them. The attacker VLAN 99 holds kali. VLAN 10 holds the domain controller dc01, db01 and the "
     "certificate authority ca01-esc. VLAN 20 holds win10. VLAN 30 holds llm01, linux01, print01 and "
-    "cloud-pentest. The DMZ, VLAN 40, holds metasploitable2 and juice-shop. Twelve VMs in total."
+    "cloud-pentest. The DMZ, VLAN 40, holds juice-shop. Eleven VMs in total."
 )
 
 
@@ -242,7 +240,7 @@ def build_vlan() -> str:
     c = Canvas(width, height, "AD Pentest Lab: VLAN Edition network topology", VLAN_DESC)
     c.text(600, 36, "NETWORK TOPOLOGY", 13, AMBER, 700, "middle", spacing="2.4")
     c.text(600, 78, "AD Pentest Lab: VLAN Edition", 34, TEXT, 700, "middle")
-    c.text(600, 106, "OPNsense routes and filters traffic between five VLANs  ·  12 VMs", 15, MUTED, 400, "middle")
+    c.text(600, 106, "OPNsense routes and filters traffic between five VLANs  ·  11 VMs", 15, MUTED, 400, "middle")
 
     # Firewall
     c.rect(410, 128, 380, 78, PANEL, AMBER, 1.6, 14, stroke_opacity=0.85)

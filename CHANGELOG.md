@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- Metasploitable2 is gone from the Active Directory lab and the segmented lab. It was
+  the oldest machine in both and needed a third-party box. If you still have the VM, run
+  `LAB_PROFILE=full vagrant destroy metasploitable2` before updating. The base lab now has up to 10 VMs
+  and the segmented lab 11.
+
 ### Added
 
 - **Own Vagrant boxes.** The lab can now run on boxes built from `tools/packer`. Turn it on with

@@ -11,6 +11,5 @@
 172.28.30.72  linux01.lab.local     linux01
 172.28.30.73  print01.lab.local     print01
 172.28.30.80  cloud-pentest.lab.local cloud-pentest
-172.28.40.12  metasploitable2.lab.local metasploitable2
 172.28.40.15  juice-shop.lab.local  juice-shop
 EOF

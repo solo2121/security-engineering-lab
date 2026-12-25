@@ -70,9 +70,9 @@ Its startup banner also documents a tested minimal set for 32 GiB hosts:
 | `llm01` | Vulnerable LLM platform (Docker; the first build needs the internet and some free disk) | 4096 MB |
 | `cloud-pentest` | LocalStack cloud simulation | 2048 MB |
 
-**Total for this subset: ~20 GiB.** The full lab (all 11 VMs — adds
-`db01`, `linux01`, `print01`, `metasploitable2`, `juice-shop`) totals
-**~29.5 GiB** and is recommended on hosts with 32 GiB+.
+**Total for this subset: ~20 GiB.** The full lab (all 10 VMs — adds
+`db01`, `linux01`, `print01`, `juice-shop`) totals
+**~29 GiB** and is recommended on hosts with 32 GiB+.
 
 VMs outside the active profile are never defined, so `llm01` and
 `cloud-pentest` require a profile that includes them (`full`). Start only
@@ -85,8 +85,7 @@ LAB_PROFILE=full vagrant up kali dc01 win10 ca01-esc llm01 cloud-pentest
 
 If you're primarily practicing AD attack paths (Kerberoasting, ACL abuse,
 ESC1/ESC8) rather than the full enterprise simulation, you likely don't
-need `db01`, `print01`, or the legacy targets (`metasploitable2`,
-`juice-shop`) at all — those exist for broader attack-surface practice,
+need `db01`, `print01`, or `juice-shop` at all — those exist for broader attack-surface practice,
 not for the core AD kill chain.
 
 ## General tips for constrained hosts

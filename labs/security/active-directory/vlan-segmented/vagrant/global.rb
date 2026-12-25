@@ -19,7 +19,6 @@ def configure_global(config)
       "linux01" => ["linux01.lab.local", "linux01"],
       "print01" => ["print01.lab.local", "print01"],
       "cloud-pentest" => ["cloud-pentest.lab.local", "cloud-pentest"],
-      "metasploitable2" => ["metasploitable2.lab.local", "metasploitable2"],
       "juice-shop" => ["juice-shop.lab.local", "juice-shop"],
       "kali" => ["kali.lab.local", "kali"]
     }

@@ -10,7 +10,7 @@
 #
 # Every other VM below is created ONLY if its name appears in the
 # active profile's list. This replaces the old always-on behavior
-# where "vagrant up" (no args) built all 11 VMs unconditionally.
+# where "vagrant up" (no args) built every VM unconditionally.
 #
 # Selecting a profile:
 #   LAB_PROFILE=ad vagrant up          # default if LAB_PROFILE is unset
@@ -29,7 +29,7 @@ LAB_PROFILES = {
   'web'     => %w[db01 ca01-esc win10 linux01 juice-shop],
   'cloud'   => %w[db01 ca01-esc win10 linux01 cloud-pentest],
   'llm'     => %w[llm01],
-  'full'    => %w[db01 ca01-esc win10 linux01 print01 llm01 metasploitable2 juice-shop cloud-pentest]
+  'full'    => %w[db01 ca01-esc win10 linux01 print01 llm01 juice-shop cloud-pentest]
 }.freeze
 
 DEFAULT_LAB_PROFILE = 'ad'

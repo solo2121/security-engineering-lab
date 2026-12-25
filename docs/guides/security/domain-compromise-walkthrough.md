@@ -24,12 +24,11 @@ For blue-team detections mapped to these exact techniques, see
 
 ## The environment
 
-Eleven hosts, one domain, `lab.local`:
+Ten hosts, one domain, `lab.local`:
 
 | Host | IP | OS | Role |
 |------|----|----|------|
 | kali | 172.28.128.10 | Kali Linux | Attacker box (your position) |
-| metasploitable2 | 172.28.128.12 | Ubuntu 8.04 | Legacy vulnerable target |
 | juice-shop | 172.28.128.15 | Node.js | OWASP Juice Shop |
 | dc01 | 172.28.128.21 | Windows Server 2022 | Domain Controller |
 | db01 | 172.28.128.23 | Windows Server 2022 | SQL Server *(simulated)* |

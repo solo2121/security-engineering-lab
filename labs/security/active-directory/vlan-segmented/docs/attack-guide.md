@@ -32,7 +32,7 @@ Blue team: the [Detection Map](#detection-map) points each attack to the evidenc
 | 10   | Management   | 172.28.10.0/24 | DC, CA, DB — core AD infrastructure   |
 | 20   | Workstations | 172.28.20.0/24 | Domain-joined end-user systems        |
 | 30   | Servers      | 172.28.30.0/24 | Internal servers, LLM platform, cloud |
-| 40   | DMZ          | 172.28.40.0/24 | Public-facing and legacy targets      |
+| 40   | DMZ          | 172.28.40.0/24 | Public-facing targets                 |
 | 99   | Attacker     | 172.28.99.0/24 | Kali Linux red team platform          |
 
 ### VM Inventory
@@ -50,7 +50,6 @@ Blue team: the [Detection Map](#detection-map) points each attack to the evidenc
 | linux01       | 172.28.30.72   | 30   | Ubuntu 22.04        | Linux domain member                   |
 | print01       | 172.28.30.73   | 30   | Windows Server 2019 | Print Server                          |
 | cloud-pentest | 172.28.30.80   | 30   | Ubuntu 22.04        | LocalStack AWS simulation             |
-| metasploitable2 | 172.28.40.12 | 40   | Legacy Linux        | Legacy vulnerable target              |
 | juice-shop    | 172.28.40.15   | 40   | Ubuntu 22.04        | OWASP Juice Shop                      |
 | opnsense      | 172.28.10.1    | 10   | OPNsense            | Router / firewall / DHCP              |
 
@@ -74,7 +73,6 @@ Blue team: the [Detection Map](#detection-map) points each attack to the evidenc
 | alice.brown    | GPOP@ss789!     | Security Analyst, ESC path              |
 | sa (SQL)       | SaAdmin123!     | SQL Server SA login                     |
 | root (Linux)   | toor            | All Linux VMs                           |
-| msfadmin       | msfadmin        | Metasploitable2                         |
 
 ---
 
@@ -104,7 +102,6 @@ vagrant ssh kali
 ping -c 1 172.28.10.21   # VLAN 10 — DC01
 ping -c 1 172.28.20.30   # VLAN 20 — WIN10
 ping -c 1 172.28.30.60   # VLAN 30 — llm01
-ping -c 1 172.28.40.12   # VLAN 40 — metasploitable2
 ```
 
 ### Quick Domain Authentication Check
@@ -167,7 +164,6 @@ mkdir -p ~/lab/{recon,creds,adcs,lateral,cloud,llm,loot}
         │       └── 172.28.30.80  cloud-pentest LocalStack AWS
         │
         └── VLAN 40 (DMZ) 172.28.40.0/24
-                ├── 172.28.40.12  metasploitable2  Legacy target
                 └── 172.28.40.15  juice-shop       OWASP Juice Shop
 ```
 
@@ -473,6 +469,6 @@ RBCD, PrintNightmare; lateral movement; DCSync / tickets; LocalStack; LLM;
 web; persistence; reset; summary) follow the same host inventory and
 credentials referenced above.
 
-All host references match the 12-VM list. `exch01`, `sp01`, and
+All host references match the 11-VM list. `exch01`, `sp01`, and
 `pnpt-internal` were removed from this lab's Vagrantfile during the
 2026-07-17 cleanup and are no longer deployed.

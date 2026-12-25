@@ -49,7 +49,6 @@ graph TB
         LINUX01[linux01<br/>172.28.30.72]
         PRINT01[print01<br/>172.28.30.73]
         CLOUD[cloud-pentest<br/>172.28.30.80]
-        MSF2[metasploitable2<br/>172.28.40.12]
         JUICE[Juice Shop<br/>172.28.40.15]
         KALI[Kali<br/>172.28.99.10]
     end
@@ -69,7 +68,6 @@ graph TB
     VLAN30 --> LINUX01
     VLAN30 --> PRINT01
     VLAN30 --> CLOUD
-    VLAN40 --> MSF2
     VLAN40 --> JUICE
     VLAN99 --> KALI
 
