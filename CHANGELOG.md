@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Breaking
 
+- **Windows 11 replaces Windows 10.** The workstation in the Active Directory and segmented labs
+  is now `win11`, with the same IP address, 4 GB of RAM and your own `windows-11` box. The
+  Windows 10 template is gone. If you have a `win10` VM, destroy it before updating. The
+  `LAB_WINDOWS` choice is gone too.
+
+### Breaking
+
 - **Windows boxes are yours to build.** The Active Directory, segmented and hardening labs no
   longer download the `peru/windows-*-eval` boxes. Build `windows-server-2022` and `windows-10`
   with `tools/packer` first. `DB01` and `print01` in the segmented lab now use Server 2022.

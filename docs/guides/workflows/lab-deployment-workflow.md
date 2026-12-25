@@ -180,7 +180,7 @@ Phase 2: Directory Services (Dependent on DC)
   
 Phase 3: Client/Attacker Systems (Once DC is ready)
   ├─ Kali (Attacker)
-  ├─ Win10 or Win11 (Domain workstation, see LAB_WINDOWS)
+  ├─ Win11 (Domain workstation)
   ├─ Linux01 (Internal server)
   └─ Others
 ```
@@ -245,7 +245,7 @@ virsh snapshot-create-as --domain ca01-esc services-ready
 vagrant up kali
 
 # 2. Deploy domain clients
-vagrant up win10 linux01
+vagrant up win11 linux01
 
 # 3. Deploy remaining systems
 vagrant up llm01 cloud-pentest
@@ -346,7 +346,7 @@ chmod +x validate-lab.sh
 
 ```bash
 # Test DNS resolution
-for host in dc01 kali win10 db01; do
+for host in dc01 kali win11 db01; do
   echo "Testing $host..."
   nslookup $host.lab.local 172.28.128.21 2>/dev/null | grep "Address"
 done
@@ -546,7 +546,7 @@ virsh net-start default
 nslookup dc01.lab.local 172.28.128.21
 
 # Fix DNS on clients
-for vm in kali win10; do
+for vm in kali win11; do
   vagrant ssh $vm -c 'sudo netplan set ethernets.eth1.dhcp4-overrides.use-dns=false'
   vagrant ssh $vm -c 'sudo netplan set ethernets.eth1.nameservers.addresses=[172.28.128.21]'
   vagrant ssh $vm -c 'sudo netplan apply'

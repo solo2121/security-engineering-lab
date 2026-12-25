@@ -7,7 +7,7 @@
 #
 # OPNsense: OPNSENSE=~/iso/OPNsense-XX-nano-amd64.img.bz2 ./build.sh opnsense  (libvirt)
 # Windows:  ISO=~/iso/server2022.iso VIRTIO=~/iso/virtio-win.iso ./build.sh windows-server-2022
-#          Also: windows-10, windows-11 (each with its own ISO)
+#          Also: windows-11 (with its own ISO)
 set -euo pipefail
 cd "$(dirname "$(realpath "$0")")"
 

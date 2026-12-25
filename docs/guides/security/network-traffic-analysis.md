@@ -217,8 +217,8 @@ sudo tcpdump -i eth1 -w ~/lab/captures/ldap.pcap -s 0 port 389
 sudo tcpdump -i eth1 -w ~/lab/captures/dc_traffic.pcap -s 0 \
   host 172.28.128.21
 
-# Capture traffic between Kali and WIN10
-sudo tcpdump -i eth1 -w ~/lab/captures/kali_win10.pcap -s 0 \
+# Capture traffic between Kali and WIN11
+sudo tcpdump -i eth1 -w ~/lab/captures/kali_win11.pcap -s 0 \
   host 172.28.128.10 and host 172.28.128.30
 
 # Capture LLMNR and NBT-NS (ports 5355 and 137)
@@ -246,7 +246,7 @@ netsh trace stop
 Or via Meterpreter:
 
 ```bash
-meterpreter > run packetrecorder -i 1 -l /tmp/win10_capture.pcap
+meterpreter > run packetrecorder -i 1 -l /tmp/win11_capture.pcap
 ```
 
 ---

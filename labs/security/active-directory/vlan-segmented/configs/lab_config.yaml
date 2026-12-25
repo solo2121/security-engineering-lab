@@ -83,23 +83,9 @@ targets:
       - ESC8
       - ESC9
 
-  WIN10:
-    vlan: workstations
-    ip: 172.28.20.30
-    domain: lab.local
-    os: Windows 10 Enterprise
-    services: [SMB, WinRM, RDP]
-    credentials:
-      vagrant: vagrant
-      alice.adams: Passw0rd!
-    vulnerabilities:
-      - Credential Reuse
-      - Lateral Movement
-      - Unconstrained Delegation
-
   WIN11:
     vlan: workstations
-    ip: 172.28.20.31
+    ip: 172.28.20.30
     domain: lab.local
     os: Windows 11 Enterprise
     services: [SMB, WinRM, RDP]

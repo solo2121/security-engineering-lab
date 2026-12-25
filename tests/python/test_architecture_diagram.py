@@ -77,7 +77,7 @@ def test_base_lab_vm_and_profile_counts():
     profiles = re.findall(r"^\s*'(\w+)'\s*=>\s*%w\[([^\]]*)\]", text, re.M)
     full = dict(profiles)["full"].split()
     lab = _lab("active-directory/base")
-    assert lab.vm_count == len(full) + 3, "DC01, kali, the full profile and win11 (LAB_WINDOWS=both)"
+    assert lab.vm_count == len(full) + 2, "DC01 and kali always start, the full profile adds the rest"
     assert lab.profile_note.startswith(f"{len(profiles)} profiles")
     default = re.search(r"DEFAULT_LAB_PROFILE = '(\w+)'", text).group(1)
     assert f"default: {default}" in lab.profile_note
@@ -91,7 +91,7 @@ def test_vlan_lab_vm_and_profile_counts():
     profiles = re.findall(r"^  '(\w+)' => \{", text, re.M)
     full_block = re.search(r"'full' => \{.*?vms:\s*%w\[([^\]]*)\]", text, re.S)
     lab = _lab("vlan-segmented")
-    assert lab.vm_count == len(full_block.group(1).split()) + 1  # WIN11 with LAB_WINDOWS=both
+    assert lab.vm_count == len(full_block.group(1).split())
     assert lab.profile_note.startswith(f"{len(profiles)} profiles")
     assert "opnsense" in full_block.group(1).split()
     assert f"{lab.vm_count} IN TOTAL" in lab.sections[0][0]

@@ -99,8 +99,6 @@ def define_vm(config, vm_name, vm_config)
       provision_ca01_esc(vm, vm_ip)
     when 'DB01'
       provision_db01(vm)
-    when 'WIN10'
-      provision_win10(vm)
     when 'WIN11'
       provision_win11(vm)
     when 'print01'

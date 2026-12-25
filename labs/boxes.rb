@@ -20,19 +20,7 @@ OWN_LINUX_BOXES = {
 # Windows boxes are never published: everyone builds their own with
 # tools/packer. build.sh adds them as local/<name>; solo2121/<name> works too.
 # See docs/guides/windows-boxes.md.
-OWN_WINDOWS_BOXES = %w[windows-server-2022 windows-10 windows-11].freeze
-
-# Which workstations the AD labs run: LAB_WINDOWS=10 (default), 11 or both.
-LAB_WINDOWS = ENV.fetch('LAB_WINDOWS', '10').downcase
-unless %w[10 11 both].include?(LAB_WINDOWS)
-  raise "Invalid LAB_WINDOWS '#{LAB_WINDOWS}'. Use 10, 11 or both."
-end
-
-# A profile lists the Windows 10 workstation. Swap in the one(s) asked for.
-def workstations(vms, win10:, win11:)
-  chosen = { '10' => [win10], '11' => [win11], 'both' => [win10, win11] }.fetch(LAB_WINDOWS)
-  vms.flat_map { |vm| vm == win10 ? chosen : [vm] }
-end
+OWN_WINDOWS_BOXES = %w[windows-server-2022 windows-11].freeze
 
 def libvirt_box_added?(box)
   home = ENV.fetch('VAGRANT_HOME', File.join(Dir.home, '.vagrant.d'))

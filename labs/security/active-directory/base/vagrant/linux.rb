@@ -11,5 +11,5 @@ def write_lab_hosts(vm)
     name: "configure-lab-hosts",
     privileged: true,
     run: "once",
-    inline: render_provision("linux/lab-hosts.sh", KALI_IP: VM_IPS[:kali], DC01_IP: VM_IPS[:dc01], DB01_IP: VM_IPS[:db01], WIN10_IP: VM_IPS[:win10], WIN11_IP: VM_IPS[:win11], LLM01_IP: VM_IPS[:llm01], LINUX01_IP: VM_IPS[:linux01], PRINT01_IP: VM_IPS[:print01], JUICE_SHOP_IP: VM_IPS[:juice_shop], CLOUD_PENTEST_IP: VM_IPS[:cloud_pentest], CA01_ESC_IP: VM_IPS[:ca01_esc])
+    inline: render_provision("linux/lab-hosts.sh", KALI_IP: VM_IPS[:kali], DC01_IP: VM_IPS[:dc01], DB01_IP: VM_IPS[:db01], WIN11_IP: VM_IPS[:win11], LLM01_IP: VM_IPS[:llm01], LINUX01_IP: VM_IPS[:linux01], PRINT01_IP: VM_IPS[:print01], JUICE_SHOP_IP: VM_IPS[:juice_shop], CLOUD_PENTEST_IP: VM_IPS[:cloud_pentest], CA01_ESC_IP: VM_IPS[:ca01_esc])
 end

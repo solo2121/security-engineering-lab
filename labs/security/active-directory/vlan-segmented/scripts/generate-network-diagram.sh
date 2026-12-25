@@ -44,8 +44,7 @@ graph TB
         DC01[DC01<br/>172.28.10.21]
         DB01[DB01<br/>172.28.10.23]
         CA01[CA01-ESC<br/>172.28.10.25]
-        WIN10[WIN10<br/>172.28.20.30]
-        WIN11[WIN11 optional<br/>172.28.20.31]
+        WIN11[WIN11<br/>172.28.20.30]
         LLM01[llm01<br/>172.28.30.60]
         LINUX01[linux01<br/>172.28.30.72]
         PRINT01[print01<br/>172.28.30.73]
@@ -64,7 +63,6 @@ graph TB
     VLAN10 --> DC01
     VLAN10 --> DB01
     VLAN10 --> CA01
-    VLAN20 --> WIN10
     VLAN20 --> WIN11
     VLAN30 --> LLM01
     VLAN30 --> LINUX01

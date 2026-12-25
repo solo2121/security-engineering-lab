@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Tests for the segmented AD lab's split Vagrantfile (vagrant/*.rb)."""
 
-import os
 import re
 import subprocess
 import sys
@@ -16,7 +15,6 @@ VMS = {
     "kali": "kali",
     "ca01-esc": "CA01-ESC",
     "db01": "DB01",
-    "win10": "WIN10",
     "win11": "WIN11",
     "print01": "print01",
     "llm01": "llm01",
@@ -89,7 +87,7 @@ def test_provision_dir_resolves_to_the_lab_provision_folder():
     assert (LAB / "provision").is_dir()
 
 
-def test_manager_reads_profiles_and_follows_lab_windows():
+def test_manager_reads_profiles_from_vagrant_dir():
     code = (
         "import sys, importlib.util\n"
         "from pathlib import Path\n"
@@ -104,10 +102,9 @@ def test_manager_reads_profiles_and_follows_lab_windows():
     )
     out = subprocess.run(
         [sys.executable, "-I", "-c", code, str(LAB / "scripts" / "vagrant_manager.py"), str(VAGRANTFILE)],
-        env={**os.environ, "LAB_WINDOWS": "11"},
         capture_output=True,
         text=True,
         check=True,
         timeout=60,
     ).stdout.split()
-    assert "WIN11" in out and "WIN10" not in out
+    assert "WIN11" in out

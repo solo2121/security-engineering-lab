@@ -33,8 +33,7 @@ Ten hosts, one domain, `lab.local`:
 | dc01 | 172.28.128.21 | Windows Server 2022 | Domain Controller |
 | db01 | 172.28.128.23 | Windows Server 2022 | SQL Server *(simulated)* |
 | ca01-esc | 172.28.128.25 | Windows Server 2022 | AD CS — misconfigured |
-| win10 | 172.28.128.30 | Windows 10 | Domain workstation |
-| win11 (optional) | 172.28.128.31 | Windows 11 | Domain workstation, with `LAB_WINDOWS=11` or `both` |
+| win11 | 172.28.128.30 | Windows 11 | Domain workstation |
 | llm01 | 172.28.128.60 | Ubuntu 22.04 | LLM platform |
 | linux01 | 172.28.128.72 | Ubuntu 22.04 | Linux domain member |
 | print01 | 172.28.128.73 | Windows Server 2022 | Print Server |
@@ -48,7 +47,7 @@ Ten hosts, one domain, `lab.local`:
 > `pnpt-internal` were retired and are no longer deployed.
 
 **Starting position:** no domain credentials, only network access from kali.
-**Attack chain focus:** dc01, ca01-esc, and win10.
+**Attack chain focus:** dc01, ca01-esc, and win11.
 
 ---
 

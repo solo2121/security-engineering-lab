@@ -6,8 +6,7 @@
 172.28.10.21  dc01.lab.local        dc01
 172.28.10.23  db01.lab.local        db01
 172.28.10.25  ca01-esc.lab.local    ca01-esc
-172.28.20.30  win10.lab.local       win10
-172.28.20.31  win11.lab.local       win11
+172.28.20.30  win11.lab.local       win11
 172.28.30.60  llm01.lab.local       llm01
 172.28.30.72  linux01.lab.local     linux01
 172.28.30.73  print01.lab.local     print01

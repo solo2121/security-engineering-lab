@@ -23,7 +23,7 @@ banner).
 | `linux.rb` | `write_lab_hosts` |
 | `global.rb` | `configure_global`: box update check and hostmanager aliases |
 | `machine.rb` | `define_vm`: box, communicator, NICs and common provisioners, then the VM's own file |
-| `roles/<vm>.rb` | one `provision_<vm>` function per VM (`opnsense`, `dc01`, `kali`, `ca01-esc`, `db01`, `win10`, `print01`, `llm01`, `cloud-pentest`, `juice-shop`) |
+| `roles/<vm>.rb` | one `provision_<vm>` function per VM (`opnsense`, `dc01`, `kali`, `ca01-esc`, `db01`, `win11`, `print01`, `llm01`, `cloud-pentest`, `juice-shop`) |
 
 ## Changing the lab
 

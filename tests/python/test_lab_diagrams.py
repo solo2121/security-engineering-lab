@@ -95,7 +95,7 @@ def _ad_drawn():
 
 def test_ad_vms_match_constants_rb():
     ips, memory, cpus = _ad_table("VM_IPS"), _ad_table("VM_MEMORY"), _ad_table("VM_CPUS")
-    assert len(ips) == 11, "expected 11 VMs; the parse is broken"
+    assert len(ips) == 10, "expected 10 VMs; the parse is broken"
     drawn = _ad_drawn()
     assert set(drawn) == set(ips) == set(memory) == set(cpus)
     for name, (_, octet, _, _, mem, cpu) in drawn.items():
@@ -118,14 +118,14 @@ def test_ad_profiles_match_profiles_rb():
     profiles = {k: v.split() for k, v in re.findall(r"'(\w+)'\s*=>\s*%w\[([^\]]*)\]", text)}
     assert "kali" in text and "always created" in text
     assert tuple(profiles["ad"]) == gen.AD_DEFAULT
-    everything = {"kali", "dc01", "win11", *profiles["full"], *gen.AD_DEFAULT}
+    everything = {"kali", "dc01", *profiles["full"], *gen.AD_DEFAULT}
     assert everything == set(_ad_drawn())
     assert set(gen.AD_ALWAYS) == {"kali", "dc01"}
 
 
 def test_ad_diagram_says_eleven_vms_and_six_by_default():
     text = gen.AD_SVG.read_text(encoding="utf-8")
-    assert len(_ad_drawn()) == 11 and "11 VMs" in text
+    assert len(_ad_drawn()) == 10 and "10 VMs" in text
     assert len(gen.AD_ALWAYS) + len(gen.AD_DEFAULT) == 6 and "starts 6" in text
     assert not {"exch01", "sp01", "pnpt-internal"} & set(_ad_drawn())
 
@@ -162,14 +162,14 @@ def test_vlans_match_network_rb():
 
 def test_vlan_vms_match_vm_config_rb():
     ruby = _ruby_vlan_vms()
-    assert len(ruby) == 11, "expected 11 VMs behind the firewall; the parse is broken"
+    assert len(ruby) == 10, "expected 10 VMs behind the firewall; the parse is broken"
     drawn = {name: (vlan, number, guest) for vlan, name, number, guest, _ in gen.VLAN_VMS}
     assert drawn == ruby
 
 
 def test_vlan_diagram_says_twelve_vms_and_the_firewall_gateway():
     text = gen.VLAN_SVG.read_text(encoding="utf-8")
-    assert "12 VMs" in text and len(gen.VLAN_VMS) + 1 == 12
+    assert "11 VMs" in text and len(gen.VLAN_VMS) + 1 == 11
     config = (VLAN_DIR / "vm_config.rb").read_text(encoding="utf-8")
     assert re.search(r"hostname: 'opnsense'.*?vlan: 10, host_number: 1,", config, re.S)
     assert "172.28.10.1" in text

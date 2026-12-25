@@ -14,14 +14,11 @@ tag="boxes-v$version"
 repo=solo2121/security-engineering-lab
 remote=${REMOTE:-mega:vagrant-boxes}
 linux="ubuntu-2404 rocky-10 almalinux-10 kali-rolling opnsense"
-windows="windows-server-2022 windows-10"
+windows="windows-server-2022 windows-11"
 
 for tool in gh rclone sha256sum; do
   command -v "$tool" >/dev/null || { echo "Install $tool first" >&2; exit 1; }
 done
-# Windows 11 is backed up too, if it has been built.
-[ -f "$build/windows-11/output/windows-11-libvirt.box" ] && windows="$windows windows-11"
-
 # Check everything before uploading anything.
 gh auth status >/dev/null 2>&1 || { echo "Run: gh auth login" >&2; exit 1; }
 remotes=$(rclone listremotes)

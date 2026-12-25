@@ -249,20 +249,13 @@ def discover_vms_from_status(vagrantfile: Path) -> list[str]:
     return list(dict.fromkeys(names))
 
 
-def apply_windows_choice(vms: list[str]) -> list[str]:
-    """Mirror labs/boxes.rb: LAB_WINDOWS picks Windows 10, 11 or both."""
-    choice = os.environ.get("LAB_WINDOWS", "10").lower()
-    chosen = {"10": ["win10"], "11": ["win11"], "both": ["win10", "win11"]}.get(choice, ["win10"])
-    return [name for vm in vms for name in (chosen if vm == "win10" else [vm])]
-
-
 def parse_lab_profiles(vagrantfile: Path) -> dict[str, list[str]] | None:
     """
     Parse the LAB_PROFILES hash out of the Vagrantfile (or vagrant/profiles.rb), e.g.:
 
         LAB_PROFILES = {
-          'minimal' => %w[win10],
-          'ad'      => %w[db01 ca01-esc win10 linux01],
+          'minimal' => %w[win11],
+          'ad'      => %w[db01 ca01-esc win11 linux01],
           ...
         }.freeze
 
@@ -286,7 +279,7 @@ def parse_lab_profiles(vagrantfile: Path) -> dict[str, list[str]] | None:
         r"""['"]([\w-]+)['"]\s*=>\s*%w\[([^\]]*)\]""",
         block.group(1),
     ):
-        profiles[name] = apply_windows_choice(vm_list.split())
+        profiles[name] = vm_list.split()
 
     return profiles or None
 
@@ -326,8 +319,6 @@ def resolve_active_vms(
 
 def profile_hint(vagrantfile: Path, vm: str) -> str:
     """Return the profiles that include a VM."""
-    if vm in ("win10", "win11") and vm not in apply_windows_choice(["win10"]):
-        return f"LAB_WINDOWS={vm[3:]} or both"
     profiles = parse_lab_profiles(vagrantfile) or {}
     hits = [name for name, vm_list in profiles.items() if vm in vm_list]
     if not hits:
@@ -568,10 +559,7 @@ def pick_vms(
         override = best_override_profile(vagrantfile, name)
 
         if override is None:
-            console.print(
-                f"[yellow]'{name}' isn't in any LAB_PROFILE with these settings "
-                f"-- skipping. {profile_hint(vagrantfile, name)}[/yellow]"
-            )
+            console.print(f"[yellow]'{name}' isn't assigned to any LAB_PROFILE " f"-- skipping.[/yellow]")
             declined.append(name)
             continue
 

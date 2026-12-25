@@ -8,13 +8,12 @@
 # Windows boxes are the ones you build with tools/packer (see labs/boxes.rb).
 # DB01 and print01 use the Server 2022 box too, unless WIN2019_BOX is set.
 # ubuntu/jammy64 is published for VirtualBox only, so that default follows the
-# provider. Override any box with WIN2022_BOX, WIN2019_BOX, WIN10_BOX, WIN11_BOX
-# or JUICE_SHOP_BOX.
+# provider. Override any box with WIN2022_BOX, WIN2019_BOX, WIN11_BOX or
+# JUICE_SHOP_BOX.
 WIN2022_BOX = ENV.fetch('WIN2022_BOX') do
   PROVIDER == :virtualbox ? 'gusztavvargadr/windows-server-2022-standard' : own_windows_box('windows-server-2022')
 end
 WIN2019_BOX = ENV.fetch('WIN2019_BOX', WIN2022_BOX)
-WIN10_BOX = ENV.fetch('WIN10_BOX') { own_windows_box('windows-10') }
 WIN11_BOX = ENV.fetch('WIN11_BOX') { own_windows_box('windows-11') }
 JUICE_SHOP_BOX = ENV.fetch('JUICE_SHOP_BOX', PROVIDER == :virtualbox ? 'ubuntu/jammy64' : 'generic/ubuntu2204')
 JUICE_SHOP_BOX_VERSION = ENV.fetch('JUICE_SHOP_BOX_VERSION', PROVIDER == :virtualbox ? '20241002.0.0' : '4.3.10')
@@ -50,13 +49,9 @@ VM_CONFIG = {
     box: WIN2019_BOX, box_version: 'latest', memory: 4096, cpus: 2, disk_size: 80,
     hostname: 'db01', guest: :windows, vlan: 10, host_number: 23, autostart: true
   },
-  'WIN10' => {
-    box: WIN10_BOX, box_version: 'latest', memory: 2048, cpus: 2, disk_size: 40,
-    hostname: 'win10', guest: :windows, vlan: 20, host_number: 30, autostart: true
-  },
   'WIN11' => {
     box: WIN11_BOX, box_version: 'latest', memory: 4096, cpus: 2, disk_size: 64,
-    hostname: 'win11', guest: :windows, vlan: 20, host_number: 31, autostart: true
+    hostname: 'win11', guest: :windows, vlan: 20, host_number: 30, autostart: true
   },
   'linux01' => {
     box: UBUNTU2204_BOX, box_version: 'latest', memory: 1024, cpus: 1, disk_size: 20,

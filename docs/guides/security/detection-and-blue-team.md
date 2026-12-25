@@ -142,7 +142,7 @@ Alert if: single source IP makes >50 connection attempts in 60 seconds
   to destination ports spanning more than 20 unique values
 ```
 
-**Lab action:** On the DC or WIN10, open Event Viewer → Windows Logs → Security → filter on Event ID 5156/5157 after running an nmap scan from Kali.
+**Lab action:** On the DC or WIN11, open Event Viewer → Windows Logs → Security → filter on Event ID 5156/5157 after running an nmap scan from Kali.
 
 ### BloodHound / LDAP Enumeration
 

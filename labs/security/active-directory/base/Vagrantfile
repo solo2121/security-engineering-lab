@@ -39,7 +39,7 @@
 # - Added LAB_PROFILE (minimal/ad/web/cloud/full) to control which
 #   optional VMs are created; "vagrant up" no longer always builds
 #   all 10 VMs. Default profile is "ad" (kali, dc01, db01, ca01-esc,
-#   win10, linux01). See README.md "Lab Profiles" section.
+#   win11, linux01). See README.md "Lab Profiles" section.
 # - Removed the unenforced "RESTRICTED STARTUP PROFILE" banner.
 # - juice-shop now calls write_lab_hosts for consistent /etc/hosts
 #   entries, matching cloud-pentest.
@@ -87,7 +87,6 @@ require_relative 'vagrant/machines/kali'
 require_relative 'vagrant/machines/dc01'
 require_relative 'vagrant/machines/db01'
 require_relative 'vagrant/machines/ca01-esc'
-require_relative 'vagrant/machines/win10'
 require_relative 'vagrant/machines/win11'
 require_relative 'vagrant/machines/linux01'
 require_relative 'vagrant/machines/print01'
@@ -105,7 +104,6 @@ Vagrant.configure("2") do |config|
   define_dc01(config)
   define_db01(config) if profile_includes?("db01")
   define_ca01_esc(config) if profile_includes?("ca01-esc")
-  define_win10(config) if profile_includes?("win10")
   define_win11(config) if profile_includes?("win11")
   define_linux01(config) if profile_includes?("linux01")
   define_print01(config) if profile_includes?("print01")

@@ -37,8 +37,7 @@ Blue team: the [Detection Map](#detection-map) points each attack to the evidenc
 
 ### VM Inventory
 
-`WIN11` exists with `LAB_WINDOWS=11` or `both`. The steps below use `WIN10`; on Windows 11
-use `172.28.20.31`. It asks for SMB signing by default, so SMB relay against it can fail.
+(Updated to current 12‑VM topology.)
 
 | Host          | IP             | VLAN | OS                  | Role                                  |
 |---------------|----------------|------|---------------------|---------------------------------------|
@@ -46,14 +45,15 @@ use `172.28.20.31`. It asks for SMB signing by default, so SMB relay against it 
 | DC01          | 172.28.10.21   | 10   | Windows Server 2022 | Domain Controller                     |
 | DB01          | 172.28.10.23   | 10   | Windows Server 2022 | SQL Server                            |
 | CA01-ESC      | 172.28.10.25   | 10   | Windows Server 2022 | AD CS with ESC misconfigurations      |
-| WIN10         | 172.28.20.30   | 20   | Windows 10          | Domain workstation                    |
-| WIN11         | 172.28.20.31   | 20   | Windows 11          | Optional workstation                  |
+| WIN11         | 172.28.20.30   | 20   | Windows 11          | Domain workstation                    |
 | llm01         | 172.28.30.60   | 30   | Ubuntu 22.04        | LLM security platform                 |
 | linux01       | 172.28.30.72   | 30   | Ubuntu 22.04        | Linux domain member                   |
 | print01       | 172.28.30.73   | 30   | Windows Server 2022 | Print Server                          |
 | cloud-pentest | 172.28.30.80   | 30   | Ubuntu 22.04        | LocalStack AWS simulation             |
 | juice-shop    | 172.28.40.15   | 40   | Ubuntu 22.04        | OWASP Juice Shop                      |
 | opnsense      | 172.28.10.1    | 10   | OPNsense            | Router / firewall / DHCP              |
+
+> Windows 11 asks for SMB signing by default, so SMB relay against the workstation can fail.
 
 ### Credentials Reference
 
@@ -102,7 +102,7 @@ vagrant ssh kali
 
 # Test reachability across all VLANs
 ping -c 1 172.28.10.21   # VLAN 10 — DC01
-ping -c 1 172.28.20.30   # VLAN 20 — WIN10
+ping -c 1 172.28.20.30   # VLAN 20 — WIN11
 ping -c 1 172.28.30.60   # VLAN 30 — llm01
 ```
 
@@ -157,7 +157,7 @@ mkdir -p ~/lab/{recon,creds,adcs,lateral,cloud,llm,loot}
         │       └── 172.28.10.23  DB01       SQL Server
         │
         ├── VLAN 20 (Workstations) 172.28.20.0/24
-        │       └── 172.28.20.30  WIN10      Domain workstation
+        │       └── 172.28.20.30  WIN11      Domain workstation
         │
         ├── VLAN 30 (Servers) 172.28.30.0/24
         │       ├── 172.28.30.60  llm01        LLM platform
@@ -199,7 +199,7 @@ nxc smb \
   --gen-relay-list ~/lab/recon/relay_targets.txt
 
 cat ~/lab/recon/relay_targets.txt
-# Expected: DB01, WIN10, print01
+# Expected: DB01, WIN11, print01
 ```
 
 ### DNS Reconnaissance
@@ -471,6 +471,6 @@ RBCD, PrintNightmare; lateral movement; DCSync / tickets; LocalStack; LLM;
 web; persistence; reset; summary) follow the same host inventory and
 credentials referenced above.
 
-All host references match the VM list above. `exch01`, `sp01`, and
+All host references match the 11-VM list. `exch01`, `sp01`, and
 `pnpt-internal` were removed from this lab's Vagrantfile during the
 2026-07-17 cleanup and are no longer deployed.

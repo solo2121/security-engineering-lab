@@ -65,14 +65,14 @@ Its startup banner also documents a tested minimal set for 32 GiB hosts:
 |---|---|---|
 | `kali` | Attacker platform | 4096 MB |
 | `dc01` | Domain Controller | 4096 MB |
-| `win10` | Domain-joined workstation | 2048 MB |
+| `win11` | Domain-joined workstation | 4096 MB |
 | `ca01-esc` | AD CS (certificate services) | 4096 MB |
 | `llm01` | Vulnerable LLM platform (Docker; the first build needs the internet and some free disk) | 4096 MB |
 | `cloud-pentest` | LocalStack cloud simulation | 2048 MB |
 
-**Total for this subset: ~20 GiB.** The full lab (all 10 VMs — adds
+**Total for this subset: ~22 GiB.** The full lab (all 10 VMs — adds
 `db01`, `linux01`, `print01`, `juice-shop`) totals
-**~29 GiB** and is recommended on hosts with 32 GiB+.
+**~31 GiB** and needs a host with 40 GiB or more.
 
 VMs outside the active profile are never defined, so `llm01` and
 `cloud-pentest` require a profile that includes them (`full`). Start only
@@ -80,7 +80,7 @@ the subset you need by naming the VMs:
 
 ```bash
 cd labs/security/active-directory/base
-LAB_PROFILE=full vagrant up kali dc01 win10 ca01-esc llm01 cloud-pentest
+LAB_PROFILE=full vagrant up kali dc01 win11 ca01-esc llm01 cloud-pentest
 ```
 
 If you're primarily practicing AD attack paths (Kerberoasting, ACL abuse,

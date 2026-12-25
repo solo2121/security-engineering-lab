@@ -14,7 +14,6 @@ def configure_global(config)
       "DC01" => ["dc01.lab.local", "dc01"],
       "DB01" => ["db01.lab.local", "db01"],
       "CA01-ESC" => ["ca01-esc.lab.local", "ca01-esc"],
-      "WIN10" => ["win10.lab.local", "win10"],
       "WIN11" => ["win11.lab.local", "win11"],
       "llm01" => ["llm01.lab.local", "llm01"],
       "linux01" => ["linux01.lab.local", "linux01"],

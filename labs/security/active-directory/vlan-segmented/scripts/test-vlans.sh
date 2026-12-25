@@ -122,7 +122,7 @@ From Kali (VLAN 99):
   ping 172.28.10.21     # Should fail (different VLAN)
   ip -br addr show      # Check interfaces
 
-From WIN10 (VLAN 20):
+From WIN11 (VLAN 20):
   ping 172.28.20.1      # Should work
   ping 172.28.30.60     # Should fail
   Get-NetIPAddress      # PowerShell

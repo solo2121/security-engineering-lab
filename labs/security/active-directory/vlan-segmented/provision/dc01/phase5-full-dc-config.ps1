@@ -327,8 +327,7 @@
   $dnsRecords = @{
     "DC01" = $dcIP
     "DB01" = "172.28.10.23"
-    "WIN10" = "172.28.20.30"
-    "WIN11" = "172.28.20.31"
+    "WIN11" = "172.28.20.30"
     "kali" = "172.28.99.10"
     "juice-shop" = "172.28.40.15"
     "LLM01" = "172.28.30.60"
@@ -379,9 +378,9 @@
     New-ADComputer -Name "RBCD-TARGET" -Path "OU=Workstations,OU=Computers,$labOU" -Enabled $true -ErrorAction SilentlyContinue
   }
   try {
-    $win10 = Get-ADComputer -Filter "Name -eq 'WIN10'" -ErrorAction SilentlyContinue
-    if ($win10) {
-      Set-ADComputer -Identity $win10 -PrincipalsAllowedToDelegateToAccount (Get-ADComputer "DC01") -ErrorAction SilentlyContinue
+    $win11 = Get-ADComputer -Filter "Name -eq 'WIN11'" -ErrorAction SilentlyContinue
+    if ($win11) {
+      Set-ADComputer -Identity $win11 -PrincipalsAllowedToDelegateToAccount (Get-ADComputer "DC01") -ErrorAction SilentlyContinue
     }
   } catch {}
 

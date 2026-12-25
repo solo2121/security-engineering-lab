@@ -16,7 +16,6 @@ EXPECTED_VMS = [
     "dc01",
     "db01",
     "ca01-esc",
-    "win10",
     "win11",
     "linux01",
     "print01",
@@ -94,7 +93,7 @@ def test_manager_reads_profiles_from_vagrant_dir():
     assert profiles is not None
     assert set(profiles) == {"minimal", "ad", "web", "cloud", "llm", "full"}
     assert profiles["llm"] == ["llm01"]
-    assert set(profiles["full"]) == set(EXPECTED_VMS) - {"kali", "dc01", "win11"}  # win11: LAB_WINDOWS
+    assert set(profiles["full"]) == set(EXPECTED_VMS) - {"kali", "dc01"}
 
 
 def test_manager_still_reads_a_single_file_vagrantfile(tmp_path):

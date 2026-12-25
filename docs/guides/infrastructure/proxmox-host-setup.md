@@ -419,7 +419,7 @@ Host vagrant-lab
     IdentityFile ~/.ssh/id_rsa
     # AD pentest lab tunnels
     LocalForward 2210 172.28.128.10:22    # Kali
-    LocalForward 3390 172.28.128.30:3389  # WIN10 RDP
+    LocalForward 3390 172.28.128.30:3389  # WIN11 RDP
     LocalForward 1433 172.28.128.23:1433  # DB01 SQL Server
     LocalForward 8015 172.28.128.15:80    # Juice Shop
     # DevOps lab tunnels
@@ -432,7 +432,7 @@ Connect with: `ssh vagrant-lab`
 
 Then from your laptop:
 - Kali: `ssh -p 2210 root@localhost`
-- WIN10 RDP: `xfreerdp /v:localhost:3390`
+- WIN11 RDP: `xfreerdp /v:localhost:3390`
 - Juice Shop: `http://localhost:8015`
 - Harbor: `https://localhost:30001`
 

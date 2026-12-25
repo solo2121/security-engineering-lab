@@ -4,11 +4,8 @@ These Packer templates make small base boxes. The lab installs its own software
 when it starts the machines, so there's no need to bake it into the box.
 
 I've built these on an Ubuntu host with libvirt: Ubuntu 24.04, Rocky 10,
-AlmaLinux 10, Kali, OPNsense, Windows 10 and Server 2022. The Windows 11
-template and the VirtualBox builds haven't been tried yet.
-
-The labs can run Windows 10, Windows 11 or both (`LAB_WINDOWS`). See
-[Windows boxes](../../docs/guides/windows-boxes.md).
+AlmaLinux 10, Kali, OPNsense and Server 2022. The Windows 11 template and the
+VirtualBox builds haven't been tried yet.
 
 ## What you need
 
@@ -52,7 +49,7 @@ Get the evaluation ISO from Microsoft, plus `virtio-win.iso` for the drivers:
 ISO=~/iso/server2022.iso VIRTIO=~/iso/virtio-win.iso ./build.sh windows-server-2022
 ```
 
-`windows-10` (needs an LTSC ISO) and `windows-11` work the same way. Windows 11
+`windows-11` works the same way. Windows 11
 normally wants a TPM and Secure Boot, and this template skips those checks.
 Microsoft doesn't support that, so use it for lab work only.
 

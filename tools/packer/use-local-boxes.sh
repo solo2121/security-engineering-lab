@@ -27,7 +27,6 @@ _use almalinux-10 ALMA_BOX
 _use kali-rolling KALI_BOX
 if _has kali-rolling; then export KALI_BOX_VERSION=0; fi
 _use windows-server-2022 WIN2022_BOX
-_use windows-10 WIN10_BOX
 _use windows-11 WIN11_BOX
 _use opnsense OPNSENSE_BOX
 

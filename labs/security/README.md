@@ -64,8 +64,7 @@ The **flat AD Pentest Lab** uses a shared `172.28.128.0/24` network with 11 host
 | dc01            | 172.28.128.21  | Windows Server 2022    | Domain Controller            |
 | db01            | 172.28.128.23  | Windows Server 2022    | SQL Server                   |
 | ca01-esc        | 172.28.128.25  | Windows Server 2022    | AD CS (ESC attack surface)   |
-| win10           | 172.28.128.30  | Windows 10             | Domain workstation           |
-| win11 (optional)| 172.28.128.31  | Windows 11             | Domain workstation           |
+| win11           | 172.28.128.30  | Windows 11             | Domain workstation           |
 | llm01           | 172.28.128.60  | Ubuntu 22.04           | LLM endpoints                |
 | linux01         | 172.28.128.72  | Ubuntu 22.04           | Linux member server          |
 | print01         | 172.28.128.73  | Windows Server 2022    | Print server (PrintNightmare)|

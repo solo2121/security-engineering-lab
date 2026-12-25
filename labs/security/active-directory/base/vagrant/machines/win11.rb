@@ -3,7 +3,7 @@
 
 def define_win11(config)
   # ===========================================================================
-  # WIN11 (LAB_WINDOWS=11 or both)
+  # WIN11
   # ===========================================================================
   config.vm.define "win11" do |vm|
     vm.vm.box = WIN11_BOX
@@ -13,7 +13,6 @@ def define_win11(config)
     # Use default timeouts for non-DC VMs
     configure_windows_comm(vm, "vagrant", "vagrant")
 
-    # Windows 11 needs 4 GB of RAM, and the box disk is 64 GB.
     domain_join_windows(vm, "WIN11", VM_IPS[:win11], VM_MEMORY[:win11], 64)
 
     vm.vm.provision "shell", name: "win11-config", privileged: true, inline: render_provision("win11/win11-config.ps1")

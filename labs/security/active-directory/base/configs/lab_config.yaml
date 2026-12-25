@@ -70,26 +70,9 @@ targets:
       - ESC8 Web Enrollment Relay
       - ESC9 Weak Certificate Binding
 
-  WIN10:
-    name: WIN10
-    ip: 172.28.128.30
-    domain: lab.local
-    os: Windows 10 Enterprise
-    services:
-      - SMB
-      - WinRM
-      - RDP
-    credentials:
-      vagrant: vagrant
-      alice.adams: Passw0rd!
-    vulnerabilities:
-      - Credential Reuse
-      - Lateral Movement
-      - Unconstrained Delegation
-
   WIN11:
     name: WIN11
-    ip: 172.28.128.31
+    ip: 172.28.128.30
     domain: lab.local
     os: Windows 11 Enterprise
     services:

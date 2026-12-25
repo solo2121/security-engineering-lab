@@ -1,7 +1,7 @@
 # Runs at first logon during the build. Opens WinRM so Packer can connect.
 # Plaintext basic auth matches what the lab's Vagrantfiles use. Lab use only.
 $ErrorActionPreference = 'Stop'
-# Windows 10 and 11: Store app updates and automatic disk encryption both make
+# Windows 11: Store app updates and automatic disk encryption both make
 # sysprep fail at the end of the build, so turn them off first.
 if ((Get-CimInstance Win32_OperatingSystem).ProductType -eq 1) {
   # "New-Item -Force" on a registry key that already exists tries to delete it

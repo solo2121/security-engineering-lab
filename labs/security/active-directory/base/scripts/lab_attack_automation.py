@@ -116,7 +116,7 @@ class LabConfig:
 
     dc_ip: str
     kali_ip: str
-    win10_ip: str
+    win11_ip: str
     db01_ip: str
     ca01_esc_ip: str
     print01_ip: str
@@ -127,9 +127,7 @@ class LabConfig:
     users: Dict[str, str]
     service_accounts: List[str]
     expected_subnet: str = "172.28.128.0/24"
-    expected_hostname_pattern: str = (
-        r"^(dc01|kali|win10|win11|db01|ca01-esc|linux01|print01|llm01|juice-shop|cloud-pentest)$"
-    )
+    expected_hostname_pattern: str = r"^(dc01|kali|win11|db01|ca01-esc|linux01|print01|llm01|juice-shop|cloud-pentest)$"
     responder_interface: str = "eth0"
 
     # ADCS Configuration
@@ -140,7 +138,7 @@ class LabConfig:
 
     # Target hosts
     vulnerable_workstation: str = "VULN-WORKSTATION$"
-    rbcd_delegate_to: str = "WIN10$"
+    rbcd_delegate_to: str = "WIN11$"
     rbcd_delegate_from: str = "RBCD-TARGET$"
 
     @classmethod
@@ -149,7 +147,7 @@ class LabConfig:
         return cls(
             dc_ip=data.get("dc_ip", "172.28.128.21"),
             kali_ip=data.get("kali_ip", "172.28.128.10"),
-            win10_ip=data.get("win10_ip", "172.28.128.30"),
+            win11_ip=data.get("win11_ip", "172.28.128.30"),
             db01_ip=data.get("db01_ip", "172.28.128.23"),
             ca01_esc_ip=data.get("ca01_esc_ip", "172.28.128.25"),
             print01_ip=data.get("print01_ip", "172.28.128.73"),
@@ -162,7 +160,7 @@ class LabConfig:
             expected_subnet=data.get("expected_subnet", "172.28.128.0/24"),
             expected_hostname_pattern=data.get(
                 "expected_hostname_pattern",
-                r"^(dc01|kali|win10|win11|db01|ca01-esc|linux01|print01|llm01|juice-shop|cloud-pentest)$",
+                r"^(dc01|kali|win11|db01|ca01-esc|linux01|print01|llm01|juice-shop|cloud-pentest)$",
             ),
             responder_interface=data.get("responder_interface", "eth0"),
             ca_name=data.get("ca_name", "LAB-ESC-CA"),
@@ -170,7 +168,7 @@ class LabConfig:
             esc4_template=data.get("esc4_template", "ESC4-Template"),
             subca_template=data.get("subca_template", "SubCA"),
             vulnerable_workstation=data.get("vulnerable_workstation", "VULN-WORKSTATION$"),
-            rbcd_delegate_to=data.get("rbcd_delegate_to", "WIN10$"),
+            rbcd_delegate_to=data.get("rbcd_delegate_to", "WIN11$"),
             rbcd_delegate_from=data.get("rbcd_delegate_from", "RBCD-TARGET$"),
         )
 
@@ -179,7 +177,7 @@ class LabConfig:
         return {
             "dc": self.dc_ip,
             "kali": self.kali_ip,
-            "win10": self.win10_ip,
+            "win11": self.win11_ip,
             "db01": self.db01_ip,
             "ca01_esc": self.ca01_esc_ip,
             "print01": self.print01_ip,
@@ -498,7 +496,7 @@ class LabAttackAutomation:
             data = {
                 "dc_ip": "172.28.128.21",
                 "kali_ip": "172.28.128.10",
-                "win10_ip": "172.28.128.30",
+                "win11_ip": "172.28.128.30",
                 "db01_ip": "172.28.128.23",
                 "ca01_esc_ip": "172.28.128.25",
                 "print01_ip": "172.28.128.73",
@@ -539,7 +537,7 @@ class LabAttackAutomation:
                 "esc4_template": "VulnESC4",
                 "subca_template": "SubCA",
                 "vulnerable_workstation": "VULN-WORKSTATION$",
-                "rbcd_delegate_to": "WIN10$",
+                "rbcd_delegate_to": "WIN11$",
                 "rbcd_delegate_from": "RBCD-TARGET$",
             }
 
@@ -712,7 +710,7 @@ class LabAttackAutomation:
         tcp_checks = [
             ("dc", self.config.dc_ip, 389),  # LDAP
             ("kali", self.config.kali_ip, 22),  # SSH
-            ("win10", self.config.win10_ip, 445),  # SMB
+            ("win11", self.config.win11_ip, 445),  # SMB
         ]
 
         async def _tcp_check(name: str, ip: str, port: int) -> Tuple[str, bool]:

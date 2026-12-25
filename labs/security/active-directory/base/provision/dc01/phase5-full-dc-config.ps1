@@ -364,8 +364,7 @@
       $dnsRecords = @{
         "DC01" = $dcIP
         "DB01" = "172.28.128.23"
-        "WIN10" = "172.28.128.30"
-        "WIN11" = "172.28.128.31"
+        "WIN11" = "172.28.128.30"
         "kali" = "172.28.128.10"
         "juice-shop" = "172.28.128.15"
         "LLM01" = "172.28.128.60"
@@ -444,10 +443,10 @@
         Log "[OK] Created RBCD-TARGET for RBCD attack"
       }
       try {
-        $win10 = Get-ADComputer -Filter "Name -eq 'WIN10'" -ErrorAction SilentlyContinue
-        if ($win10) {
-          Set-ADComputer -Identity $win10 -PrincipalsAllowedToDelegateToAccount (Get-ADComputer "DC01") -ErrorAction SilentlyContinue
-          Log "[OK] RBCD delegation configured for WIN10"
+        $win11 = Get-ADComputer -Filter "Name -eq 'WIN11'" -ErrorAction SilentlyContinue
+        if ($win11) {
+          Set-ADComputer -Identity $win11 -PrincipalsAllowedToDelegateToAccount (Get-ADComputer "DC01") -ErrorAction SilentlyContinue
+          Log "[OK] RBCD delegation configured for WIN11"
         }
       } catch {
         Log "[WARN] RBCD setup failed: $_"

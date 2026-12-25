@@ -18,11 +18,10 @@ KALI_BOX_VERSION = ENV.fetch('KALI_BOX_VERSION', '2026.1.0')
 # Some Linux boxes differ by provider: ubuntu/jammy64 is published for
 # VirtualBox only, so that default follows the provider.
 # Override any of them (for example with a box you built yourself):
-#   WIN2022_BOX, WIN10_BOX, WIN11_BOX, JUICE_SHOP_BOX
+#   WIN2022_BOX, WIN11_BOX, JUICE_SHOP_BOX
 WIN2022_BOX = ENV.fetch('WIN2022_BOX') do
   PROVIDER == :virtualbox ? 'gusztavvargadr/windows-server-2022-standard' : own_windows_box('windows-server-2022')
 end
-WIN10_BOX = ENV.fetch('WIN10_BOX') { own_windows_box('windows-10') }
 WIN11_BOX = ENV.fetch('WIN11_BOX') { own_windows_box('windows-11') }
 # Ubuntu 22.04 box for linux01, llm01 and cloud-pentest. A locally built box
 # has no 4.3.10 version, so the pin is dropped when UBUNTU2204_BOX is set.
@@ -48,8 +47,7 @@ VM_IPS = {
   dc01: ENV.fetch('DC01_IP', '172.28.128.21'),
   db01: ENV.fetch('DB01_IP', '172.28.128.23'),
   ca01_esc: ENV.fetch('CA01_ESC_IP', '172.28.128.25'),
-  win10: ENV.fetch('WIN10_IP', '172.28.128.30'),
-  win11: ENV.fetch('WIN11_IP', '172.28.128.31'),
+  win11: ENV.fetch('WIN11_IP', '172.28.128.30'),
   linux01: ENV.fetch('LINUX01_IP', '172.28.128.72'),
   print01: ENV.fetch('PRINT01_IP', '172.28.128.73'),
   llm01: ENV.fetch('LLM01_IP', '172.28.128.60'),
@@ -62,7 +60,6 @@ VM_MEMORY = {
   dc01: ENV.fetch('DC01_MEMORY', 4096).to_i,
   db01: ENV.fetch('DB01_MEMORY', 4096).to_i,
   ca01_esc: ENV.fetch('CA01_ESC_MEMORY', 4096).to_i,
-  win10: ENV.fetch('WIN10_MEMORY', 2048).to_i,
   win11: ENV.fetch('WIN11_MEMORY', 4096).to_i,
   linux01: ENV.fetch('LINUX01_MEMORY', 1024).to_i,
   print01: ENV.fetch('PRINT01_MEMORY', 2048).to_i,
@@ -76,7 +73,6 @@ VM_CPUS = {
   dc01: ENV.fetch('DC01_CPUS', 2).to_i,
   db01: ENV.fetch('DB01_CPUS', 2).to_i,
   ca01_esc: ENV.fetch('CA01_ESC_CPUS', 2).to_i,
-  win10: ENV.fetch('WIN10_CPUS', 2).to_i,
   win11: ENV.fetch('WIN11_CPUS', 2).to_i,
   linux01: ENV.fetch('LINUX01_CPUS', 1).to_i,
   print01: ENV.fetch('PRINT01_CPUS', 2).to_i,

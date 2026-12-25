@@ -3,10 +3,9 @@
 # Vagrant as solo2121/<name>, and delete the downloaded file.
 #
 #   ./get-windows-box.sh windows-server-2022
-#   ./get-windows-box.sh windows-10
 #   ./get-windows-box.sh windows-11
 set -euo pipefail
-name=${1:?usage: ./get-windows-box.sh windows-server-2022|windows-10|windows-11}
+name=${1:?usage: ./get-windows-box.sh windows-server-2022|windows-11}
 remote=${REMOTE:-mega:vagrant-boxes}
 version=${VERSION:-1.0.0}
 file="$name-libvirt.box"

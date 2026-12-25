@@ -14,7 +14,7 @@ PROFILES = {
   },
   'ad' => {
     description: 'Active Directory focus - Domain Controller + Windows clients',
-    vms: %w[opnsense DC01 kali WIN10 CA01-ESC DB01 linux01],
+    vms: %w[opnsense DC01 kali WIN11 CA01-ESC DB01 linux01],
     min_ram: 16384,
     recommended_ram: 32768
   },
@@ -32,14 +32,11 @@ PROFILES = {
   },
   'full' => {
     description: 'Full lab - All VMs',
-    vms: %w[opnsense DC01 kali CA01-ESC DB01 WIN10 linux01 print01 llm01 cloud-pentest juice-shop],
+    vms: %w[opnsense DC01 kali CA01-ESC DB01 WIN11 linux01 print01 llm01 cloud-pentest juice-shop],
     min_ram: 32768,
     recommended_ram: 49152
   }
 }
-
-# LAB_WINDOWS decides whether "WIN10" means WIN10, WIN11 or both.
-PROFILES.each_value { |info| info[:vms] = workstations(info[:vms], win10: 'WIN10', win11: 'WIN11') }
 
 PROFILE_OVERRIDE = ENV['LAB_PROFILE'] ? ENV['LAB_PROFILE'].downcase : nil
 if PROFILE_OVERRIDE && PROFILES.key?(PROFILE_OVERRIDE)

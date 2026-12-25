@@ -46,7 +46,6 @@ def configure_plugins(config)
       VM_IPS[:kali] => ["kali.lab.local", "kali"],
       VM_IPS[:db01] => ["db01.lab.local", "db01"],
       VM_IPS[:ca01_esc] => ["ca01-esc.lab.local", "ca01-esc"],
-      VM_IPS[:win10] => ["win10.lab.local", "win10"],
       VM_IPS[:win11] => ["win11.lab.local", "win11"],
       VM_IPS[:linux01] => ["linux01.lab.local", "linux01"],
       VM_IPS[:print01] => ["print01.lab.local", "print01"],
