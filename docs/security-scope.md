@@ -95,7 +95,9 @@ Before running any lab, ensure:
 
 ### Access Control
  - Only authorized users (you) can access lab VMs
- - Lab VMs cannot be exposed to the internet
+ - Lab VMs must not accept connections from the internet. Many of them can reach it, on both libvirt and
+   VirtualBox, so block outbound traffic at the host if you need full isolation (see the
+   [threat model](architecture/threat-model.md#repository-wide-assumptions))
  - SSH keys for labs are local to your machine only
  - Lab data is encrypted at rest if stored on encrypted volumes
 

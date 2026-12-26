@@ -400,7 +400,7 @@ jobs:
       - name: Install tools
         # Version kept in sync with requirements-dev.txt's detect-secrets
         # floor so local installs and CI run the same tool version.
-        run: pip install detect-secrets --quiet
+        run: pip install detect-secrets==1.5.0 --quiet  # pragma: allowlist secret
 
       - name: Scan against baseline (blocks on new findings)
         run: |

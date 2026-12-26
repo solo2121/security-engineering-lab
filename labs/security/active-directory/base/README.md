@@ -147,7 +147,7 @@ Two isolated networks:
 ### Critical Network Rules
 - DNS resolves to DC01 at 172.28.128.21.
 - Static IP allocation only, no DHCP.
-- Internal network is isolated from external internet.
+- The corporate network has no route out. The NAT network does, and Linux VMs keep it (see the [threat model](../../../../docs/architecture/threat-model.md#repository-wide-assumptions)).
 - Domain: `lab.local`.
 
 ---

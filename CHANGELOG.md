@@ -28,12 +28,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Windows 10 template is gone. If you have a `win10` VM, destroy it before updating. The
   `LAB_WINDOWS` choice is gone too.
 
-### Breaking
-
-- **Windows boxes are yours to build.** The Active Directory, segmented and hardening labs no
-  longer download the `peru/windows-*-eval` boxes. Build `windows-server-2022` and `windows-10`
-  with `tools/packer` first. `DB01` and `print01` in the segmented lab now use Server 2022.
-  See `docs/guides/windows-boxes.md`.
+- **Windows boxes are yours to build.** The labs no longer download the `peru/windows-*-eval`
+  boxes. Build `windows-server-2022` and `windows-11` with `tools/packer` first. `DB01` and
+  `print01` in the segmented lab now use Server 2022. See `docs/guides/windows-boxes.md`.
 
 ### Removed
 
@@ -44,14 +41,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Own Vagrant boxes.** The lab can now run on boxes built from `tools/packer`. Turn it on with
-  `LAB_BOXES=solo2121` (libvirt only). The default boxes are the same as before, and each one can also be
-  swapped on its own with variables such as `UBUNTU2404_BOX` or `OPNSENSE_BOX`. The weekly box check also
-  watches the released box files, and `publish.sh` won't overwrite a released box unless told to.
+- **Own Vagrant boxes.** The labs run on boxes built from the templates in `tools/packer`. The
+  weekly box check also watches the released box files, and `publish.sh` won't overwrite a released
+  box unless told to.
 
 ### Changed
 
-- **The four Linux practice VMs boot clean.** `ubuntu-lab`, `rocky-lab`, `alma-lab` and `suse-lab` skip the lab
+- **The four Linux practice VMs boot clean.** `ubuntu-lab`, `rocky-lab` and `alma-lab` skip the lab
   tooling by default and keep their three practice disks, for Linux+, LFCS and RHCSA study; `LINUX_LAB_EXTRAS=true`
   restores the old setup. All Linux VMs, in the DevOps lab and the AD labs, also install `bash-completion`.
 - **AD base lab topology diagram is SVG, generated and checked.** `ad-pentest-topology.svg` replaces the PNG, which

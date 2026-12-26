@@ -4,8 +4,8 @@ These Packer templates make small base boxes. The lab installs its own software
 when it starts the machines, so there's no need to bake it into the box.
 
 I've built these on an Ubuntu host with libvirt: Ubuntu 24.04, Rocky 10,
-AlmaLinux 10, Kali, OPNsense and Server 2022. The Windows 11 template and the
-VirtualBox builds haven't been tried yet.
+AlmaLinux 10, Kali, OPNsense, Server 2022 and Windows 11. The VirtualBox builds
+haven't been tried yet.
 
 ## What you need
 

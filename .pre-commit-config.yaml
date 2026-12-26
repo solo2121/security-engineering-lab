@@ -42,11 +42,11 @@ repos:
     rev: 7.5.0
     hooks:
       - id: flake8
-        name: flake8 (informational style check)
+        name: flake8 (style check)
         args:
           - "--max-line-length=120"
           - "--extend-ignore=E501,W503,E302,E303,W291,W293,E711,E712,E128,W292,F401,E722,F811,E305"
-        # Style findings should not block a commit, only inform.
+        # The noisy style codes are ignored above; anything left blocks the commit.
         verbose: true
 
   - repo: https://github.com/Yelp/detect-secrets

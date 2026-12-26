@@ -57,7 +57,7 @@ New here? Follow the [Learning Path](./docs/project/learning-path.md).
 
 - **Segmented Active Directory Lab.** This uses the same domain environment, but puts it behind an OPNsense firewall and splits the network into five VLANs. You can see what changes when systems are separated instead of sitting on one flat network.
 
-- **DevOps/DevSecOps Platform Lab.** A K3s cluster with Harbor, Argo CD, Prometheus, Grafana, Loki, Falco, and Kyverno. It also includes Kind and K3d clusters, a CI/CD server, and Linux practice nodes running Ubuntu, Rocky, Alma, and openSUSE.
+- **DevOps/DevSecOps Platform Lab.** A K3s cluster with Harbor, Argo CD, Prometheus, Grafana, Loki, Falco, and Kyverno. It also includes Kind and K3d clusters, a CI/CD server, and Linux practice nodes running Ubuntu, Rocky, and Alma.
 
 - **Windows Server Hardening Lab.** A CIS-inspired baseline. Each control is documented alongside the attack technique it is meant to address. This lab is Experimental (`v0.1.0`), so start with the AD lab first.
 
@@ -112,6 +112,20 @@ the [Packer templates](tools/packer/README.md) in this repository:
 
 A few lab VMs still run Ubuntu 22.04 (`generic/ubuntu2204`), and VirtualBox uses
 public boxes. See [using my own boxes](docs/guides/own-boxes.md).
+
+## Try the LLM lab without a VM
+
+With only Docker installed, you can run the LLM lab on your own machine:
+
+```bash
+cd labs/security/active-directory/base/llm-lab
+cp .env.example .env    # replace every CHANGE_ME key first
+docker compose --profile lab up -d --build
+```
+
+The secure version is on `http://127.0.0.1:8000` and the vulnerable one, for practicing attacks, is on `http://127.0.0.1:8001`. Stop it with `docker compose --profile lab down -v`. See the [LLM lab guide](./labs/security/active-directory/base/llm-lab/README.md).
+
+---
 
 ## Resource planning and profiles
 
@@ -170,6 +184,19 @@ A **DevSecOps Lite (ARM64)** profile is planned, but it is not available to depl
 
 ---
 
+## Last checked
+
+On 2026-12-26 I started these on libvirt with my `solo2121/` boxes:
+
+- DevOps lab: the Ubuntu, Rocky, and Alma practice VMs
+- Active Directory lab: `kali` and `dc01`
+- Segmented lab: the OPNsense router
+- The Windows 11 box
+
+I haven't done a full deployment of every profile with these boxes, or tried them on VirtualBox.
+
+---
+
 ## Lab demonstrations
 
 **DevOps/DevSecOps lab:** K3s starting up, images being loaded into Harbor for an air-gapped setup, and security-test scenarios.
@@ -215,7 +242,7 @@ The videos are attached to a release so they don't make a normal repository clon
 Each lab has its own Vagrant configuration and provisioning files:
 
 - **Active Directory labs:** Vagrant files are in `vagrant/`, with one file per VM. Shell and PowerShell provisioning scripts are in `provision/`.
-- **DevOps/DevSecOps lab:** Uses Vagrant, shell provisioners, Ansible, and Terraform/OpenTofu.
+- **DevOps/DevSecOps lab:** Uses Vagrant, shell provisioners, and Ansible, and installs Terraform and OpenTofu inside the VMs.
 - **Windows Hardening lab:** Vagrant files are in `vagrant/`, with one file per VM under `vagrant/machines/`. The AD promotion and hardening baseline PowerShell are still inline in `vagrant/machines/dc01-hardened.rb`. Optional advanced controls are in `provision/advanced/`.
 
 For more detail, see [Provisioning Philosophy](./docs/architecture/architecture.md#provisioning-philosophy), [Architecture Overview](./docs/architecture/architecture.md), [Threat Model](./docs/architecture/threat-model.md), and [Security Scope](./docs/security-scope.md).

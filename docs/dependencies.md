@@ -97,7 +97,6 @@ by design — it adds no new runtime dependencies.
 Pinned in [`requirements-dev.txt`](../requirements-dev.txt):
 
 ```
-pylint
 pytest>=9.1.1
 pytest-cov
 flake8
