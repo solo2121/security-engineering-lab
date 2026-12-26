@@ -160,15 +160,21 @@ vagrant plugin list
 
 #### Vagrant Box Preparation
 
+The libvirt examples below use this repository's Ubuntu 24.04 box, which downloads from GitHub:
+
 ```bash
 # KVM/libvirt
-vagrant box add generic/ubuntu2204 --provider libvirt
+vagrant box add --name solo2121/ubuntu-2404 --provider libvirt \
+  --checksum-type sha256 --checksum 814ca5bf4fecf508ca2ddefe9df62c58c2daca01c282045366dd142c1f4a0717 \
+  https://github.com/solo2121/security-engineering-lab/releases/download/boxes-v1.0.0/ubuntu-2404-libvirt.box
 
-# VirtualBox
-vagrant box add generic/ubuntu2204 --provider virtualbox
+# VirtualBox (a public box)
+vagrant box add bento/ubuntu-24.04 --provider virtualbox
 
 vagrant box list
 ```
+
+> HashiCorp's box service closes on 2026-12-31, so boxes downloaded by name from it, such as `generic/*` and `bento/*`, may stop downloading. The `solo2121/` box is libvirt only and uses the known `vagrant` login, so keep it on isolated lab networks.
 
 ---
 
@@ -180,7 +186,7 @@ vagrant box list
 # File: Vagrantfile
 Vagrant.configure("2") do |config|
   config.vm.define "web" do |web|
-    web.vm.box = "generic/ubuntu2204"
+    web.vm.box = "solo2121/ubuntu-2404"
     web.vm.hostname = "web-server"
     web.vm.network "private_network", ip: "192.168.122.10"
 
@@ -205,7 +211,7 @@ end
 # File: Vagrantfile
 Vagrant.configure("2") do |config|
   config.vm.define "web" do |web|
-    web.vm.box = "generic/ubuntu2204"
+    web.vm.box = "bento/ubuntu-24.04"
     web.vm.hostname = "web-server"
     web.vm.network "private_network", ip: "192.168.56.10"
 
@@ -238,7 +244,7 @@ Vagrant.configure("2") do |config|
 
   vms.each do |name, settings|
     config.vm.define name do |node|
-      node.vm.box = "generic/ubuntu2204"
+      node.vm.box = "solo2121/ubuntu-2404"
       node.vm.hostname = name
       node.vm.network "private_network", ip: settings[:ip]
 
@@ -268,15 +274,14 @@ ls -la
 
 #### Step 2: Pre-download Base Boxes
 
+You can skip this step: `vagrant up` downloads what the lab needs. To fetch the libvirt Ubuntu box ahead of time, run this from the lab folder:
+
 ```bash
-# KVM/libvirt
-vagrant box add generic/ubuntu2204 --provider libvirt
-
-# VirtualBox
-vagrant box add generic/ubuntu2204 --provider virtualbox
-
+vagrant box add ../../../boxes/ubuntu-2404.json
 vagrant box list
 ```
+
+> HashiCorp's box service closes on 2026-12-31, so boxes downloaded by name from it, such as `generic/*` and `bento/*`, may stop downloading. On VirtualBox the lab still uses public boxes.
 
 #### Step 3: Start Lab with Status Monitoring
 

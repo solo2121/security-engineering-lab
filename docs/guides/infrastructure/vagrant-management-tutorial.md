@@ -158,8 +158,15 @@ virsh pool-autostart fast-storage
 
 ```bash
 mkdir -p ~/vagrant-projects/ubuntu && cd ~/vagrant-projects/ubuntu
-vagrant init generic/ubuntu2204
+vagrant box add --name solo2121/ubuntu-2404 --provider libvirt \
+  --checksum-type sha256 --checksum 814ca5bf4fecf508ca2ddefe9df62c58c2daca01c282045366dd142c1f4a0717 \
+  https://github.com/solo2121/security-engineering-lab/releases/download/boxes-v1.0.0/ubuntu-2404-libvirt.box
+vagrant init solo2121/ubuntu-2404
 ```
+
+This is the Ubuntu 24.04 box built from [`tools/packer`](../../../tools/packer/README.md), for libvirt only. It uses the known `vagrant` login, so keep it on isolated lab networks.
+
+> HashiCorp's box service closes on 2026-12-31, so boxes downloaded by name from it, such as `generic/*` and `bento/*`, may stop downloading.
 
 ---
 
@@ -333,7 +340,7 @@ vagrant up --debug > vagrant.log
 
 ```ruby
 Vagrant.configure("2") do |config|
-  config.vm.box = "generic/ubuntu2204"
+  config.vm.box = "solo2121/ubuntu-2404"
 
   config.vm.provider :libvirt do |libvirt|
     libvirt.memory = 2048
@@ -349,6 +356,7 @@ end
 ```ruby
 Vagrant.configure("2") do |config|
   config.vm.box = "almalinux/10"
+  config.vm.box_server_url = "https://vagrant.almalinux.org"  # AlmaLinux hosts its own boxes
 
   config.vm.provider :libvirt do |libvirt|
     libvirt.memory = 4096
