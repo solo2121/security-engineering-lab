@@ -34,10 +34,10 @@ Ten hosts, one domain, `lab.local`:
 | db01 | 172.28.128.23 | Windows Server 2022 | SQL Server *(simulated)* |
 | ca01-esc | 172.28.128.25 | Windows Server 2022 | AD CS — misconfigured |
 | win11 | 172.28.128.30 | Windows 11 | Domain workstation |
-| llm01 | 172.28.128.60 | Ubuntu 22.04 | LLM platform |
-| linux01 | 172.28.128.72 | Ubuntu 22.04 | Linux domain member |
+| llm01 | 172.28.128.60 | Ubuntu 24.04 | LLM platform |
+| linux01 | 172.28.128.72 | Ubuntu 24.04 | Linux domain member |
 | print01 | 172.28.128.73 | Windows Server 2022 | Print Server |
-| cloud-pentest | 172.28.128.80 | Ubuntu 22.04 | LocalStack AWS simulation |
+| cloud-pentest | 172.28.128.80 | Ubuntu 24.04 | LocalStack AWS simulation |
 
 > **Note:** `db01` is a simulated target — a domain-joined Windows Server 2022
 > host with product-like config files and weak settings for post-exploitation

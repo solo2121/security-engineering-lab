@@ -7,17 +7,16 @@
 # ==============================================================================
 # Windows boxes are the ones you build with tools/packer (see labs/boxes.rb).
 # DB01 and print01 use the Server 2022 box too, unless WIN2019_BOX is set.
-# ubuntu/jammy64 is published for VirtualBox only, so that default follows the
-# provider. Override any box with WIN2022_BOX, WIN2019_BOX, WIN11_BOX or
+# Override any box with WIN2022_BOX, WIN2019_BOX, WIN11_BOX, UBUNTU2404_BOX or
 # JUICE_SHOP_BOX.
+# Ubuntu 24.04 box for linux01, llm01, cloud-pentest and juice-shop.
+UBUNTU2404_BOX = ENV.fetch('UBUNTU2404_BOX') { own_box('ubuntu-2404', 'bento/ubuntu-24.04') }
+JUICE_SHOP_BOX = ENV.fetch('JUICE_SHOP_BOX', UBUNTU2404_BOX)
 WIN2022_BOX = ENV.fetch('WIN2022_BOX') do
   own_box('windows-server-2022', 'gusztavvargadr/windows-server-2022-standard')
 end
 WIN2019_BOX = ENV.fetch('WIN2019_BOX', WIN2022_BOX)
 WIN11_BOX = ENV.fetch('WIN11_BOX', 'solo2121/windows-11')
-JUICE_SHOP_BOX = ENV.fetch('JUICE_SHOP_BOX', PROVIDER == :virtualbox ? 'ubuntu/jammy64' : 'generic/ubuntu2204')
-JUICE_SHOP_BOX_VERSION = ENV.fetch('JUICE_SHOP_BOX_VERSION', PROVIDER == :virtualbox ? '20241002.0.0' : '4.3.10')
-UBUNTU2204_BOX = ENV.fetch('UBUNTU2204_BOX', 'generic/ubuntu2204')
 OPNSENSE_BOX = ENV.fetch('OPNSENSE_BOX') { own_box('opnsense', 'harmonnine/opnsense') }
 KALI_BOX = ENV.fetch('KALI_BOX') { own_box('kali-rolling', 'kalilinux/rolling') }
 # Only the official box has a version worth pinning.
@@ -57,7 +56,7 @@ VM_CONFIG = {
     hostname: 'win11', guest: :windows, vlan: 20, host_number: 30, autostart: true
   },
   'linux01' => {
-    box: UBUNTU2204_BOX, box_version: 'latest', memory: 1024, cpus: 1, disk_size: 20,
+    box: UBUNTU2404_BOX, box_version: 'latest', memory: 1024, cpus: 1, disk_size: 20,
     hostname: 'linux01', guest: :linux, vlan: 30, host_number: 72, autostart: true
   },
   'print01' => {
@@ -65,15 +64,15 @@ VM_CONFIG = {
     hostname: 'print01', guest: :windows, vlan: 30, host_number: 73, autostart: true
   },
   'llm01' => {
-    box: UBUNTU2204_BOX, box_version: 'latest', memory: 8192, cpus: 4, disk_size: 100,
+    box: UBUNTU2404_BOX, box_version: 'latest', memory: 8192, cpus: 4, disk_size: 100,
     hostname: 'llm01', guest: :linux, vlan: 30, host_number: 60, autostart: true
   },
   'cloud-pentest' => {
-    box: UBUNTU2204_BOX, box_version: 'latest', memory: 2048, cpus: 2, disk_size: 40,
+    box: UBUNTU2404_BOX, box_version: 'latest', memory: 2048, cpus: 2, disk_size: 40,
     hostname: 'cloud-pentest', guest: :linux, vlan: 30, host_number: 80, autostart: true
   },
   'juice-shop' => {
-    box: JUICE_SHOP_BOX, box_version: JUICE_SHOP_BOX_VERSION, memory: 2048, cpus: 2, disk_size: 20,
+    box: JUICE_SHOP_BOX, box_version: 'latest', memory: 2048, cpus: 2, disk_size: 20,
     hostname: 'juice-shop', guest: :linux, vlan: 40, host_number: 15, autostart: true
   }
 }

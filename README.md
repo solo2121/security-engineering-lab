@@ -110,8 +110,7 @@ the [Packer templates](tools/packer/README.md) in this repository:
 | `solo2121/ubuntu-2404`, `solo2121/rocky-10`, `solo2121/almalinux-10`, `solo2121/kali-rolling`, `solo2121/opnsense` | Downloaded on the first `vagrant up` |
 | `solo2121/windows-11`, `solo2121/windows-server-2022` | You [build them yourself](docs/guides/windows-boxes.md) |
 
-A few lab VMs still run Ubuntu 22.04 (`generic/ubuntu2204`), and VirtualBox uses
-public boxes. See [using my own boxes](docs/guides/own-boxes.md).
+VirtualBox uses public boxes. See [using my own boxes](docs/guides/own-boxes.md).
 
 ## Try the LLM lab without a VM
 

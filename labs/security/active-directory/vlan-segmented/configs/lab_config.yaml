@@ -100,7 +100,7 @@ targets:
   llm01:
     vlan: servers
     ip: 172.28.30.60
-    os: Ubuntu 22.04
+    os: Ubuntu 24.04
     services: [FastAPI, Redis]
     vulnerabilities:
       - OWASP LLM Top 10
@@ -108,7 +108,7 @@ targets:
   linux01:
     vlan: servers
     ip: 172.28.30.72
-    os: Ubuntu 22.04
+    os: Ubuntu 24.04
     services: [SSH]
 
   print01:
@@ -123,7 +123,7 @@ targets:
   cloud-pentest:
     vlan: servers
     ip: 172.28.30.80
-    os: Ubuntu 22.04
+    os: Ubuntu 24.04
     services: [Docker, Cloud CLIs]
     vulnerabilities:
       - AWS credential exposure
@@ -134,7 +134,7 @@ targets:
   juice-shop:
     vlan: dmz
     ip: 172.28.40.15
-    os: Ubuntu 22.04
+    os: Ubuntu 24.04
     services: [OWASP Juice Shop]
     vulnerabilities:
       - Modern web and API vulnerabilities

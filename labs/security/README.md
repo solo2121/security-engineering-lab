@@ -65,10 +65,10 @@ The **flat AD Pentest Lab** uses a shared `172.28.128.0/24` network with 11 host
 | db01            | 172.28.128.23  | Windows Server 2022    | SQL Server                   |
 | ca01-esc        | 172.28.128.25  | Windows Server 2022    | AD CS (ESC attack surface)   |
 | win11           | 172.28.128.30  | Windows 11             | Domain workstation           |
-| llm01           | 172.28.128.60  | Ubuntu 22.04           | LLM endpoints                |
-| linux01         | 172.28.128.72  | Ubuntu 22.04           | Linux member server          |
+| llm01           | 172.28.128.60  | Ubuntu 24.04           | LLM endpoints                |
+| linux01         | 172.28.128.72  | Ubuntu 24.04           | Linux member server          |
 | print01         | 172.28.128.73  | Windows Server 2022    | Print server (PrintNightmare)|
-| cloud-pentest   | 172.28.128.80  | Ubuntu 22.04           | LocalStack AWS simulation    |
+| cloud-pentest   | 172.28.128.80  | Ubuntu 24.04           | LocalStack AWS simulation    |
 | (infra)         | varies         | libvirt/KVM network    | Virtual networking fabric    |
 
 > The VLAN Enterprise Lab uses a different, **VLAN-segmented** addressing scheme documented in its own README.

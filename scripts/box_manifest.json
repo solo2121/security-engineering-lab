@@ -2,12 +2,10 @@
   "_comment": "Every Vagrant box the labs download. tests/python/test_check_box_availability.py keeps this list in step with the Vagrantfiles; scripts/check_box_availability.py checks it against Vagrant Cloud. 'providers' must exist; 'optional_providers' and boxes marked 'optional' are best effort and only reported.",
   "boxes": [
     {"name": "almalinux/10", "providers": ["virtualbox"], "used_by": "VirtualBox: devops-linux-lab alma-lab"},
-    {"name": "bento/ubuntu-24.04", "providers": ["virtualbox"], "used_by": "VirtualBox: devops-linux-lab"},
-    {"name": "generic/ubuntu2204", "providers": ["libvirt", "virtualbox"], "used_by": "active-directory labs"},
+    {"name": "bento/ubuntu-24.04", "providers": ["virtualbox"], "used_by": "VirtualBox: devops-linux-lab and the active-directory labs"},
     {"name": "harmonnine/opnsense", "providers": ["virtualbox"], "optional": true, "used_by": "vlan-segmented opnsense"},
     {"name": "gusztavvargadr/windows-server-2022-standard", "providers": ["virtualbox"], "optional": true, "used_by": "active-directory and hardening labs on VirtualBox"},
-    {"name": "kalilinux/rolling", "version": "2026.1.0", "providers": ["virtualbox"], "used_by": "VirtualBox: attacker VM"},
-    {"name": "ubuntu/jammy64", "version": "20241002.0.0", "providers": ["virtualbox"], "optional_providers": ["libvirt"], "used_by": "juice-shop"}
+    {"name": "kalilinux/rolling", "version": "2026.1.0", "providers": ["virtualbox"], "used_by": "VirtualBox: attacker VM"}
   ],
   "urls": [
     {"name": "Rocky Linux 10 (VirtualBox)", "url": "https://dl.rockylinux.org/pub/rocky/10/images/x86_64/Rocky-10-Vagrant-Vbox.latest.x86_64.vagrant.virtualbox.box", "used_by": "devops-linux-lab rocky-lab"},

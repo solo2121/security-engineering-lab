@@ -79,7 +79,7 @@ Users are responsible for complying with all applicable laws.
 | Kali Linux | Rolling | Attacker platform (default; set `KALI_BOX` to swap in Parrot Security or another Debian-based box - see [Configuration](#configuration)) |
 | AI Platform (LLM01) | Custom | OWASP LLM Top 10 + modern attacks |
 | Cloud Attack VM | LocalStack | AWS simulation (S3, IAM, EC2, Lambda, Secrets Manager, Terraform) |
-| Linux Server | Ubuntu 22.04 | Internal vulnerabilities (Polkit CVE-2021-3560, weak SSH config) |
+| Linux Server | Ubuntu 24.04 | Internal vulnerabilities (overly permissive Polkit rules, weak SSH config) |
 | Print Server | Windows Server 2022 | PrintNightmare simulation |
 | Web App | OWASP Juice Shop | Vulnerable web application (auto-restarting container) |
 
@@ -163,7 +163,7 @@ Two isolated networks:
 | ca01-esc | 172.28.128.25 | Certificate Authority | Windows Server 2022 |
 | win11 | 172.28.128.30 | Domain workstation | Windows 11 |
 | llm01 | 172.28.128.60 | LLM / AI Platform | Ubuntu + Docker |
-| linux01 | 172.28.128.72 | Linux server | Ubuntu 22.04 |
+| linux01 | 172.28.128.72 | Linux server | Ubuntu 24.04 |
 | print01 | 172.28.128.73 | Print server | Windows Server 2022 |
 | cloud-pentest | 172.28.128.80 | AWS simulation | Ubuntu + LocalStack |
 
@@ -488,8 +488,7 @@ vagrant destroy -f
 > On VirtualBox there's no template: `dc01`, `db01`, `ca01-esc` and `print01` default to
 > `gusztavvargadr/windows-server-2022-standard`, which I have not tested with this lab,
 > and `win11` needs a box you supply (`WIN11_BOX`).
-> `juice-shop` uses `ubuntu/jammy64` on VirtualBox and `generic/ubuntu2204` on libvirt,
-> because `ubuntu/jammy64` has no libvirt build (override with `JUICE_SHOP_BOX`).
+> `juice-shop` uses the same Ubuntu 24.04 box as the other Linux targets (override with `JUICE_SHOP_BOX`).
 
 This lab's [`Vagrantfile`](Vagrantfile) supports both KVM/libvirt and
 VirtualBox from the same file — select the provider with `--provider` (or
@@ -566,7 +565,7 @@ All settings are controlled with the same environment variables regardless of pr
 
 An optional `config.rb` in this directory is loaded automatically if present, for host-specific overrides you don't want to export as environment variables — shared between both providers since there's now one Vagrantfile.
 
-`vagrant up` downloads the Linux boxes (`solo2121/kali-rolling`, `generic/ubuntu2204` and so on) on its own. The Windows boxes are the ones you [build yourself](../../../../docs/guides/windows-boxes.md). The attacker box is the one exception: it follows `KALI_BOX` / `KALI_BOX_VERSION` above.
+`vagrant up` downloads the Linux boxes (`solo2121/kali-rolling`, `solo2121/ubuntu-2404` and so on) on its own. The Windows boxes are the ones you [build yourself](../../../../docs/guides/windows-boxes.md). The attacker box is the one exception: it follows `KALI_BOX` / `KALI_BOX_VERSION` above.
 
 > **Using Parrot Security instead of Kali:** `solo2121/kali-rolling` is a bare install, so on Kali the lab adds the `kali-linux-headless` tools on the first boot (several GB, and no desktop). It also installs `bloodhound`, `neo4j` and some `pip` packages. On another distribution, the rest of the toolset comes from the box you choose. Parrot Security and Kali are both Debian-based and ship a comparable pentesting toolset, so this should work, but it isn't covered by this repo's tests, and any guide elsewhere in these docs that references Kali-specific tool paths or menu locations was written and verified against Kali. Treat Parrot as an unverified, opt-in alternative rather than a fully tested second target.
 
@@ -918,7 +917,7 @@ VAGRANT_LOG=debug vagrant up
 ```bash
 # Download base boxes locally
 # solo2121/ boxes download on the first "vagrant up"
-vagrant box add generic/ubuntu2204
+vagrant box add boxes/ubuntu-2404.json   # from the repository root
 # Windows boxes are built, not downloaded: see docs/guides/windows-boxes.md
 ```
 

@@ -42,10 +42,10 @@ Blue team: the [Detection Map](#detection-map) points each attack to the evidenc
 | db01 | 172.28.128.23 | Windows Server 2022 | SQL Server *(simulated)* |
 | ca01-esc | 172.28.128.25 | Windows Server 2022 | AD CS |
 | win11 | 172.28.128.30 | Windows 11 | Domain workstation |
-| llm01 | 172.28.128.60 | Ubuntu 22.04 | LLM platform |
-| linux01 | 172.28.128.72 | Ubuntu 22.04 | Linux domain member |
+| llm01 | 172.28.128.60 | Ubuntu 24.04 | LLM platform |
+| linux01 | 172.28.128.72 | Ubuntu 24.04 | Linux domain member |
 | print01 | 172.28.128.73 | Windows Server 2022 | Print Server |
-| cloud-pentest | 172.28.128.80 | Ubuntu 22.04 | LocalStack AWS simulation |
+| cloud-pentest | 172.28.128.80 | Ubuntu 24.04 | LocalStack AWS simulation |
 
 > Windows 11 asks for SMB signing by default, so SMB relay against the workstation can fail.
 

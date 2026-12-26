@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- `linux01`, `llm01`, `cloud-pentest` and `juice-shop` now run Ubuntu 24.04 from `solo2121/ubuntu-2404`.
+  `UBUNTU2204_BOX` is now `UBUNTU2404_BOX`. Destroy and recreate those VMs to move them.
+- Fixed `cloud-pentest` setup: use Ubuntu's Compose package, install the AWS tools in a virtual
+  environment, and pin LocalStack to 4.4.0, since `latest` needs an account.
+
 ---
 
 ## [3.0.0] - 2026-12-26 — Repository release

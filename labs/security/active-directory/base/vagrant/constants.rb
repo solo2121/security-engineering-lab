@@ -16,20 +16,15 @@ KALI_BOX = ENV.fetch('KALI_BOX') { own_box('kali-rolling', 'kalilinux/rolling') 
 KALI_BOX_VERSION = ENV.fetch('KALI_BOX_VERSION') { KALI_BOX == 'kalilinux/rolling' ? '2026.1.0' : '>= 0' }
 
 # Windows boxes are the ones you build with tools/packer (see labs/boxes.rb).
-# Some Linux boxes differ by provider: ubuntu/jammy64 is published for
-# VirtualBox only, so that default follows the provider.
 # Override any of them (for example with a box you built yourself):
-#   WIN2022_BOX, WIN11_BOX, JUICE_SHOP_BOX
+#   WIN2022_BOX, WIN11_BOX, UBUNTU2404_BOX, JUICE_SHOP_BOX
 WIN2022_BOX = ENV.fetch('WIN2022_BOX') do
   own_box('windows-server-2022', 'gusztavvargadr/windows-server-2022-standard')
 end
 WIN11_BOX = ENV.fetch('WIN11_BOX', 'solo2121/windows-11')
-# Ubuntu 22.04 box for linux01, llm01 and cloud-pentest. A locally built box
-# has no 4.3.10 version, so the pin is dropped when UBUNTU2204_BOX is set.
-UBUNTU2204_BOX = ENV.fetch('UBUNTU2204_BOX', 'generic/ubuntu2204')
-UBUNTU2204_BOX_VERSION = ENV.fetch('UBUNTU2204_BOX_VERSION', ENV['UBUNTU2204_BOX'] ? '>= 0' : '4.3.10')
-JUICE_SHOP_BOX = ENV.fetch('JUICE_SHOP_BOX', PROVIDER == :virtualbox ? 'ubuntu/jammy64' : 'generic/ubuntu2204')
-JUICE_SHOP_BOX_VERSION = ENV.fetch('JUICE_SHOP_BOX_VERSION', PROVIDER == :virtualbox ? '20241002.0.0' : '4.3.10')
+# Ubuntu 24.04 box for linux01, llm01, cloud-pentest and juice-shop.
+UBUNTU2404_BOX = ENV.fetch('UBUNTU2404_BOX') { own_box('ubuntu-2404', 'bento/ubuntu-24.04') }
+JUICE_SHOP_BOX = ENV.fetch('JUICE_SHOP_BOX', UBUNTU2404_BOX)
 
 # ------------------------------------------------------------
 # DOMAIN CONSTANTS

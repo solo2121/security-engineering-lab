@@ -23,8 +23,7 @@ On libvirt every lab uses them by default. There is nothing to set.
 
 The first `vagrant up` downloads a box. After that Vagrant uses the copy it has.
 
-`linux01`, `llm01`, `cloud-pentest` and `juice-shop` still run Ubuntu 22.04 from
-`generic/ubuntu2204`; I don't build that one.
+`linux01`, `llm01`, `cloud-pentest` and `juice-shop` use `solo2121/ubuntu-2404` too.
 
 ## Using another box
 

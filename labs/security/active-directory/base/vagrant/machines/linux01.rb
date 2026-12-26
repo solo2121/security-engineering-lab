@@ -6,8 +6,8 @@ def define_linux01(config)
   # LINUX01
   # ===========================================================================
   config.vm.define "linux01" do |vm|
-    vm.vm.box = UBUNTU2204_BOX
-    vm.vm.box_version = UBUNTU2204_BOX_VERSION
+    vm.vm.box = UBUNTU2404_BOX
+    set_own_box_url(vm)
     vm.vm.hostname = "linux01"
 
     configure_network(vm, VM_IPS[:linux01])

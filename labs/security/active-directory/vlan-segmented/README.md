@@ -193,8 +193,7 @@ bridge-utils
 > On VirtualBox there's no template: `DC01` and the other Server VMs default to
 > `gusztavvargadr/windows-server-2022-standard`, which I have not tested with this lab,
 > `WIN11` needs a box you supply (`WIN11_BOX`), and the OPNsense router needs libvirt.
-> `juice-shop` uses `generic/ubuntu2204` on libvirt because `ubuntu/jammy64` has no
-> libvirt build.
+> `juice-shop` uses the same Ubuntu 24.04 box as the other Linux targets.
 
 This lab's [`Vagrantfile`](Vagrantfile) supports both KVM/libvirt and
 VirtualBox from the same file — select the provider with `--provider` (or
@@ -417,10 +416,10 @@ are no longer defined or deployed.
 
 | VM | IP | OS | Role |
 |---|---|---|---|
-| llm01 | 172.28.30.60 | Ubuntu 22.04 | LLM security testing platform |
-| linux01 | 172.28.30.72 | Ubuntu 22.04 | Internal Linux server |
+| llm01 | 172.28.30.60 | Ubuntu 24.04 | LLM security testing platform |
+| linux01 | 172.28.30.72 | Ubuntu 24.04 | Internal Linux server |
 | print01 | 172.28.30.73 | Windows Server 2022 | Print server / PrintNightmare scenarios |
-| cloud-pentest | 172.28.30.80 | Ubuntu 22.04 | LocalStack AWS security simulation |
+| cloud-pentest | 172.28.30.80 | Ubuntu 24.04 | LocalStack AWS security simulation |
 
 `print01` is intentionally located in the server VLAN to better represent an enterprise deployment.
 
@@ -430,7 +429,7 @@ are no longer defined or deployed.
 
 | VM | IP | OS | Role |
 |---|---|---|---|
-| juice-shop | 172.28.40.15 | Ubuntu 22.04 | OWASP vulnerable web application |
+| juice-shop | 172.28.40.15 | Ubuntu 24.04 | OWASP vulnerable web application |
 
 ---
 
