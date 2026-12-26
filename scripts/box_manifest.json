@@ -1,7 +1,7 @@
 {
   "_comment": "Every Vagrant box the labs download. tests/python/test_check_box_availability.py keeps this list in step with the Vagrantfiles; scripts/check_box_availability.py checks it against Vagrant Cloud. 'providers' must exist; 'optional_providers' and boxes marked 'optional' are best effort and only reported.",
   "boxes": [
-    {"name": "almalinux/10", "providers": ["virtualbox"], "used_by": "VirtualBox: devops-linux-lab alma-lab"},
+    {"name": "almalinux/10", "catalog": "https://vagrant.almalinux.org/almalinux/10", "providers": ["virtualbox"], "used_by": "VirtualBox: devops-linux-lab alma-lab"},
     {"name": "bento/ubuntu-24.04", "providers": ["virtualbox"], "used_by": "VirtualBox: devops-linux-lab and the active-directory labs"},
     {"name": "harmonnine/opnsense", "providers": ["virtualbox"], "optional": true, "used_by": "vlan-segmented opnsense"},
     {"name": "gusztavvargadr/windows-server-2022-standard", "providers": ["virtualbox"], "optional": true, "used_by": "active-directory and hardening labs on VirtualBox"},

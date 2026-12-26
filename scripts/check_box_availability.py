@@ -57,6 +57,14 @@ def fetch_box(name: str) -> dict:
     return json.loads(_open(API + name))
 
 
+def fetch_catalog(url: str) -> dict:
+    """A box catalog a project hosts itself, in Vagrant's metadata format."""
+    try:
+        return json.loads(_open(url))
+    except ValueError as exc:
+        raise OSError(f"{url}: not a box catalog ({exc})") from exc
+
+
 def head(url: str) -> None:
     _open(url, method="HEAD")
 
@@ -86,7 +94,7 @@ def providers_for(box: dict, version: str | None) -> set[str] | None:
 def check_box(entry: dict, fetch: Callable[[str], dict] = fetch_box) -> tuple[str, str]:
     name = entry["name"]
     try:
-        box = fetch(name)
+        box = fetch_catalog(entry["catalog"]) if "catalog" in entry else fetch(name)
     except NotFound:
         if entry.get("optional"):
             return OK, f"{name}: best-effort box no longer exists on Vagrant Cloud (not required)"

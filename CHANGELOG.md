@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed `cloud-pentest` setup: use Ubuntu's Compose package, install the AWS tools in a virtual
   environment, and pin LocalStack to 4.4.0, since `latest` needs an account.
 - Fixed the DevOps lab's root disk growth, which failed with `vda: does not exist`.
+- Ready for HashiCorp's box service closing on 2026-12-31: AlmaLinux boxes on VirtualBox come from
+  AlmaLinux's catalog, the guides use the `solo2121/` Ubuntu box, and `docs/guides/own-boxes.md`
+  says what VirtualBox users should save.
 
 ---
 

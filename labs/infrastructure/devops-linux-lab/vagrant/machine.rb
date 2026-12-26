@@ -16,6 +16,8 @@ def define_vm(config, name, cfg)
     vm.vm.box = cfg[:box]
     vm.vm.box_url = cfg[:box_url] if cfg[:box_url]
     set_own_box_url(vm)
+    # AlmaLinux hosts its boxes itself, so they don't depend on Vagrant Cloud.
+    vm.vm.box_server_url = "https://vagrant.almalinux.org" if cfg[:box].start_with?("almalinux/")
     vm.vm.hostname = name
 
     # Provider-specific network configuration

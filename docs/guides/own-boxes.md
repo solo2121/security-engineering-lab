@@ -37,6 +37,29 @@ KALI_BOX=kalilinux/rolling vagrant up kali
 If a VM already exists, it keeps its old box. Run `vagrant destroy <name>` first
 if you want it rebuilt, and remember that this erases the VM.
 
+## After December 31, 2026
+
+HashiCorp closes its box service that day.
+
+**On libvirt nothing changes.** Every lab uses a `solo2121/` box: the Linux ones come
+from GitHub and you build the Windows ones.
+
+**On VirtualBox**, a box you have already added keeps working.
+
+| Box | What to do |
+|---|---|
+| `almalinux/10` | Nothing. The lab gets it from AlmaLinux's own catalog |
+| Rocky Linux 10 | Nothing. It downloads from rockylinux.org |
+| `bento/ubuntu-24.04`, `kalilinux/rolling`, `harmonnine/opnsense` | Add them before the date. I haven't found a new home for them |
+| `gusztavvargadr/windows-server-2022-standard` | Add it before the date. Its author is moving to `VAGRANT_SERVER_URL=https://vagrant.gusztavvargadr.me`, which I haven't tried |
+
+```bash
+vagrant box add bento/ubuntu-24.04 --provider virtualbox
+vagrant box add kalilinux/rolling --box-version 2026.1.0 --provider virtualbox
+vagrant box add harmonnine/opnsense --provider virtualbox
+vagrant box add gusztavvargadr/windows-server-2022-standard --provider virtualbox
+```
+
 ## Using your own catalogs
 
 The labs read the box catalogs from `boxes/` in your copy of the repository.

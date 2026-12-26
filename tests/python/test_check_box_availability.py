@@ -269,3 +269,16 @@ def test_some_lookups_failing_only_warns(tmp_path, monkeypatch):
 
     monkeypatch.setattr(cba, "fetch_box", flaky)
     assert cba.main(["--manifest", str(manifest)]) == 0
+
+
+def test_a_box_with_its_own_catalog_is_not_looked_up_on_vagrant_cloud(monkeypatch):
+    seen = []
+    monkeypatch.setattr(cba, "fetch_catalog", lambda url: seen.append(url) or _box("virtualbox"))
+    entry = {"name": "a/b", "catalog": "https://example.org/a/b", "providers": ["virtualbox"]}
+
+    def cloud(name):
+        raise AssertionError("asked Vagrant Cloud")
+
+    status, _ = cba.check_box(entry, cloud)
+    assert status == cba.OK
+    assert seen == ["https://example.org/a/b"]
