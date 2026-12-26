@@ -15,7 +15,4 @@ galaxy_info:
     - name: EL
       versions:
         - all
-    - name: opensuse
-      versions:
-        - all
 dependencies: []

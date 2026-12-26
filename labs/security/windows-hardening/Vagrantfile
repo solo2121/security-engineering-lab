@@ -49,7 +49,7 @@
 # and some files run steps when they load (provider banner, profile
 # validation, input checks).
 # ------------------------------------------------------------
-require_relative '../../boxes'  # LAB_BOXES, set_own_box_url (load first)
+require_relative '../../boxes'  # own_box, set_own_box_url (load first)
 require_relative 'vagrant/provider'      # PROVIDER, LAB_GUI
 require_relative 'vagrant/domain'        # DOMAIN_NAME, DOMAIN_NETBIOS, LAB_SUBNET, LAB_NET
 require_relative 'vagrant/vm_settings'   # advanced controls, VM_IPS, VM_MEMORY, VM_CPUS

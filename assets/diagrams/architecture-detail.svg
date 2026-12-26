@@ -113,7 +113,7 @@
 <text x="828" y="432" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">Kubernetes platform engineering: GitOps,</text>
 <text x="828" y="451" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">registry, observability, runtime security</text>
 <text x="828" y="470" font-size="13" fill="#e6edf7" font-weight="400" text-anchor="start">and CI/CD on a k3s cluster.</text>
-<text x="828" y="512" font-size="10.5" fill="#9fb0c8" font-weight="700" text-anchor="start" letter-spacing="1.1">PLATFORM AND TOOLING · UP TO 12 VMS</text>
+<text x="828" y="512" font-size="10.5" fill="#9fb0c8" font-weight="700" text-anchor="start" letter-spacing="1.1">PLATFORM AND TOOLING · UP TO 11 VMS</text>
 <rect x="828" y="524" width="38.7" height="24" rx="6" fill="#ff5c8a" fill-opacity="0.13" stroke="#ff5c8a" stroke-opacity="0.45" stroke-width="1"/>
 <text x="837" y="540" font-size="12" fill="#e6edf7" font-weight="400" text-anchor="start">k3s</text>
 <rect x="874.7" y="524" width="59.4" height="24" rx="6" fill="#ff5c8a" fill-opacity="0.13" stroke="#ff5c8a" stroke-opacity="0.45" stroke-width="1"/>

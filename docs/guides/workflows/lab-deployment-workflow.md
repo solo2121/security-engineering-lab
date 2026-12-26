@@ -91,15 +91,15 @@ ping -c 1 8.8.8.8
 ### Phase 2: Box Preparation (10-30 minutes)
 
 ```bash
-# 1. Pre-download base box (can be very slow first time)
-vagrant box add bento/ubuntu-24.04 --provider libvirt
+# 1. Pre-download the base box (slow the first time), from the repository root
+vagrant box add boxes/ubuntu-2404.json
 
 # Monitor download (in another terminal)
-watch -n 2 'du -sh ~/.vagrant.d/boxes/bento-VAGRANTSLASH-ubuntu-24.04/*/libvirt/box.img'
+watch -n 2 'du -sh ~/.vagrant.d/boxes/solo2121-VAGRANTSLASH-ubuntu-2404/*/libvirt/box.img'
 
 # 2. Verify box is cached
 vagrant box list
-# Expected: bento/ubuntu-24.04 (libvirt, <version>)
+# Expected: solo2121/ubuntu-2404 (libvirt, <version>)
 
 # 3. Optional: Import into libvirt directly for speed
 sudo virsh vol-list --pool default

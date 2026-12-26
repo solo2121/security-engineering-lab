@@ -63,17 +63,12 @@ The design separates convenience networking (internet access and updates) from a
 
 ## OPNsense Firewall
 
-**Status:** Direction documented, not yet implemented.
+The lab's `opnsense` VM uses `solo2121/opnsense` on libvirt (on VirtualBox,
+`harmonnine/opnsense`). Its interfaces, DHCP ranges and firewall rules are set by
+[`provision/opnsense/init.sh`](../provision/opnsense/init.sh).
 
-The Vagrant configuration documents OPNsense (`harmonnine/opnsense-kvm`) as the intended Layer 3 device for this lab, to provide inter-VLAN routing, firewall rules between segments, and realistic pivot/relay/bypass scenarios once built.
-
-At this time:
-
-- There is no OPNsense VM defined in the lab.
-- No interfaces, DHCP, or firewall provisioning for OPNsense are in place.
-- All inter-VLAN routing is effectively disabled.
-
-This section will be updated with full configuration details once the OPNsense VM is added and provisioned.
+I haven't run the router from my own box in the lab yet. To use the box it used
+before, set `OPNSENSE_BOX=harmonnine/opnsense-kvm`.
 
 ---
 

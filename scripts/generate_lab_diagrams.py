@@ -117,7 +117,6 @@ DEVOPS_VMS = (
     ("ubuntu-lab", 20, 2048, 2),
     ("rocky-lab", 21, 2048, 2),
     ("alma-lab", 22, 2048, 2),
-    ("suse-lab", 23, 2048, 2),
     ("node1", 30, 1024, 1),
     ("node2", 31, 1024, 1),
     ("cicd-server", 50, 4096, 2),
@@ -298,11 +297,11 @@ def build_vlan() -> str:
 
 # --- DevOps diagram ---------------------------------------------------------
 DEVOPS_DESC = (
-    "Topology of the DevOps lab: twelve VMs on one lab network (NETWORK_BASE, 192.168.121.0/24 by default on "
+    "Topology of the DevOps lab: eleven VMs on one lab network (NETWORK_BASE, 192.168.121.0/24 by default on "
     "libvirt and 192.168.56.0/24 on VirtualBox). A k3s cluster of devops-1 (control plane with Harbor, Argo CD, "
     "Prometheus, Grafana, Loki, Falco, Kyverno, cert-manager and Ingress NGINX), worker-1 and worker-2. The Kind and "
     "K3d clusters on kind-lab and k3d-lab. A cicd-server VM with Gitea, Jenkins, SonarQube, Vault, OWASP ZAP, "
-    "Gitleaks and Trivy. Four Linux practice VMs (Ubuntu, Rocky, Alma and openSUSE) with three practice disks "
+    "Gitleaks and Trivy. Three Linux practice VMs (Ubuntu, Rocky and Alma) with three practice disks "
     "each, and two Ansible nodes."
 )
 
@@ -325,7 +324,7 @@ def build_devops() -> str:
     c = Canvas(width, height, "DevOps Linux Lab topology", DEVOPS_DESC)
     c.text(600, 36, "TOPOLOGY", 13, BLUE, 700, "middle", spacing="2.4")
     c.text(600, 78, "DevOps / DevSecOps Lab", 34, TEXT, 700, "middle")
-    c.text(600, 106, "12 VMs  ·  k3s, Kind, K3d, CI/CD, Linux practice and Ansible", 15, MUTED, 400, "middle")
+    c.text(600, 106, "11 VMs  ·  k3s, Kind, K3d, CI/CD, Linux practice and Ansible", 15, MUTED, 400, "middle")
 
     c.rect(40, 128, 1120, 34, PANEL, BLUE, 1.2, 17, stroke_opacity=0.7)
     c.text(
@@ -357,15 +356,14 @@ def build_devops() -> str:
 
     # Linux practice and Ansible
     y = 600
-    _panel(c, 40, y, 720, 160, "LINUX PRACTICE  ·  4 VMS", RED)
+    _panel(c, 40, y, 720, 160, "LINUX PRACTICE  ·  3 VMS", RED)
     practice = (
         ("ubuntu-lab", "Ubuntu 24.04"),
         ("rocky-lab", "Rocky Linux 10"),
         ("alma-lab", "AlmaLinux 10"),
-        ("suse-lab", "openSUSE Leap 15.6"),
     )
     for i, (name, os_name) in enumerate(practice):
-        _vm_card(c, 56 + i * 175, y + 40, 163, 104, name, (os_name, f"{PRACTICE_DISKS} practice disks"))
+        _vm_card(c, 56 + i * 233, y + 40, 221, 104, name, (os_name, f"{PRACTICE_DISKS} practice disks"))
     _panel(c, 780, y, 380, 160, "ANSIBLE  ·  2 VMS", "#a78bfa")
     for i, name in enumerate(("node1", "node2")):
         _vm_card(c, 796 + i * 180, y + 40, 168, 104, name, ("Ubuntu 24.04", "Ansible managed node"))

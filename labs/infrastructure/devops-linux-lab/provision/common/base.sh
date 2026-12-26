@@ -13,9 +13,5 @@ elif command -v dnf >/dev/null 2>&1; then
   # htop comes from EPEL on Enterprise Linux; do not fail the build without it.
   dnf install -y htop 2>/dev/null || echo "htop not available in the enabled repositories, skipping"
   systemctl enable --now sshd 2>/dev/null || true
-elif command -v zypper >/dev/null 2>&1; then
-  zypper install -y curl wget git jq vim tree tmux htop net-tools \
-    bash-completion python3 python3-pip netcat openssl
-  systemctl enable --now sshd 2>/dev/null || true
 fi
 touch /var/lib/.base_provisioned

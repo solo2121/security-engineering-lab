@@ -11,6 +11,4 @@ if command -v apt-get >/dev/null 2>&1; then
   apt-get install -y -qq bash-completion
 elif command -v dnf >/dev/null 2>&1; then
   dnf install -y bash-completion
-elif command -v zypper >/dev/null 2>&1; then
-  zypper --non-interactive install bash-completion
 fi

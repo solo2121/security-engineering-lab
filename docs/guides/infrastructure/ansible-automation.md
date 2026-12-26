@@ -11,7 +11,6 @@ A practical guide for using Ansible against the Linux nodes in the DevOps lab. I
 | ubuntu-lab | 192.168.121.20 | Ubuntu 24.04 | Linux practice node |
 | rocky-lab | 192.168.121.21 | Rocky Linux 10 | Linux practice node |
 | alma-lab | 192.168.121.22 | AlmaLinux 10 | Linux practice node |
-| suse-lab | 192.168.121.23 | openSUSE Leap 15.6 | Linux practice node |
 
 SSH keys are automatically distributed from `devops-1` to all nodes during provisioning.
 
@@ -66,7 +65,6 @@ ssh vagrant@192.168.121.31 "hostname"   # node2
 ssh vagrant@192.168.121.20 "hostname"   # ubuntu-lab
 ssh vagrant@192.168.121.21 "hostname"   # rocky-lab
 ssh vagrant@192.168.121.22 "hostname"   # alma-lab
-ssh vagrant@192.168.121.23 "hostname"   # suse-lab
 ```
 
 All should respond without a password prompt. If not:
@@ -101,13 +99,9 @@ ubuntu-lab ansible_host=192.168.121.20
 rocky-lab  ansible_host=192.168.121.21
 alma-lab   ansible_host=192.168.121.22
 
-[suse_nodes]
-suse-lab   ansible_host=192.168.121.23
-
 [linux_labs:children]
 ubuntu_nodes
 redhat_nodes
-suse_nodes
 
 [all_lab_nodes:children]
 managed_nodes
@@ -144,10 +138,6 @@ all:
               ansible_host: 192.168.121.21
             alma-lab:
               ansible_host: 192.168.121.22
-        suse_nodes:
-          hosts:
-            suse-lab:
-              ansible_host: 192.168.121.23
   vars:
     ansible_user: vagrant
     ansible_ssh_private_key_file: /home/vagrant/.ssh/id_rsa
@@ -176,7 +166,6 @@ node2 | SUCCESS => { "ping": "pong" }
 ubuntu-lab | SUCCESS => { "ping": "pong" }
 rocky-lab | SUCCESS => { "ping": "pong" }
 alma-lab | SUCCESS => { "ping": "pong" }
-suse-lab | SUCCESS => { "ping": "pong" }
 ```
 
 ***
@@ -270,9 +259,6 @@ ansible ubuntu_nodes -m apt -a "name=htop state=present update_cache=yes"
 
 # Install on RedHat nodes
 ansible redhat_nodes -m dnf -a "name=htop state=present"
-
-# Install on SUSE nodes
-ansible suse_nodes -m zypper -a "name=htop state=present"
 
 # Remove a package
 ansible ubuntu_nodes -m apt -a "name=telnet state=absent"
@@ -406,12 +392,6 @@ ansible-lab/
         name: "{{ common_packages_redhat }}"
         state: present
       when: ansible_os_family == "RedHat"
-
-    - name: Install packages on SUSE
-      community.general.zypper:
-        name: "{{ common_packages_redhat }}"
-        state: present
-      when: ansible_os_family == "Suse"
 ```
 
 ### Running Playbooks

@@ -64,7 +64,7 @@
 <text x="628" y="427" font-size="14" fill="#9fb0c8" font-weight="400" text-anchor="start">observability and runtime</text>
 <text x="628" y="448" font-size="14" fill="#9fb0c8" font-weight="400" text-anchor="start">security on a k3s cluster</text>
 <line x1="628" y1="482" x2="857" y2="482" stroke="#2a3a58" stroke-width="1.6"/>
-<text x="628" y="512" font-size="17" fill="#ff5c8a" font-weight="700" text-anchor="start">Up to 12 VMs</text>
+<text x="628" y="512" font-size="17" fill="#ff5c8a" font-weight="700" text-anchor="start">Up to 11 VMs</text>
 <text x="628" y="536" font-size="13.5" fill="#9fb0c8" font-weight="400" text-anchor="start">3 profiles: minimal, dev, full</text>
 <rect x="895" y="268" width="265" height="292" rx="14" fill="#111a2e" stroke="#3ddc97" stroke-opacity="0.85" stroke-width="1.6"/>
 <rect x="913" y="284" width="62" height="26" rx="6" fill="#3ddc97" stroke="#3ddc97" stroke-width="1"/>

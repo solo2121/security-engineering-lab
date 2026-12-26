@@ -128,7 +128,7 @@ For the full documentation index, see [`docs/README.md`](../README.md).
 
 | Area | Technologies and concepts |
 |---|---|
-| Linux administration | Ubuntu, Rocky Linux, AlmaLinux, openSUSE |
+| Linux administration | Ubuntu, Rocky Linux, AlmaLinux |
 | Virtualization | KVM, QEMU, libvirt, VirtualBox, Vagrant |
 | Infrastructure as Code | Vagrant, Ansible |
 | DevOps | Git, GitHub Actions, CI/CD workflows |

@@ -5,7 +5,7 @@
 # The Windows box is the one you build with tools/packer (see labs/boxes.rb).
 # Override it with WIN2022_BOX.
 WIN2022_BOX = ENV.fetch('WIN2022_BOX') do
-  PROVIDER == :virtualbox ? 'gusztavvargadr/windows-server-2022-standard' : own_windows_box('windows-server-2022')
+  own_box('windows-server-2022', 'gusztavvargadr/windows-server-2022-standard')
 end
 
 DEFAULT_CONFIG = {

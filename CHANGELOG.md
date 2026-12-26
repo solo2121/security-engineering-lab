@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Boxes and platforms
+
+- On libvirt the labs now use the `solo2121/` boxes by default; `LAB_BOXES` is gone.
+- Removed openSUSE (`suse-lab`). The DevOps lab has 11 VMs.
+- `build.sh` adds boxes as `solo2121/<name>`; `use-local-boxes.sh` is gone.
+- On Kali the AD labs install `kali-linux-headless`, and the DevOps cluster VMs grow their disk to 64 GB.
+
 ### Breaking
 
 - **Windows 11 replaces Windows 10.** The workstation in the Active Directory and segmented labs

@@ -41,7 +41,6 @@
 | ubuntu-lab | .20 | Ubuntu 24.04 practice node | 2048 MB | 2 |
 | rocky-lab | .21 | Rocky Linux 10 practice node | 2048 MB | 2 |
 | alma-lab | .22 | AlmaLinux 10 practice node | 2048 MB | 2 |
-| suse-lab | .23 | openSUSE Leap 15.6 practice node | 2048 MB | 2 |
 | node1 | .30 | Ansible managed node | 1024 MB | 1 |
 | node2 | .31 | Ansible managed node | 1024 MB | 1 |
 | cicd-server | .50 | Gitea + Jenkins + SonarQube + Vault + ZAP | 4096 MB | 2 |
@@ -1114,13 +1113,12 @@ k3d registry delete lab-registry
 
 ## 12. Linux Practice Nodes
 
-Four Linux VMs are provided for operating system practice across different distributions. They boot as clean systems, so install any tool an exercise needs. `LINUX_LAB_EXTRAS=true` adds the DevOps lab setup (see the lab README).
+Three Linux VMs are provided for operating system practice across different distributions. They boot as clean systems, so install any tool an exercise needs. `LINUX_LAB_EXTRAS=true` adds the DevOps lab setup (see the lab README).
 
 ```bash
 vagrant ssh ubuntu-lab
 vagrant ssh rocky-lab
 vagrant ssh alma-lab
-vagrant ssh suse-lab
 ```
 
 ### LVM Practice

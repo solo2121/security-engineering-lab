@@ -211,8 +211,8 @@ issues specific to the hardening baseline itself (a control not applying,
 `phase4-hardening-baseline` erroring), check `C:\HARDENING-BASELINE.log`
 inside the VM first — it logs each control as it's applied.
 
-## Using my own boxes
+## Boxes
 
-To run this lab on boxes built from this repository (libvirt only), put
-`LAB_BOXES=solo2121` in front of your Vagrant command. See
-[using my own boxes](../../../docs/guides/own-boxes.md).
+On libvirt the lab uses `solo2121/` boxes. Linux boxes download on their own;
+Windows boxes are the ones you [build yourself](../../../docs/guides/windows-boxes.md).
+See [using my own boxes](../../../docs/guides/own-boxes.md).

@@ -28,7 +28,7 @@
             echo "Detected architecture: ${ARCH}"
 
             curl -fsSL "https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_linux_${ARCH}.zip" -o terraform.zip
-            apt-get install -y unzip 2>/dev/null || dnf install -y unzip 2>/dev/null || zypper install -y unzip 2>/dev/null || true
+            apt-get install -y unzip 2>/dev/null || dnf install -y unzip 2>/dev/null || true
             unzip -q terraform.zip
             mv terraform /usr/local/bin/
             chmod +x /usr/local/bin/terraform
@@ -67,7 +67,7 @@
             echo "Detected architecture: ${ARCH}"
 
             curl -fsSL "https://github.com/opentofu/opentofu/releases/download/v${OPENTOFU_VERSION}/tofu_${OPENTOFU_VERSION}_linux_${ARCH}.zip" -o tofu.zip
-            apt-get install -y unzip 2>/dev/null || dnf install -y unzip 2>/dev/null || zypper install -y unzip 2>/dev/null || true
+            apt-get install -y unzip 2>/dev/null || dnf install -y unzip 2>/dev/null || true
             unzip -q tofu.zip
             mv tofu /usr/local/bin/
             chmod +x /usr/local/bin/tofu

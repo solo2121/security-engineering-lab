@@ -7,10 +7,6 @@
   ansible.builtin.include_tasks: redhat.yml
   when: ansible_facts['os_family'] == "RedHat"
 
-- name: Install base packages (Suse family)
-  ansible.builtin.include_tasks: suse.yml
-  when: ansible_facts['os_family'] == "Suse"
-
 - name: Determine platform SSH service name
   ansible.builtin.set_fact:
     common_ssh_service_name: "{{ 'ssh' if ansible_facts['os_family'] == 'Debian' else 'sshd' }}"

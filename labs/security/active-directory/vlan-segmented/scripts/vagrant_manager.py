@@ -496,6 +496,13 @@ def run_vagrant(
     )
 
 
+def default_attacker_box() -> tuple[str, str]:
+    """The kali box and version the Vagrantfile uses when KALI_BOX is unset."""
+    if SELECTED_PROVIDER == "virtualbox":
+        return "kalilinux/rolling", "2026.1.0"
+    return "solo2121/kali-rolling", "latest"
+
+
 def switch_attacker_box() -> None:
     """
     Interactively change the KALI_BOX / KALI_BOX_VERSION override used
@@ -503,8 +510,9 @@ def switch_attacker_box() -> None:
     (see build_vagrant_environment()). Does not touch an already-running
     VM -- that needs a destroy + up to pick up the new box.
     """
-    current_box = os.environ.get("KALI_BOX", "kalilinux/rolling")
-    current_version = os.environ.get("KALI_BOX_VERSION", "2026.1.0")
+    default_box, default_version = default_attacker_box()
+    current_box = os.environ.get("KALI_BOX", default_box)
+    current_version = os.environ.get("KALI_BOX_VERSION", default_version)
     console.print(
         Panel.fit(
             "[bold]Attacker box (kali VM)[/bold]\n" f"Current: [cyan]{current_box}[/cyan] @ {current_version}",
@@ -525,7 +533,7 @@ def switch_attacker_box() -> None:
         if box is None:
             os.environ.pop("KALI_BOX", None)
             os.environ.pop("KALI_BOX_VERSION", None)
-            console.print("[green]Attacker box reset to the Kali default " "(kalilinux/rolling).[/green]")
+            console.print(f"[green]Attacker box reset to the Kali default ({default_box}).[/green]")
         else:
             os.environ["KALI_BOX"] = box
             os.environ["KALI_BOX_VERSION"] = version

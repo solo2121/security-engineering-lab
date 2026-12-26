@@ -20,6 +20,9 @@
 ## Dependencies and validation
 
 - The labs don't download Windows boxes on libvirt: you build them with `tools/packer` first (see [Windows boxes](guides/windows-boxes.md)). There is no Windows template for VirtualBox. There, Server 2022 VMs default to `gusztavvargadr/windows-server-2022-standard`, which I have not tested with these labs, and Windows 11 needs a box you supply (`WIN11_BOX`). The VLAN lab's OPNsense router needs libvirt. The weekly box check reports the VirtualBox builds as best effort.
+- My `solo2121/` boxes are built for libvirt only. `linux01`, `llm01`, `cloud-pentest` and `juice-shop` still use `generic/ubuntu2204` (`ubuntu/jammy64` for `juice-shop` on VirtualBox).
+- `solo2121/kali-rolling` has no desktop, and the lab downloads its tools on the first boot.
+- `solo2121/opnsense` and the Windows 11 template have not been run in the labs yet.
 - Third-party Vagrant boxes may change independently. A weekly job (`box-availability.yml`) checks that every box the labs use is still published and opens an issue if one disappears; it cannot tell you whether a box still provisions correctly.
-- Rocky Linux 10 and AlmaLinux 10 (the `rocky-lab` and `alma-lab` guests in the DevOps lab) need a CPU with x86-64-v3 support. On older hosts use `ALMA_BOX=almalinux/10-x86_64_v2` for AlmaLinux; Rocky publishes no v2 image.
+- Rocky Linux 10 and AlmaLinux 10 (the `rocky-lab` and `alma-lab` guests in the DevOps lab) need a CPU with x86-64-v3 support. On older hosts use `ALMA_BOX=almalinux/10-x86_64_v2` for AlmaLinux; Rocky publishes no v2 image. The `solo2121/` boxes for both need x86-64-v3 too.
 - CI validates repository quality and selected provider workflows but does not fully deploy every environment on every push. The one exception is the LLM lab container, which CI builds, boots with the compose hardening and smoke-tests on every push. No VM is booted in CI.

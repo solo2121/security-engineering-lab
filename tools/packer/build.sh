@@ -38,6 +38,7 @@ smoke_test() {
   cat > "$dir/Vagrantfile" <<VF
 Vagrant.configure("2") do |config|
   config.vm.box = "$name"
+  config.vm.box_version = "0" # the box just built, not a downloaded release
 end
 VF
   if [[ $name == *opnsense* ]]; then
@@ -60,6 +61,11 @@ VF
     (cd "$dir" && vagrant destroy -f)
     rm -rf "$dir"
     echo "PASSED: $name"
+    # Vagrant prefers the highest version, so a downloaded release would win.
+    if grep "^$name " <<<"$(vagrant box list)" | grep -v ", 0[,)]" >/dev/null; then
+      echo "Note: you also have a downloaded release of $name, which the labs will use."
+      echo "To use your build: vagrant box remove $name --box-version <release version>"
+    fi
   else
     echo "FAILED: $name. The test VM is left in $dir for you to inspect." >&2
     return 1
@@ -100,8 +106,8 @@ build_one() {
       return 1
     fi
   fi
-  vagrant box add --force --name "local/$b" "$file" || return 1
-  smoke_test "local/$b"
+  vagrant box add --force --name "solo2121/$b" "$file" || return 1
+  smoke_test "solo2121/$b"
 }
 
 if [ "$box" = all ]; then

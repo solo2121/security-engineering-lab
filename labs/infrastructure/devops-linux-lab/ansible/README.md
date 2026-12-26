@@ -22,7 +22,7 @@ ansible/
 │   └── k8s_master.yml
 └── roles/
     ├── common/            # Base packages, SSH service, timezone, /etc/hosts
-    ├── docker/            # Docker Engine install (Debian/RedHat/SUSE families)
+    ├── docker/            # Docker Engine install (Debian/RedHat families)
     ├── ssh_keys/          # Distributes shared authorized_keys to lab nodes
     └── devops_tools/      # kubectl / Helm / kind / k3d CLI installation
 ```
@@ -52,7 +52,7 @@ limit the run to other groups.
 
 ## Shell steps these roles can stand in for
 
-* The duplicated "install curl/wget/git/jq/..." apt/dnf/zypper blocks for
+* The duplicated "install curl/wget/git/jq/..." apt/dnf blocks for
   every VM → `common` role.
 * The Docker install steps that were repeated per role (`kind`, worker,
   lab nodes) → `docker` role.

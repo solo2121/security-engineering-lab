@@ -7,10 +7,6 @@
   ansible.builtin.include_tasks: redhat.yml
   when: ansible_facts['os_family'] == "RedHat"
 
-- name: Install Docker Engine (Suse family)
-  ansible.builtin.include_tasks: suse.yml
-  when: ansible_facts['os_family'] == "Suse"
-
 - name: Ensure the Docker configuration directory exists
   ansible.builtin.file:
     path: /etc/docker

@@ -48,7 +48,7 @@
 # LAB CODE (vagrant/) - loaded in this order; the order matters
 # because each file may use constants defined by the ones before it.
 # ------------------------------------------------------------
-require_relative '../../../boxes'  # LAB_BOXES, set_own_box_url (load first)
+require_relative '../../../boxes'  # own_box, set_own_box_url (load first)
 require_relative '../base/vagrant/provider_detect'  # PROVIDER, LAB_GUI (same code as the base lab)
 require_relative 'vagrant/domain'           # DOMAIN_NAME, DC_IP, build_domain_dn
 require_relative 'vagrant/provision'        # provision/ loader and escaping helpers

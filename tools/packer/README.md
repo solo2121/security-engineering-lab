@@ -20,7 +20,7 @@ cd tools/packer
 ./build.sh ubuntu-2404
 ```
 
-The script builds the box, adds it to Vagrant as `local/ubuntu-2404`, starts it,
+The script builds the box, adds it to Vagrant as `solo2121/ubuntu-2404`, starts it,
 reboots it and logs in. If all of that works you'll see `PASSED`.
 
 Other names: `rocky-10`, `almalinux-10`, `kali-rolling`. `./build.sh all` builds
@@ -58,21 +58,15 @@ Packaging a Windows box needs a lot of temporary space. The script uses
 
 ## Using your builds in the lab
 
-The labs use your Windows boxes on their own, as soon as `build.sh` has added
-them. See [Windows boxes](../../docs/guides/windows-boxes.md).
-
-For the Linux boxes you built:
+`build.sh` adds each box under the name the labs look for, so there is nothing
+to set. If you also downloaded a release of the same box, Vagrant picks the
+release because its version is higher. Remove it to use your build:
 
 ```bash
-source tools/packer/use-local-boxes.sh
-vagrant up <machine>
+vagrant box remove solo2121/rocky-10 --box-version 1.0.0
 ```
 
-Run the `source` line with the right path for where you are. It points the lab at
-the boxes you've built and leaves the rest alone.
-
-To download my published boxes instead, see
-[using my own boxes](../../docs/guides/own-boxes.md).
+See [using my own boxes](../../docs/guides/own-boxes.md).
 
 ## Please note
 

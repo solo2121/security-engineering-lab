@@ -15,8 +15,8 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def _linux_boxes() -> set[str]:
     text = (ROOT / "labs" / "boxes.rb").read_text(encoding="utf-8")
-    block = re.search(r"OWN_LINUX_BOXES = \{(.*?)\}", text, re.S).group(1)
-    return set(re.findall(r"=> '([\w.-]+)'", block))
+    block = re.search(r"OWN_LINUX_BOXES = %w\[(.*?)\]", text, re.S).group(1)
+    return set(block.split())
 
 
 def test_every_linux_box_has_a_catalog_and_template():
@@ -64,34 +64,53 @@ def _add(tmp_path, owner, provider):
     (box / "metadata.json").write_text("{}")
 
 
+_URL = (
+    "B = Struct.new(:box, :box_url); v = Struct.new(:vm).new(B.new(ARGV[1])); " "set_own_box_url(v); print v.vm.box_url"
+)
+
+
+def _url(tmp_path, box):
+    return subprocess.run(
+        ["ruby", "-e", f"load ARGV[0]; {_URL}", str(ROOT / "labs" / "boxes.rb"), box],
+        env={"PATH": os.environ["PATH"], "VAGRANT_HOME": str(tmp_path)},
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+
+
 @pytest.mark.skipif(shutil.which("ruby") is None, reason="needs ruby")
 @pytest.mark.parametrize(
-    ("added", "expected"),
-    [
-        ([], "local/windows-11"),
-        ([("local", "libvirt")], "local/windows-11"),
-        ([("solo2121", "libvirt")], "solo2121/windows-11"),
-        ([("solo2121", "virtualbox")], "local/windows-11"),
-        ([("solo2121", "libvirt"), ("local", "libvirt")], "local/windows-11"),
-    ],
+    ("provider", "expected"),
+    [("libvirt", "solo2121/rocky-10"), ("virtualbox", "other/box")],
 )
-def test_windows_box_is_the_one_you_built(tmp_path, added, expected):
-    for owner, provider in added:
-        _add(tmp_path, owner, provider)
-    assert _ruby(tmp_path, 'print own_windows_box("windows-11")') == expected
+def test_own_boxes_are_the_libvirt_default(tmp_path, provider, expected):
+    code = f'PROVIDER = :{provider}; print own_box("rocky-10", "other/box")'
+    assert _ruby(tmp_path, code) == expected
+
+
+@pytest.mark.skipif(shutil.which("ruby") is None, reason="needs ruby")
+def test_linux_boxes_come_from_the_catalogs(tmp_path):
+    assert _url(tmp_path, "solo2121/rocky-10").endswith("/boxes/rocky-10.json")
+    assert _url(tmp_path, "bento/ubuntu-24.04") == ""
 
 
 @pytest.mark.skipif(shutil.which("ruby") is None, reason="needs ruby")
 def test_missing_windows_box_points_to_tools_packer(tmp_path):
-    code = (
-        'B = Struct.new(:box, :box_url); v = Struct.new(:vm).new(B.new("local/windows-11")); '
-        "set_own_box_url(v); print v.vm.box_url"
-    )
-    assert _ruby(tmp_path, code).endswith("/tools/packer/windows-11/output/windows-11-libvirt.box")
-    _add(tmp_path, "local", "libvirt")
-    assert _ruby(tmp_path, code) == ""
+    built = "/tools/packer/windows-11/output/windows-11-libvirt.box"
+    assert _url(tmp_path, "solo2121/windows-11").endswith(built)
+    _add(tmp_path, "solo2121", "virtualbox")
+    assert _url(tmp_path, "solo2121/windows-11").endswith(built)
+    _add(tmp_path, "solo2121", "libvirt")
+    assert _url(tmp_path, "solo2121/windows-11") == ""
 
 
 def test_labs_need_no_third_party_windows_box():
     for path in (ROOT / "labs").rglob("*.rb"):
         assert "peru/windows" not in path.read_text(encoding="utf-8"), path
+
+
+def test_build_script_uses_the_solo2121_names():
+    text = (ROOT / "tools" / "packer" / "build.sh").read_text(encoding="utf-8")
+    assert '--name "solo2121/$b"' in text
+    assert "local/$" not in text

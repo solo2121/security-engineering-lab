@@ -103,7 +103,6 @@ VM_GROUPS = {
         "ubuntu-lab",
         "rocky-lab",
         "alma-lab",
-        "suse-lab",
     ),
     "MODERN LABS": ("kind-lab", "k3d-lab"),
     "CI/CD SERVER": ("cicd-server",),

@@ -654,7 +654,7 @@ Detection: Monitor for abnormal parent-child process relationships via Sysmon Ev
 ### Authentication
 
 - Deploy LAPS (Local Administrator Password Solution)
-- Enable Credential Guard on Windows 10/11
+- Enable Credential Guard on Windows 11
 - Require Kerberos AES encryption (disable RC4)
 - Enable Protected Users security group
 - Implement multi-factor authentication for privileged accounts

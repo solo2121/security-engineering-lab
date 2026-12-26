@@ -1,6 +1,6 @@
-# Boxes built from tools/packer. Opt in with LAB_BOXES=solo2121 (libvirt only):
-#   LAB_BOXES=solo2121 vagrant up kali
-# Without it, every lab keeps its default boxes. See docs/guides/own-boxes.md.
+# The lab's own boxes, all named solo2121/<name>. See docs/guides/own-boxes.md.
+#
+# Linux boxes are public: Vagrant downloads them on the first "vagrant up".
 # The catalogs are read from your copy of the repository. Vagrant only treats a
 # web address as a catalog when the server calls it JSON, and
 # raw.githubusercontent.com serves plain text. "git pull" gets new versions.
@@ -8,19 +8,16 @@ OWN_BOX_CATALOG = ENV.fetch('LAB_BOX_CATALOG') do
   "file://#{File.expand_path('../boxes', __dir__).gsub('%', '%25').gsub(' ', '%20')}"
 end
 
-# Linux boxes are public: Vagrant downloads them on the first "vagrant up".
-OWN_LINUX_BOXES = {
-  'UBUNTU2404_BOX' => 'ubuntu-2404',
-  'ROCKY_BOX' => 'rocky-10',
-  'ALMA_BOX' => 'almalinux-10',
-  'KALI_BOX' => 'kali-rolling',
-  'OPNSENSE_BOX' => 'opnsense'
-}.freeze
+OWN_LINUX_BOXES = %w[ubuntu-2404 rocky-10 almalinux-10 kali-rolling opnsense].freeze
 
 # Windows boxes are never published: everyone builds their own with
-# tools/packer. build.sh adds them as local/<name>; solo2121/<name> works too.
-# See docs/guides/windows-boxes.md.
+# tools/packer. See docs/guides/windows-boxes.md.
 OWN_WINDOWS_BOXES = %w[windows-server-2022 windows-11].freeze
+
+# Our boxes are built for libvirt only, so VirtualBox gets a public box.
+def own_box(name, virtualbox_box)
+  PROVIDER == :virtualbox ? virtualbox_box : "solo2121/#{name}"
+end
 
 def libvirt_box_added?(box)
   home = ENV.fetch('VAGRANT_HOME', File.join(Dir.home, '.vagrant.d'))
@@ -28,25 +25,16 @@ def libvirt_box_added?(box)
   Dir.glob('**/libvirt/metadata.json', base: File.join(home, 'boxes', box.sub('/', '-VAGRANTSLASH-'))).any?
 end
 
-# The name of your Windows box. If none is added yet, the local/ name.
-def own_windows_box(name)
-  ["local/#{name}", "solo2121/#{name}"].find { |box| libvirt_box_added?(box) } || "local/#{name}"
-end
-
-if ENV['LAB_BOXES'] == 'solo2121'
-  OWN_LINUX_BOXES.each { |var, name| ENV[var] ||= "solo2121/#{name}" }
-  # The default Kali version pin does not exist for our own box.
-  ENV['KALI_BOX_VERSION'] ||= '>= 0' if ENV['KALI_BOX'] == 'solo2121/kali-rolling'
-end
-
 # Tell Vagrant where to find one of our boxes. Linux boxes come from the
 # catalogs. A Windows box that isn't added yet is taken from the place build.sh
 # leaves it, so if you haven't built it, the error names tools/packer.
 def set_own_box_url(vm)
   owner, name = vm.vm.box.to_s.split('/', 2)
-  if owner == 'solo2121' && OWN_LINUX_BOXES.value?(name)
+  return unless owner == 'solo2121'
+
+  if OWN_LINUX_BOXES.include?(name)
     vm.vm.box_url = "#{OWN_BOX_CATALOG}/#{name}.json"
-  elsif owner == 'local' && OWN_WINDOWS_BOXES.include?(name) && !libvirt_box_added?(vm.vm.box)
+  elsif OWN_WINDOWS_BOXES.include?(name) && !libvirt_box_added?(vm.vm.box)
     built = File.expand_path("../tools/packer/#{name}/output/#{name}-libvirt.box", __dir__)
     vm.vm.box_url = "file://#{built.gsub('%', '%25').gsub(' ', '%20')}"
   end

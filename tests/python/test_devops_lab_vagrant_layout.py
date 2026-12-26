@@ -67,9 +67,8 @@ def test_enterprise_linux_boxes_are_overridable_and_default_to_release_10():
     settings = (LAB / "vagrant" / "settings.rb").read_text(encoding="utf-8")
     cluster = (LAB / "vagrant" / "cluster.rb").read_text(encoding="utf-8")
     machine = (LAB / "vagrant" / "machine.rb").read_text(encoding="utf-8")
-    assert "ROCKY_BOX = ENV['ROCKY_BOX'] || 'rocky10'" in settings
-    assert "ALMA_BOX = ENV['ALMA_BOX'] || 'almalinux/10'" in settings
-    assert "Rocky-10-Vagrant-Libvirt.latest" in settings
+    assert "ROCKY_BOX = ENV['ROCKY_BOX'] || own_box('rocky-10', 'rocky10')" in settings
+    assert "ALMA_BOX = ENV['ALMA_BOX'] || own_box('almalinux-10', 'almalinux/10')" in settings
     assert "Rocky-10-Vagrant-Vbox.latest" in settings
     assert '"rocky-lab" => { box: ROCKY_BOX, box_url: ROCKY_BOX_URL' in cluster
     assert '"alma-lab" => { box: ALMA_BOX' in cluster
@@ -96,7 +95,7 @@ def test_linux_practice_vms_boot_clean_unless_extras_are_requested():
     lab = (LAB / "vagrant" / "roles" / "lab.rb").read_text(encoding="utf-8")
     assert "common/bash-completion.sh" in lab
     base = (LAB / "provision" / "common" / "base.sh").read_text(encoding="utf-8")
-    assert base.count("bash-completion") == 3, "apt, dnf and zypper installs"
+    assert base.count("bash-completion") == 2, "apt and dnf installs"
 
 
 def test_docker_roles_install_docker_when_the_box_has_none():

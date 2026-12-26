@@ -188,7 +188,7 @@ def test_devops_vms_match_cluster_rb():
         name: (int(master.group(1)) if is_master else int(octet), int(memory), int(cpus))
         for name, is_master, octet, memory, cpus in re.findall(pattern, text)
     }
-    assert len(ruby) == 12, "expected 12 VMs; the parse is broken"
+    assert len(ruby) == 11, "expected 11 VMs; the parse is broken"
     assert {name: (octet, memory, cpus) for name, octet, memory, cpus in gen.DEVOPS_VMS} == ruby
 
 
@@ -218,6 +218,6 @@ def test_practice_and_ansible_roles_match_the_drawn_vms():
     drawn = {name for name, *_ in gen.DEVOPS_VMS}
     assert drawn == set(roles)
     svg = gen.DEVOPS_SVG.read_text(encoding="utf-8")
-    for label, role, count in (("LINUX PRACTICE", "lab", 4), ("ANSIBLE", "ansible", 2), ("K3S CLUSTER", "master", 1)):
+    for label, role, count in (("LINUX PRACTICE", "lab", 3), ("ANSIBLE", "ansible", 2), ("K3S CLUSTER", "master", 1)):
         assert f"{label}" in svg
         assert sum(1 for r in roles.values() if r == role) == count

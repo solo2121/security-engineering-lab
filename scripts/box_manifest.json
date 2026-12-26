@@ -1,23 +1,20 @@
 {
   "_comment": "Every Vagrant box the labs download. tests/python/test_check_box_availability.py keeps this list in step with the Vagrantfiles; scripts/check_box_availability.py checks it against Vagrant Cloud. 'providers' must exist; 'optional_providers' and boxes marked 'optional' are best effort and only reported.",
   "boxes": [
-    {"name": "almalinux/10", "providers": ["libvirt", "virtualbox"], "used_by": "devops-linux-lab alma-lab"},
-    {"name": "bento/opensuse-leap-15.6", "providers": ["libvirt", "virtualbox"], "used_by": "devops-linux-lab suse-lab"},
-    {"name": "bento/ubuntu-24.04", "providers": ["libvirt", "virtualbox"], "used_by": "devops-linux-lab"},
+    {"name": "almalinux/10", "providers": ["virtualbox"], "used_by": "VirtualBox: devops-linux-lab alma-lab"},
+    {"name": "bento/ubuntu-24.04", "providers": ["virtualbox"], "used_by": "VirtualBox: devops-linux-lab"},
     {"name": "generic/ubuntu2204", "providers": ["libvirt", "virtualbox"], "used_by": "active-directory labs"},
     {"name": "harmonnine/opnsense", "providers": ["virtualbox"], "optional": true, "used_by": "vlan-segmented opnsense"},
     {"name": "gusztavvargadr/windows-server-2022-standard", "providers": ["virtualbox"], "optional": true, "used_by": "active-directory and hardening labs on VirtualBox"},
-    {"name": "harmonnine/opnsense-kvm", "providers": ["libvirt"], "used_by": "vlan-segmented opnsense"},
-    {"name": "kalilinux/rolling", "version": "2026.1.0", "providers": ["libvirt", "virtualbox"], "used_by": "attacker VM"},
+    {"name": "kalilinux/rolling", "version": "2026.1.0", "providers": ["virtualbox"], "used_by": "VirtualBox: attacker VM"},
     {"name": "ubuntu/jammy64", "version": "20241002.0.0", "providers": ["virtualbox"], "optional_providers": ["libvirt"], "used_by": "juice-shop"}
   ],
   "urls": [
-    {"name": "Rocky Linux 10 (libvirt)", "url": "https://dl.rockylinux.org/pub/rocky/10/images/x86_64/Rocky-10-Vagrant-Libvirt.latest.x86_64.vagrant.libvirt.box", "used_by": "devops-linux-lab rocky-lab"},
     {"name": "Rocky Linux 10 (VirtualBox)", "url": "https://dl.rockylinux.org/pub/rocky/10/images/x86_64/Rocky-10-Vagrant-Vbox.latest.x86_64.vagrant.virtualbox.box", "used_by": "devops-linux-lab rocky-lab"},
-    {"name": "solo2121/ubuntu-2404 (libvirt)", "url": "https://github.com/solo2121/security-engineering-lab/releases/download/boxes-v1.0.0/ubuntu-2404-libvirt.box", "used_by": "LAB_BOXES=solo2121"},
-    {"name": "solo2121/rocky-10 (libvirt)", "url": "https://github.com/solo2121/security-engineering-lab/releases/download/boxes-v1.0.0/rocky-10-libvirt.box", "used_by": "LAB_BOXES=solo2121"},
-    {"name": "solo2121/almalinux-10 (libvirt)", "url": "https://github.com/solo2121/security-engineering-lab/releases/download/boxes-v1.0.0/almalinux-10-libvirt.box", "used_by": "LAB_BOXES=solo2121"},
-    {"name": "solo2121/kali-rolling (libvirt)", "url": "https://github.com/solo2121/security-engineering-lab/releases/download/boxes-v1.0.0/kali-rolling-libvirt.box", "used_by": "LAB_BOXES=solo2121"},
-    {"name": "solo2121/opnsense (libvirt)", "url": "https://github.com/solo2121/security-engineering-lab/releases/download/boxes-v1.0.0/opnsense-libvirt.box", "used_by": "LAB_BOXES=solo2121"}
+    {"name": "solo2121/ubuntu-2404 (libvirt)", "url": "https://github.com/solo2121/security-engineering-lab/releases/download/boxes-v1.0.0/ubuntu-2404-libvirt.box", "used_by": "labs on libvirt"},
+    {"name": "solo2121/rocky-10 (libvirt)", "url": "https://github.com/solo2121/security-engineering-lab/releases/download/boxes-v1.0.0/rocky-10-libvirt.box", "used_by": "labs on libvirt"},
+    {"name": "solo2121/almalinux-10 (libvirt)", "url": "https://github.com/solo2121/security-engineering-lab/releases/download/boxes-v1.0.0/almalinux-10-libvirt.box", "used_by": "labs on libvirt"},
+    {"name": "solo2121/kali-rolling (libvirt)", "url": "https://github.com/solo2121/security-engineering-lab/releases/download/boxes-v1.0.0/kali-rolling-libvirt.box", "used_by": "labs on libvirt"},
+    {"name": "solo2121/opnsense (libvirt)", "url": "https://github.com/solo2121/security-engineering-lab/releases/download/boxes-v1.0.0/opnsense-libvirt.box", "used_by": "labs on libvirt"}
   ]
 }

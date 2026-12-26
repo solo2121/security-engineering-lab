@@ -151,13 +151,13 @@ LABS: tuple[Lab, ...] = (
             "registry, observability, runtime security",
             "and CI/CD on a k3s cluster.",
         ),
-        vm_count=12,
-        vm_label="Up to 12 VMs",
+        vm_count=11,
+        vm_label="Up to 11 VMs",
         profile_note="3 profiles: minimal, dev, full",
         status=None,
         sections=(
             (
-                "PLATFORM AND TOOLING · UP TO 12 VMS",
+                "PLATFORM AND TOOLING · UP TO 11 VMS",
                 (
                     "k3s",
                     "Harbor",

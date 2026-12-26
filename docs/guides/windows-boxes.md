@@ -28,7 +28,7 @@ ISO=~/iso/server2022.iso VIRTIO=~/iso/virtio-win.iso ./build.sh windows-server-2
 ISO=~/iso/windows11.iso VIRTIO=~/iso/virtio-win.iso ./build.sh windows-11
 ```
 
-`build.sh` adds each box to Vagrant as `local/<name>`. Check with:
+`build.sh` adds each box to Vagrant as `solo2121/<name>`. Check with:
 
 ```bash
 vagrant box list | grep windows
@@ -48,7 +48,7 @@ controller takes the whole domain with it, so destroy the Windows VMs together.
 
 ## Windows 11 in the lab
 
-The workstation used to be Windows 10. It is now `win11`, with the same IP
+The workstation is `win11`, with the IP
 address (`172.28.128.30`, or `172.28.20.30` in the segmented lab) and 4 GB of RAM.
 
 - Windows 11 asks for SMB signing by default, so SMB relay against it can fail.

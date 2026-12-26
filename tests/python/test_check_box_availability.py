@@ -165,7 +165,7 @@ def test_every_box_literal_in_the_labs_is_in_the_manifest():
     text = _lab_ruby_text()
     names = {e["name"] for e in json.loads(MANIFEST.read_text())["boxes"]}
     pattern = re.compile(
-        r"""(?:\bbox\s*[:=]\s*|BOX\s*=\s*ENV\[[^\]]+\]\s*\|\|\s*|ENV\.fetch\('[A-Z_]*BOX',\s*)["']([a-z0-9_.-]+/[a-z0-9_.-]+)["']"""
+        r"""(?:\bbox\s*[:=]\s*|BOX\s*=\s*ENV\[[^\]]+\]\s*\|\|\s*|ENV\.fetch\('[A-Z_]*BOX',\s*|own_box\('[a-z0-9-]+',\s*)["']([a-z0-9_.-]+/[a-z0-9_.-]+)["']"""
     )
     found = set(pattern.findall(text))
     assert found, "box pattern matched nothing; the test is broken"

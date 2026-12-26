@@ -509,7 +509,7 @@ vagrant box list
 ls ~/.vagrant.d/boxes/
 
 # Export a box for sharing or backup
-vagrant box repackage bento/ubuntu-24.04 libvirt 0.1.0
+vagrant box repackage solo2121/ubuntu-2404 libvirt 1.0.0
 ```
 
 ### VM-Level Snapshots (libvirt)

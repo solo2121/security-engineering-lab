@@ -61,7 +61,7 @@ Vagrant.require_version ">= 2.4.0"
 # LAB CODE (vagrant/) - loaded in this order; the order matters
 # because each file may use constants defined by the ones before it.
 # ------------------------------------------------------------
-require_relative '../../boxes'  # LAB_BOXES, set_own_box_url (load first)
+require_relative '../../boxes'  # own_box, set_own_box_url (load first)
 require_relative 'vagrant/provision'        # LAB_DIR, PROVISION_DIR, render_provision
 require_relative 'vagrant/provider'         # PROVIDER
 require_relative 'vagrant/host'             # host OS and resource check

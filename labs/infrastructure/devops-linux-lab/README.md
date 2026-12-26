@@ -93,8 +93,7 @@ Host (Linux, KVM/libvirt)
 ├── Linux Practice Nodes
 │   ├── ubuntu-lab  (Ubuntu 24.04)
 │   ├── rocky-lab   (Rocky Linux 10)
-│   ├── alma-lab    (AlmaLinux 10)
-│   └── suse-lab    (openSUSE Leap 15.6)
+│   └── alma-lab    (AlmaLinux 10)
 │
 ├── CI/CD Server
 │   └── cicd-server (Gitea + Jenkins + SonarQube + Vault + OWASP ZAP)
@@ -118,7 +117,6 @@ Host (Linux, KVM/libvirt)
 | ubuntu-lab | auto-detected .20 | Linux practice | 2048 MB | 2 |
 | rocky-lab | auto-detected .21 | Linux practice | 2048 MB | 2 |
 | alma-lab | auto-detected .22 | Linux practice | 2048 MB | 2 |
-| suse-lab | auto-detected .23 | Linux practice | 2048 MB | 2 |
 | node1 | auto-detected .30 | Ansible managed node | 1024 MB | 1 |
 | node2 | auto-detected .31 | Ansible managed node | 1024 MB | 1 |
 | cicd-server | auto-detected .50 | Gitea + Jenkins + SonarQube + Vault + ZAP | 4096 MB | 2 |
@@ -261,7 +259,7 @@ LAB_PROFILE=full vagrant up
 |---|---|
 | `minimal` | devops-1, worker-1 |
 | `dev` | devops-1, worker-1, node1, node2 |
-| `full` | All 12 VMs |
+| `full` | All 11 VMs |
 
 ### Start specific VMs
 
@@ -437,12 +435,11 @@ START_VMS=cicd-server vagrant up
 vagrant ssh rocky-lab    # RHCSA / RHCE
 vagrant ssh alma-lab     # Enterprise Linux
 vagrant ssh ubuntu-lab   # LFCS / Ubuntu
-vagrant ssh suse-lab     # openSUSE / SLES
 ```
 
 Practice topics: LVM, SELinux, networking, systemd, users and permissions, package management, cron, firewalls.
 
-These four VMs boot as clean systems for Linux+, LFCS and RHCSA study. They get the extra practice disks and the other practice VMs in `/etc/hosts`, and nothing else: no added packages, no `/vagrant` folder, no `lab.env` and no Ansible SSH key. Install what an exercise needs yourself. To get the DevOps setup instead:
+These three VMs boot as clean systems for Linux+, LFCS and RHCSA study. They get the extra practice disks and the other practice VMs in `/etc/hosts`, and nothing else: no added packages, no `/vagrant` folder, no `lab.env` and no Ansible SSH key. Install what an exercise needs yourself. To get the DevOps setup instead:
 
 ```bash
 LINUX_LAB_EXTRAS=true vagrant up ubuntu-lab
@@ -450,15 +447,15 @@ LINUX_LAB_EXTRAS=true vagrant up ubuntu-lab
 
 A VM created earlier keeps what was already installed. Recreate it with `vagrant destroy <vm>` and `vagrant up <vm>` (this deletes the VM and your work on it).
 
-`rocky-lab` and `alma-lab` run release 10 (the official Rocky image from `dl.rockylinux.org` and the `almalinux/10` box). Release 10 needs a CPU with x86-64-v3 support; if a VM does not boot, use the older boxes or Alma's `x86_64_v2` build. Override the boxes with environment variables:
+`rocky-lab` and `alma-lab` run release 10 (`solo2121/rocky-10` and `solo2121/almalinux-10`). Release 10 needs a CPU with x86-64-v3 support; if a VM does not boot, use the older boxes or Alma's `x86_64_v2` build. Override the boxes with environment variables:
 
 ```bash
-ROCKY_BOX=rockylinux/10 vagrant up rocky-lab        # Vagrant Cloud box instead of the direct image
+ROCKY_BOX=rockylinux/10 vagrant up rocky-lab        # a Vagrant Cloud box instead of ours
 ALMA_BOX=almalinux/10-x86_64_v2 vagrant up alma-lab # for older CPUs
 ALMA_BOX=almalinux/9 ROCKY_BOX=bento/rockylinux-9.6 vagrant up alma-lab rocky-lab   # release 9 boxes, for hosts that cannot run release 10
 ```
 
-`rocky-lab` downloads the official image directly (about 400 MB, one file per provider) because the `rockylinux/10` entry on Vagrant Cloud pointed to a deleted libvirt image and `bento/rockylinux-10.1` has no libvirt build. Vagrant stores it as the box `rocky10`. Both labs were boot-tested on libvirt and VirtualBox.
+On libvirt the lab uses [its own boxes](../../../docs/guides/own-boxes.md). On VirtualBox it uses `bento/ubuntu-24.04`, `almalinux/10` and the official Rocky 10 image (stored as `rocky10`). The cluster and CI VMs grow the 30 GB disk of `solo2121/ubuntu-2404` to 64 GB on their first boot.
 
 ---
 
@@ -568,8 +565,8 @@ In-depth docs for this lab live under [`docs/`](docs/):
 
 [MIT License](../../../LICENSE) — Author: Miguel A. Carlo
 
-## Using my own boxes
+## Boxes
 
-To run this lab on boxes built from this repository (libvirt only), put
-`LAB_BOXES=solo2121` in front of your Vagrant command. See
+On libvirt this lab uses `solo2121/ubuntu-2404`, `solo2121/rocky-10` and
+`solo2121/almalinux-10`, downloaded on the first `vagrant up`. See
 [using my own boxes](../../../docs/guides/own-boxes.md).

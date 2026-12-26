@@ -496,8 +496,8 @@ vagrant destroy -f
 This lab's [`Vagrantfile`](Vagrantfile) supports both KVM/libvirt and
 VirtualBox from the same file — select the provider with `--provider` (or
 `VAGRANT_DEFAULT_PROVIDER`). It defines the same VM names, hostnames,
-static IPs, `LAB_PROFILE` values, provisioning logic, and Vagrant Cloud
-boxes for both providers; only the `config.vm.provider` block (memory/CPU
+static IPs, `LAB_PROFILE` values, provisioning logic for both
+providers. The boxes differ, because mine are built for libvirt only; only the `config.vm.provider` block (memory/CPU
 settings, disk/NIC driver, VirtualBox `vb.customize` calls vs. libvirt
 `lv`/`libvirt` settings) and the private-network configuration
 (`virtualbox__intnet` vs. libvirt's `vagrant0` bridge) differ. Use
@@ -563,14 +563,14 @@ All settings are controlled with the same environment variables regardless of pr
 | `LAB_GUI` | `false` | Set to `true` to open a VirtualBox GUI console window per VM instead of running headless. No effect under libvirt. |
 | `<VM>_MEMORY`, `<VM>_CPUS` | per-VM defaults | Override memory (MB) / CPU count for a given VM, e.g. `DC01_MEMORY=8192`. |
 | `<VM>_IP` | per-VM defaults | Override a VM's static IP (must stay inside `LAB_SUBNET`). |
-| `KALI_BOX`, `KALI_BOX_VERSION` | `kalilinux/rolling`, `2026.1.0` | Swap the attacker VM's box, e.g. `KALI_BOX=ParrotSec/Parrot-security-7.3-libvirt-amd64 KALI_BOX_VERSION=7.3 vagrant up` to use Parrot Security instead of Kali. The VM keeps the name `kali` regardless of which box it runs. Verify the box/version exists for your provider on Vagrant Cloud first. `scripts/vagrant_manager.py` offers the same choice three ways: the `--kali-box`/`--kali-box-version` flags, the `KALI_BOX`/`KALI_BOX_VERSION` env vars, or option **9** ("Switch attacker box") in the interactive menu, which prompts for Kali, Parrot, or a custom box. |
+| `KALI_BOX`, `KALI_BOX_VERSION` | `solo2121/kali-rolling` (VirtualBox: `kalilinux/rolling`, `2026.1.0`) | Swap the attacker VM's box, e.g. `KALI_BOX=ParrotSec/Parrot-security-7.3-libvirt-amd64 KALI_BOX_VERSION=7.3 vagrant up` to use Parrot Security instead of Kali. The VM keeps the name `kali` regardless of which box it runs. Verify the box/version exists for your provider on Vagrant Cloud first. `scripts/vagrant_manager.py` offers the same choice three ways: the `--kali-box`/`--kali-box-version` flags, the `KALI_BOX`/`KALI_BOX_VERSION` env vars, or option **9** ("Switch attacker box") in the interactive menu, which prompts for Kali, Parrot, or a custom box. |
 | `LAB_PROFILE` | `ad` | Selects which VMs are created — see [Lab Profiles](#lab-profiles). |
 
 An optional `config.rb` in this directory is loaded automatically if present, for host-specific overrides you don't want to export as environment variables — shared between both providers since there's now one Vagrantfile.
 
-`vagrant up` downloads the Linux boxes (`kalilinux/rolling`, `generic/ubuntu2204` and so on) on its own. The Windows boxes are the ones you [build yourself](../../../../docs/guides/windows-boxes.md). The attacker box is the one exception: it follows `KALI_BOX` / `KALI_BOX_VERSION` above.
+`vagrant up` downloads the Linux boxes (`solo2121/kali-rolling`, `generic/ubuntu2204` and so on) on its own. The Windows boxes are the ones you [build yourself](../../../../docs/guides/windows-boxes.md). The attacker box is the one exception: it follows `KALI_BOX` / `KALI_BOX_VERSION` above.
 
-> **Using Parrot Security instead of Kali:** the `kali` VM only gets `python3-pip`, `python3-venv`, `bloodhound`, `neo4j`, and a handful of `pip`-installed packages from this Vagrantfile - the rest of the attacker toolset comes preinstalled on whichever box you choose. Parrot Security and Kali are both Debian-based and ship a comparable pentesting toolset, so this should work, but it isn't covered by this repo's tests, and any guide elsewhere in these docs that references Kali-specific tool paths or menu locations was written and verified against Kali. Treat Parrot as an unverified, opt-in alternative rather than a fully tested second target.
+> **Using Parrot Security instead of Kali:** `solo2121/kali-rolling` is a bare install, so on Kali the lab adds the `kali-linux-headless` tools on the first boot (several GB, and no desktop). It also installs `bloodhound`, `neo4j` and some `pip` packages. On another distribution, the rest of the toolset comes from the box you choose. Parrot Security and Kali are both Debian-based and ship a comparable pentesting toolset, so this should work, but it isn't covered by this repo's tests, and any guide elsewhere in these docs that references Kali-specific tool paths or menu locations was written and verified against Kali. Treat Parrot as an unverified, opt-in alternative rather than a fully tested second target.
 
 ### Known limitations
 
@@ -919,7 +919,7 @@ VAGRANT_LOG=debug vagrant up
 
 ```bash
 # Download base boxes locally
-vagrant box add kalilinux/rolling
+# solo2121/ boxes download on the first "vagrant up"
 vagrant box add generic/ubuntu2204
 # Windows boxes are built, not downloaded: see docs/guides/windows-boxes.md
 ```
@@ -1170,8 +1170,8 @@ Unauthorized access to computer systems is illegal.
 **Maintained By:** solo2121  
 **Status:** Active & Maintained
 
-## Using my own boxes
+## Boxes
 
-To run this lab on boxes built from this repository (libvirt only), put
-`LAB_BOXES=solo2121` in front of your Vagrant command. See
-[using my own boxes](../../../../docs/guides/own-boxes.md).
+On libvirt the lab uses `solo2121/` boxes. Linux boxes download on their own;
+Windows boxes are the ones you [build yourself](../../../../docs/guides/windows-boxes.md).
+See [using my own boxes](../../../../docs/guides/own-boxes.md).

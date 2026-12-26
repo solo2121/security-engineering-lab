@@ -3,6 +3,12 @@ export DEBIAN_FRONTEND=noninteractive
 export NEEDRESTART_MODE=a
 hostnamectl set-hostname kali.lab.local
 apt-get update -y
+# The official Kali box ships the standard tools; ours is a bare install.
+if grep -q '^ID=kali' /etc/os-release; then
+  apt-get install -y \
+    -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" \
+    kali-linux-headless
+fi
 apt-get install -y \
   -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" \
   python3-pip python3-venv bloodhound neo4j

@@ -100,11 +100,18 @@ More setup help: [Installation Guide](./docs/setup/installation.md) · [Quicksta
 
 ---
 
-### Own boxes (optional)
+### Boxes
 
-I also build my own base boxes, with [Packer templates](tools/packer/README.md)
-you can use too. To run a lab on them, start it with `LAB_BOXES=solo2121 vagrant up`
-(libvirt only). The details are in [using my own boxes](docs/guides/own-boxes.md).
+On libvirt the labs use my own boxes, all named `solo2121/<name>` and built with
+the [Packer templates](tools/packer/README.md) in this repository:
+
+| Box | How you get it |
+|---|---|
+| `solo2121/ubuntu-2404`, `solo2121/rocky-10`, `solo2121/almalinux-10`, `solo2121/kali-rolling`, `solo2121/opnsense` | Downloaded on the first `vagrant up` |
+| `solo2121/windows-11`, `solo2121/windows-server-2022` | You [build them yourself](docs/guides/windows-boxes.md) |
+
+A few lab VMs still run Ubuntu 22.04 (`generic/ubuntu2204`), and VirtualBox uses
+public boxes. See [using my own boxes](docs/guides/own-boxes.md).
 
 ## Resource planning and profiles
 
@@ -127,7 +134,7 @@ LAB_PROFILE=<name> vagrant up
 | | `ad` | 7 | 23 GB | 32 GB+ | 80 GB+ |
 | | `full` | 11 | 37 GB | 48 GB+ | 80 GB+ |
 | [DevOps/DevSecOps](./labs/infrastructure/devops-linux-lab/) | `minimal` (default) | 2 | 10 GB | 16 GB | 200 GB+ |
-| | `full` | 12 | ~34 GB | 48 GB+ | 200 GB+ |
+| | `full` | 11 | ~32 GB | 48 GB+ | 200 GB+ |
 | [Windows Hardening](./labs/security/windows-hardening/) | default | 1 | 4 GB | 8 GB | 60 GB+ |
 | | `full` | 2 | 6 to 8 GB | 16 GB | 100 GB+ |
 
@@ -149,9 +156,9 @@ On a small machine, see [Minimal Resource Deployment](./docs/guides/optimization
 | DevOps/DevSecOps Platform Lab | Supported | Supported | Not supported |
 | Windows Server Hardening Lab (experimental) | Supported | Untested ¹ | Not supported |
 
-¹ With VirtualBox, the Linux VMs deploy as they do with libvirt. The Windows Server 2022 VMs use `gusztavvargadr/windows-server-2022-standard` by default, but I have not tested that box with these labs. Windows 11 needs a box you supply. The OPNsense router used by the VLAN lab also does not have a VirtualBox box.
+¹ My boxes are built for libvirt only. With VirtualBox the Linux VMs use public boxes, and the Windows Server 2022 VMs use `gusztavvargadr/windows-server-2022-standard`, which I have not tested with these labs. Windows 11 needs a box you supply.
 
-The labs don't download Windows boxes on libvirt. Build yours first with [`tools/packer`](./tools/packer/); see [Windows boxes](./docs/guides/windows-boxes.md). `WIN2022_BOX`, `WIN2019_BOX` and `WIN11_BOX` point a lab at a different box.
+The labs don't download Windows boxes. Build yours first with [`tools/packer`](./tools/packer/); see [Windows boxes](./docs/guides/windows-boxes.md).
 
 When I mark a platform as **Supported**, it means I maintain that workflow and have run it on a reference host. It does not guarantee that every kernel, provider release, plugin version, or third-party box revision will behave exactly the same way. Host requirements and Vagrant plugins are listed in [Platform support](./docs/setup/platform-support.md).
 

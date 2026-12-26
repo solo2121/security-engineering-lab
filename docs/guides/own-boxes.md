@@ -7,35 +7,36 @@ on boxes someone else might remove. They work with **libvirt** only.
 > These boxes have well-known passwords (`vagrant`/`vagrant`, and
 > `root`/`opnsense` on the router). Keep them on an isolated lab network.
 
-## How to use them
+## The boxes
 
-Add `LAB_BOXES=solo2121` in front of your Vagrant command:
+On libvirt every lab uses them by default. There is nothing to set.
+
+| Box | What it is | How you get it | VirtualBox uses |
+|---|---|---|---|
+| `solo2121/ubuntu-2404` | Ubuntu 24.04 | GitHub release | `bento/ubuntu-24.04` |
+| `solo2121/rocky-10` | Rocky Linux 10 | GitHub release | the official Rocky 10 image |
+| `solo2121/almalinux-10` | AlmaLinux 10 | GitHub release | `almalinux/10` |
+| `solo2121/kali-rolling` | Kali Rolling, no desktop | GitHub release | `kalilinux/rolling` |
+| `solo2121/opnsense` | OPNsense | GitHub release | `harmonnine/opnsense` |
+| `solo2121/windows-11` | Windows 11 | [you build it](windows-boxes.md) | a box you supply |
+| `solo2121/windows-server-2022` | Windows Server 2022 | [you build it](windows-boxes.md) | `gusztavvargadr/windows-server-2022-standard` |
+
+The first `vagrant up` downloads a box. After that Vagrant uses the copy it has.
+
+`linux01`, `llm01`, `cloud-pentest` and `juice-shop` still run Ubuntu 22.04 from
+`generic/ubuntu2204`; I don't build that one.
+
+## Using another box
+
+Each box has a variable: `UBUNTU2404_BOX`, `ROCKY_BOX`, `ALMA_BOX`, `KALI_BOX`,
+`OPNSENSE_BOX`, `WIN11_BOX` and `WIN2022_BOX`.
 
 ```bash
-LAB_BOXES=solo2121 vagrant up kali
+KALI_BOX=kalilinux/rolling vagrant up kali
 ```
-
-The first time, Vagrant downloads the box. After that it uses the copy it already
-has. Without `LAB_BOXES`, the lab works as it always did.
 
 If a VM already exists, it keeps its old box. Run `vagrant destroy <name>` first
 if you want it rebuilt, and remember that this erases the VM.
-
-| Box | Used instead of | Where it comes from |
-|---|---|---|
-| `solo2121/ubuntu-2404` | `bento/ubuntu-24.04` | GitHub release |
-| `solo2121/rocky-10` | the official Rocky 10 image | GitHub release |
-| `solo2121/almalinux-10` | `almalinux/10` | GitHub release |
-| `solo2121/kali-rolling` | `kalilinux/rolling` | GitHub release |
-| `solo2121/opnsense` | `harmonnine/opnsense-kvm` | GitHub release |
-
-Some machines still use other people's boxes: the Ubuntu 22.04 and openSUSE
-ones.
-
-## Windows
-
-The labs use the Windows boxes you build, with or without `LAB_BOXES`. See
-[Windows boxes](windows-boxes.md).
 
 ## Publishing new builds
 
@@ -59,5 +60,5 @@ different one unless you add `FORCE=1`.
 To get a Windows box back from MEGA:
 
 ```bash
-./get-windows-box.sh windows-server-2022
+./get-windows-box.sh windows-server-2022   # adds solo2121/windows-server-2022
 ```
