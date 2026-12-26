@@ -323,7 +323,7 @@ python3 scripts/vagrant_manager.py
 
 It discovers VM names directly from the `Vagrantfile` (and the files it loads from [`vagrant/`](vagrant/)). Every VM can be picked, whatever your `LAB_PROFILE` is (see [Lab Profiles](#lab-profiles)). The profile only decides what "all" means.
 
-**In the menu**, VMs in your current profile are marked `*`. Pick any numbers you like; a VM outside the profile is run under `full` for that one command, and your shell's `LAB_PROFILE` is not changed. "a" means the marked VMs, except for halt, where it means all of them. Option `8` lists every VM and the profiles that include it. Check your free memory before adding VMs.
+**In the menu**, VMs in your current profile are marked `*`. Pick any numbers you like; a VM outside the profile is run under `full` for that one command, and your shell's `LAB_PROFILE` is not changed. "a" means the marked VMs, except for halt, where it means all of them. At that prompt, `b` (or just Enter) goes back to the menu and `q` quits. Option `8` lists every VM and the profiles that include it. Check your free memory before adding VMs.
 
 **From the command line** it works the same way: name any VM. With no names, `halt` stops every VM and the other actions use your profile's VMs.
 

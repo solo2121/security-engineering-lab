@@ -470,12 +470,14 @@ def pick_vms(
     vms: list[str],
     active: set[str],
     every_for_all: bool = False,
-) -> list[VmTarget]:
+) -> list[VmTarget] | None:
     """
     Prompt the user to pick one, several, or all VMs.
 
     Every VM can be picked. "a" means the VMs in the current LAB_PROFILE,
     or every VM when every_for_all is set (used for halt).
+
+    Returns None when the user goes back; "q" quits the program.
     """
     if not vms:
         console.print("[yellow]No VMs discovered; " "will run against all VMs.[/yellow]")
@@ -491,29 +493,44 @@ def pick_vms(
 
     console.print(f"  a. all  [dim]({len(in_all)} VMs; * = in your current LAB_PROFILE)[/dim]")
 
-    choice = Prompt.ask(
-        "Select VM number(s) (comma-separated) or 'a' for all",
-        default="a",
-    )
+    console.print("  b. back to the menu")
+    console.print("  q. quit")
 
-    everything = [target_for(name, active) for name in vms if name in in_all]
+    while True:
+        choice = (
+            Prompt.ask(
+                "Select VM number(s) (comma-separated), 'a', 'b' or 'q'",
+                default="b",
+            )
+            .strip()
+            .lower()
+        )
 
-    if choice.strip().lower() == "a":
-        return everything
+        if choice == "b":
+            return None
 
-    picked: list[str] = []
+        if choice == "q":
+            console.print("Bye.")
+            sys.exit(0)
 
-    for part in choice.split(","):
-        part = part.strip()
+        if choice == "a":
+            return [target_for(name, active) for name in vms if name in in_all]
 
-        if part.isdigit() and 1 <= int(part) <= len(vms) and vms[int(part) - 1] not in picked:
-            picked.append(vms[int(part) - 1])
+        picked: list[str] = []
+        parts = [part.strip() for part in choice.split(",") if part.strip()]
 
-    if not picked:
-        console.print("[yellow]No valid selection made; " "defaulting to 'a'.[/yellow]")
-        return everything
+        for part in parts:
+            if not (part.isdigit() and 1 <= int(part) <= len(vms)):
+                picked = []
+                break
 
-    return [target_for(name, active) for name in picked]
+            if vms[int(part) - 1] not in picked:
+                picked.append(vms[int(part) - 1])
+
+        if picked:
+            return [target_for(name, active) for name in picked]
+
+        console.print("[yellow]Not a valid choice.[/yellow]")
 
 
 def validate_vm_names(
@@ -698,6 +715,9 @@ def interactive_menu(
         if action == "ssh":
             targets = pick_vms(vms, active)
 
+            if targets is None:
+                continue
+
             if len(targets) != 1:
                 console.print("[yellow]SSH requires exactly one VM. " "Pick a single number.[/yellow]")
                 continue
@@ -712,6 +732,9 @@ def interactive_menu(
 
         if action == "destroy":
             targets = pick_vms(vms, active)
+
+            if targets is None:
+                continue
 
             names = ", ".join(t.name for t in targets) if targets else "ALL VMs"
 
@@ -733,6 +756,9 @@ def interactive_menu(
             continue
 
         targets = pick_vms(vms, active, every_for_all=action == "halt")
+
+        if targets is None:
+            continue
 
         results = run_targets(action, vagrantfile, targets)
 
