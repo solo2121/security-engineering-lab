@@ -573,7 +573,7 @@ Use the Python manager rather than raw Vagrant commands:
 python3 scripts/vagrant_manager.py
 ```
 
-**Why this one specifically:** `scripts/vagrant_manager.py` reads the Vagrantfile's `PROFILES` table and `vagrant status` directly, so it only offers VMs that exist in your active `LAB_PROFILE` and never fails with `The machine '<name>' was not found configured for this Vagrant environment`.
+**Why this one specifically:** `scripts/vagrant_manager.py` reads the Vagrantfile's VM list and `vagrant status` directly, so you can pick any of the lab's VMs without setting `LAB_PROFILE` yourself.
 
 The manager provides:
 
@@ -581,10 +581,10 @@ The manager provides:
 - IP address visibility
 - SSH access shortcuts (including direct OPNsense SSH)
 - Individual VM start/stop/reload/destroy controls
-- "Start All" / "Halt All" scoped to your current `LAB_PROFILE`
+- "Start All" for the VMs in your current `LAB_PROFILE`, and "Halt All" for every VM
 - Option `[K]` switch the attacker box (Kali/Parrot/custom — see below), `[Q]` quit, `[R]` refresh
 
-**Picking a VM outside your current profile:** it isn't hidden, and it isn't a dead end. VMs excluded by the active profile show as `excluded (LAB_PROFILE)` in the list; selecting one asks whether to run just that VM's actions under the profile that includes it — e.g. *"'juice-shop' requires LAB_PROFILE=full (Full lab - All VMs, recommended 48GB RAM). Run this one VM's actions under LAB_PROFILE=full?"*. Confirming applies that profile to that one `vagrant` call only; declining cancels cleanly. Your shell's `LAB_PROFILE` and the rest of your session are never changed by this.
+**Picking VMs:** every VM is listed, and the ones in your current profile are marked `*`. You can start any of them; one outside the profile runs under `full` for that command only, and your shell's `LAB_PROFILE` is not changed. Check your free memory before adding VMs.
 
 **Attacker box (`kali`):** defaults to `solo2121/kali-rolling` (on VirtualBox, `kalilinux/rolling`). The lab adds the `kali-linux-headless` tools on the first boot; there is no desktop. Choose an alternative three ways: the interactive menu's `[K]` option (prompts for Kali, Parrot Security, or a custom `org/name`), the `--kali-box`/`--kali-box-version` CLI flags, or the `KALI_BOX`/`KALI_BOX_VERSION` environment variables — all three set the same thing and the VM keeps the name `kali` regardless of which box it runs. The change only takes effect on the next `up`/`reload` for `kali`; an already-running VM keeps its current box until destroyed and brought up again. Parrot Security is an opt-in, unverified alternative — only the Kali default is covered by this repo's tests and Kali-specific guides.
 

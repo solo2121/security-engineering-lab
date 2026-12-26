@@ -68,6 +68,31 @@ vagrant box remove solo2121/rocky-10 --box-version 1.0.0
 
 See [using my own boxes](../../docs/guides/own-boxes.md).
 
+## Publishing new builds
+
+These are my notes for releasing the boxes. You don't need them to use the lab.
+
+```bash
+sudo apt install -y gh    # get rclone from rclone.org; older distro builds crash with MEGA
+gh auth login
+rclone config     # new remote called "mega", type "mega"
+cd tools/packer
+BUILD_DIR=/path/to/your/built/packer ./publish.sh
+git add ../../boxes ../../scripts/box_manifest.json
+git commit -m "Update box catalogs"
+git push
+```
+
+The script publishes the boxes it finds and skips the rest. After a rebuild, use
+a new version, for example `VERSION=1.1.0 ./publish.sh`. It won't replace a
+released box with a different one unless you add `FORCE=1`.
+
+To get a Windows box back from MEGA:
+
+```bash
+./get-windows-box.sh windows-server-2022   # adds solo2121/windows-server-2022
+```
+
 ## Please note
 
 - Every box uses well-known passwords. Keep them on an isolated lab network.

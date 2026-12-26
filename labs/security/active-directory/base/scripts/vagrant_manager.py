@@ -7,11 +7,8 @@ Interactive manager for the lab's Vagrant VMs.
 Provides an interactive Rich-based TUI while preserving the same
 Vagrant operations as the original Bash manager.
 
-VM discovery is LAB_PROFILE-aware: it parses the Vagrantfile's LAB_PROFILES
-hash and reads the LAB_PROFILE environment variable (same default, "ad", as
-the Vagrantfile itself), so "all" and the default target list only include
-VMs that actually exist under your current profile, instead of all 11
-possible VM names.
+Every VM can be picked. LAB_PROFILE (default "ad", as in the
+Vagrantfile) only decides which VMs "all" and the no-args default use.
 
 The lab's Vagrantfile supports both KVM/libvirt and VirtualBox; this
 manager mirrors that with --provider, VAGRANT_DEFAULT_PROVIDER, or an
@@ -98,6 +95,8 @@ SELECTED_PROVIDER: str = "libvirt"
 # near the top of the Vagrantfile). If those ever change, update here too.
 LAB_PROFILE_ENV = "LAB_PROFILE"
 DEFAULT_LAB_PROFILE = "ad"
+# The profile that defines every VM.
+FULL_PROFILE = "full"
 # Core VMs are available in every lab profile.
 ALWAYS_ON_VMS = ("kali", "dc01")
 
@@ -136,10 +135,8 @@ class VmTarget:
     """
     A VM selected for an operation.
 
-    profile_override is set only when the user picked a VM outside the
-    current LAB_PROFILE and explicitly agreed to run this one action
-    under the profile that includes it. It is scoped to a single
-    `vagrant` subprocess call, not the whole session.
+    profile_override is set for a VM outside the current LAB_PROFILE, so
+    that this one `vagrant` call runs under the profile that has every VM.
     """
 
     name: str
@@ -317,31 +314,9 @@ def resolve_active_vms(
     return active, requested, True
 
 
-def profile_hint(vagrantfile: Path, vm: str) -> str:
-    """Return the profiles that include a VM."""
-    profiles = parse_lab_profiles(vagrantfile) or {}
-    hits = [name for name, vm_list in profiles.items() if vm in vm_list]
-    if not hits:
-        return ""
-    return ", ".join(f"LAB_PROFILE={name}" for name in hits)
-
-
-def best_override_profile(vagrantfile: Path, vm: str) -> str | None:
-    """
-    Pick the most-scoped LAB_PROFILE that includes `vm`.
-
-    Prefers a narrower named profile (e.g. 'web') over 'full' when a VM
-    belongs to both, so an assisted one-off run doesn't unnecessarily
-    widen the resource footprint beyond what's needed for that VM.
-    """
-    profiles = parse_lab_profiles(vagrantfile) or {}
-    hits = sorted(name for name, vm_list in profiles.items() if vm in vm_list)
-
-    if not hits:
-        return None
-
-    narrower = [name for name in hits if name != "full"]
-    return narrower[0] if narrower else hits[0]
+def target_for(name: str, active: set[str]) -> VmTarget:
+    """Any VM can be picked; one outside the profile runs under the full profile."""
+    return VmTarget(name) if name in active else VmTarget(name, profile_override=FULL_PROFILE)
 
 
 def require_vagrant() -> bool:
@@ -466,8 +441,9 @@ def print_results(results: list[VmAction]) -> None:
     console.print(table)
 
 
-def show_status(vagrantfile: Path) -> bool:
+def show_status(vagrantfile: Path, every_vm: bool = False) -> bool:
     """Run `vagrant status` from the Vagrantfile directory."""
+    env = {**os.environ, LAB_PROFILE_ENV: FULL_PROFILE} if every_vm else None
     console.rule("[bold cyan]vagrant status[/bold cyan]")
 
     try:
@@ -475,6 +451,7 @@ def show_status(vagrantfile: Path) -> bool:
             ["vagrant", "status"],
             cwd=vagrantfile.parent,
             check=False,
+            env=env,
         )
     except FileNotFoundError:
         console.print("[bold red]Error:[/bold red] Vagrant was not found.")
@@ -492,142 +469,67 @@ def show_status(vagrantfile: Path) -> bool:
 def pick_vms(
     vms: list[str],
     active: set[str],
-    vagrantfile: Path,
-) -> list[VmTarget] | None:
+    every_for_all: bool = False,
+) -> list[VmTarget]:
     """
-    Prompt the user to pick one, several, or all (active-profile) VMs.
+    Prompt the user to pick one, several, or all VMs.
 
-    Picking a VM outside the current LAB_PROFILE doesn't just skip it:
-    the user is asked whether to run that one action under the profile
-    that includes it (see best_override_profile / VmTarget). Declining
-    skips that VM; accepting scopes the profile switch to that single
-    `vagrant` call only, leaving the rest of the session unaffected.
-
-    Returns None if the user's selection resolved to nothing runnable
-    (nothing picked, or every excluded pick was declined); callers must
-    treat None as "cancel", not "operate on everything".
+    Every VM can be picked. "a" means the VMs in the current LAB_PROFILE,
+    or every VM when every_for_all is set (used for halt).
     """
     if not vms:
         console.print("[yellow]No VMs discovered; " "will run against all VMs.[/yellow]")
         return []
 
+    in_all = set(vms) if every_for_all else active
+
     console.print("\n[bold]Available VMs:[/bold]")
 
     for index, name in enumerate(vms, start=1):
-        if name in active:
-            console.print(f"  {index}. {name}")
-        else:
-            hint = profile_hint(vagrantfile, name)
-            suffix = f" (available via {hint})" if hint else " (not in current LAB_PROFILE)"
-            console.print(f"  {index}. [dim]{name}[/dim][yellow]{suffix}[/yellow]")
+        mark = " [green]*[/green]" if name in active else ""
+        console.print(f"  {index}. {name}{mark}")
 
-    console.print(f"  a. all  [dim](the {len(active)} VM(s) in your current LAB_PROFILE)[/dim]")
+    console.print(f"  a. all  [dim]({len(in_all)} VMs; * = in your current LAB_PROFILE)[/dim]")
 
     choice = Prompt.ask(
         "Select VM number(s) (comma-separated) or 'a' for all",
         default="a",
     )
 
-    if choice.strip().lower() == "a":
-        return [VmTarget(name) for name in vms if name in active]
+    everything = [target_for(name, active) for name in vms if name in in_all]
 
-    selected: list[VmTarget] = []
-    declined: list[str] = []
-    seen: set[str] = set()
+    if choice.strip().lower() == "a":
+        return everything
+
+    picked: list[str] = []
 
     for part in choice.split(","):
         part = part.strip()
 
-        if not part.isdigit():
-            continue
+        if part.isdigit() and 1 <= int(part) <= len(vms) and vms[int(part) - 1] not in picked:
+            picked.append(vms[int(part) - 1])
 
-        index = int(part)
+    if not picked:
+        console.print("[yellow]No valid selection made; " "defaulting to 'a'.[/yellow]")
+        return everything
 
-        if not (1 <= index <= len(vms)):
-            continue
-
-        name = vms[index - 1]
-
-        if name in seen:
-            continue
-
-        if name in active:
-            selected.append(VmTarget(name))
-            seen.add(name)
-            continue
-
-        override = best_override_profile(vagrantfile, name)
-
-        if override is None:
-            console.print(f"[yellow]'{name}' isn't assigned to any LAB_PROFILE " f"-- skipping.[/yellow]")
-            declined.append(name)
-            continue
-
-        if Confirm.ask(
-            f"'{name}' requires LAB_PROFILE={override} (this session "
-            f"is on a different profile). Run this one action with "
-            f"LAB_PROFILE={override}?",
-            default=False,
-        ):
-            selected.append(VmTarget(name, profile_override=override))
-            seen.add(name)
-        else:
-            declined.append(name)
-
-    if declined:
-        console.print("[yellow]Not running for:[/yellow] " + ", ".join(declined))
-
-    if not selected:
-        if declined:
-            console.print("[yellow]Cancelling this action.[/yellow]")
-            return None
-
-        console.print("[yellow]No valid selection made; " "defaulting to active-profile VMs.[/yellow]")
-        return [VmTarget(name) for name in vms if name in active]
-
-    return selected
+    return [target_for(name, active) for name in picked]
 
 
 def validate_vm_names(
     requested: list[str],
     discovered: list[str],
-    active: set[str],
-    profile: str,
-    supported: bool,
-    vagrantfile: Path,
 ) -> list[str]:
-    """
-    Validate explicitly supplied VM names.
-
-    When LAB_PROFILES are supported, explicitly requested VMs must also be
-    active in the current LAB_PROFILE. This keeps command-line operations
-    consistent with the interactive manager and the Vagrantfile.
-    """
+    """Check explicitly supplied VM names against the lab's VMs."""
     if not requested or not discovered:
         return requested
 
-    known = set(discovered)
-    unknown = [name for name in requested if name not in known]
+    unknown = [name for name in requested if name not in set(discovered)]
 
     if unknown:
         console.print("[bold red]Error:[/bold red] Unknown VM(s): " + ", ".join(unknown))
         console.print("[dim]Known VMs:[/dim] " + ", ".join(discovered))
         return []
-
-    if supported:
-        excluded = [name for name in requested if name not in active]
-        if excluded:
-            console.print(
-                f"[bold red]Error:[/bold red] VM(s) not available "
-                f"under LAB_PROFILE='{profile}': " + ", ".join(excluded)
-            )
-            for name in excluded:
-                hint = profile_hint(vagrantfile, name)
-                if hint:
-                    console.print(f"[yellow]{name}:[/yellow] use {hint}")
-                else:
-                    console.print(f"[yellow]{name}:[/yellow] not assigned to a profile")
-            return []
 
     return list(dict.fromkeys(requested))
 
@@ -674,11 +576,9 @@ def interactive_menu(
     while True:
         box_suffix = f" | Attacker box: {os.environ['KALI_BOX']}" if os.environ.get("KALI_BOX") else ""
         if supported:
-            excluded = [name for name in vms if name not in active]
             menu_title = (
                 f"Vagrant Lab Manager -- Provider: {SELECTED_PROVIDER} | "
-                f"Profile: {profile} | "
-                f"Active: {len(active)} | Excluded: {len(excluded)}"
+                f"Profile: {profile} ({len(active)} of {len(vms)} VMs)"
                 f"{box_suffix}"
             )
         else:
@@ -771,8 +671,8 @@ def interactive_menu(
         if action == "list_all":
             table = Table(title="All lab VMs")
             table.add_column("VM")
-            table.add_column("Status")
-            table.add_column("Available profiles")
+            table.add_column(f"In {profile}")
+            table.add_column("Profiles")
 
             profiles = parse_lab_profiles(vagrantfile) or {}
 
@@ -780,7 +680,7 @@ def interactive_menu(
                 owning = [p_name for p_name, p_vms in profiles.items() if name in p_vms or name in ALWAYS_ON_VMS]
                 table.add_row(
                     name,
-                    "[green]active[/green]" if name in active else "[yellow]excluded[/yellow]",
+                    "[green]yes[/green]" if name in active else "no",
                     ", ".join(owning) if owning else "-",
                 )
 
@@ -792,15 +692,11 @@ def interactive_menu(
             return
 
         if action == "status":
-            show_status(vagrantfile)
+            show_status(vagrantfile, every_vm=supported)
             continue
 
         if action == "ssh":
-            targets = pick_vms(vms, active, vagrantfile)
-
-            if targets is None:
-                console.print("[yellow]Cancelled.[/yellow]")
-                continue
+            targets = pick_vms(vms, active)
 
             if len(targets) != 1:
                 console.print("[yellow]SSH requires exactly one VM. " "Pick a single number.[/yellow]")
@@ -815,11 +711,7 @@ def interactive_menu(
             continue
 
         if action == "destroy":
-            targets = pick_vms(vms, active, vagrantfile)
-
-            if targets is None:
-                console.print("[yellow]Cancelled.[/yellow]")
-                continue
+            targets = pick_vms(vms, active)
 
             names = ", ".join(t.name for t in targets) if targets else "ALL VMs"
 
@@ -840,11 +732,7 @@ def interactive_menu(
             print_results(results)
             continue
 
-        targets = pick_vms(vms, active, vagrantfile)
-
-        if targets is None:
-            console.print("[yellow]Cancelled.[/yellow]")
-            continue
+        targets = pick_vms(vms, active, every_for_all=action == "halt")
 
         results = run_targets(action, vagrantfile, targets)
 
@@ -952,12 +840,7 @@ def main() -> int:
     if args.list:
         if vms:
             for vm in vms:
-                if not supported or vm in active:
-                    console.print(vm)
-                else:
-                    hint = profile_hint(vagrantfile, vm)
-                    suffix = f" (needs {hint})" if hint else " (excluded)"
-                    console.print(f"{vm}{suffix}")
+                console.print(vm)
         else:
             console.print("[yellow]No VMs discovered.[/yellow]")
         return 0
@@ -967,21 +850,16 @@ def main() -> int:
             return 1
 
         if args.action == "status":
-            return 0 if show_status(vagrantfile) else 1
+            return 0 if show_status(vagrantfile, every_vm=supported) else 1
 
-        targets = validate_vm_names(
-            args.vms,
-            vms,
-            active,
-            profile,
-            supported,
-            vagrantfile,
-        )
+        targets = validate_vm_names(args.vms, vms)
 
         if args.vms and not targets:
             return 1
 
-        default_targets = [name for name in vms if name in active] if supported else vms
+        # With no names, halt stops every VM; the rest stay on the profile.
+        every = args.action == "halt" or not supported
+        default_targets = [name for name in vms if every or name in active]
         targets_to_run = targets or default_targets or [None]
 
         extra = ["-f"] if args.action == "destroy" else None
@@ -992,6 +870,7 @@ def main() -> int:
                 vm,
                 vagrantfile,
                 extra_args=extra,
+                profile_override=target_for(vm, active).profile_override if vm and supported else None,
             )
             for vm in targets_to_run
         ]

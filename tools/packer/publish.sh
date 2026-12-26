@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Publish the built boxes: Linux to a public GitHub release, Windows to your
 # private MEGA folder. Needs "gh auth login" and an rclone remote named mega.
+# Only the boxes you have built are published; the others are left as they are.
 #
 #   BUILD_DIR=~/Projects/packer-boxes/tools/packer ./publish.sh
 #   VERSION=1.1.0 ./publish.sh      after rebuilding boxes
@@ -16,17 +17,31 @@ remote=${REMOTE:-mega:vagrant-boxes}
 linux="ubuntu-2404 rocky-10 almalinux-10 kali-rolling opnsense"
 windows="windows-server-2022 windows-11"
 
-for tool in gh rclone sha256sum; do
-  command -v "$tool" >/dev/null || { echo "Install $tool first" >&2; exit 1; }
-done
+box_file() { echo "$build/$1/output/$1-libvirt.box"; }
+have() {
+  local name
+  for name in "$@"; do
+    if [ -f "$(box_file "$name")" ]; then printf '%s ' "$name"; else echo "Not built, skipping: $name" >&2; fi
+  done
+}
+# shellcheck disable=SC2086
+linux=$(have $linux)
+# shellcheck disable=SC2086
+windows=$(have $windows)
+[ -n "$linux$windows" ] || { echo "No boxes found in $build" >&2; exit 1; }
+
 # Check everything before uploading anything.
-gh auth status >/dev/null 2>&1 || { echo "Run: gh auth login" >&2; exit 1; }
-remotes=$(rclone listremotes)
-grep -qx "${remote%%:*}:" <<<"$remotes" ||
-  { echo "No rclone remote '${remote%%:*}'. Run: rclone config" >&2; exit 1; }
-for name in $linux $windows; do
-  [ -f "$build/$name/output/$name-libvirt.box" ] || { echo "Missing box: $name" >&2; exit 1; }
-done
+command -v sha256sum >/dev/null || { echo "Install sha256sum first" >&2; exit 1; }
+if [ -n "$linux" ]; then
+  command -v gh >/dev/null || { echo "Install gh first" >&2; exit 1; }
+  gh auth status >/dev/null 2>&1 || { echo "Run: gh auth login" >&2; exit 1; }
+fi
+if [ -n "$windows" ]; then
+  command -v rclone >/dev/null || { echo "Install rclone first" >&2; exit 1; }
+  remotes=$(rclone listremotes)
+  grep -qx "${remote%%:*}:" <<<"$remotes" ||
+    { echo "No rclone remote '${remote%%:*}'. Run: rclone config" >&2; exit 1; }
+fi
 for name in $linux; do
   size=$(stat -c %s "$build/$name/output/$name-libvirt.box")
   [ "$size" -lt 2147483648 ] || { echo "$name is over GitHub's 2 GiB limit" >&2; exit 1; }
@@ -36,7 +51,7 @@ done
 # catalog would get a checksum error. A box that is already there and identical
 # is skipped, so running this again after a failed upload is safe.
 released=""
-if gh release view "$tag" --repo "$repo" >/dev/null 2>&1; then
+if [ -n "$linux" ] && gh release view "$tag" --repo "$repo" >/dev/null 2>&1; then
   released=$(gh api "repos/$repo/releases/tags/$tag" --jq '.assets[] | "\(.name) \(.digest)"')
 fi
 declare -A sums uploaded
@@ -53,7 +68,7 @@ for name in $linux; do
   fi
 done
 
-gh release view "$tag" --repo "$repo" >/dev/null 2>&1 ||
+[ -z "$linux" ] || gh release view "$tag" --repo "$repo" >/dev/null 2>&1 ||
   gh release create "$tag" --repo "$repo" --latest=false --title "Vagrant boxes $version" \
     --notes "libvirt boxes built from tools/packer. Known default passwords: isolated labs only."
 
@@ -82,11 +97,10 @@ for name in $linux; do
   ]
 }
 JSON
+  # Point the weekly availability check at this box's release.
+  sed -i "s#/releases/download/boxes-v[^/]*/$name-libvirt.box#/releases/download/$tag/$name-libvirt.box#" \
+    "$repo_root/scripts/box_manifest.json"
 done
-
-# Point the weekly availability check at this release.
-sed -i "s#/releases/download/boxes-v[^/]*/#/releases/download/$tag/#" \
-  "$repo_root/scripts/box_manifest.json"
 
 # Windows: private copy only. Do not create share links for these.
 for name in $windows; do

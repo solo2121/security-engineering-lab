@@ -321,19 +321,17 @@ Use the included interactive manager instead of typing raw Vagrant commands.
 python3 scripts/vagrant_manager.py
 ```
 
-It discovers VM names directly from the `Vagrantfile` (and the files it loads from [`vagrant/`](vagrant/)) and is `LAB_PROFILE`-aware (see [Lab Profiles](#lab-profiles)): it reads the `LAB_PROFILES` hash (in [`vagrant/profiles.rb`](vagrant/profiles.rb)) and your `LAB_PROFILE` environment variable, so `--list`, the interactive "a. all" option, and a bare `up`/`halt`/`reload`/`provision`/`destroy` with no VM names all default to only the VMs that actually exist under your active profile — not all 11. VMs excluded by the current profile are shown grayed out with a hint (e.g. `print01 (needs LAB_PROFILE=full)`).
+It discovers VM names directly from the `Vagrantfile` (and the files it loads from [`vagrant/`](vagrant/)). Every VM can be picked, whatever your `LAB_PROFILE` is (see [Lab Profiles](#lab-profiles)). The profile only decides what "all" means.
 
-**Picking an excluded VM in the interactive menu:** you're not locked out of it. The menu asks whether to run just that one action under the profile that includes it — e.g. picking `print01` under `LAB_PROFILE=ad` asks *"'print01' requires LAB_PROFILE=full... Run this one action with LAB_PROFILE=full?"*. Answering yes runs only that command under `full`; the rest of your session (and your shell's `LAB_PROFILE`) is untouched. Answering no cancels cleanly instead of erroring out against Vagrant. Option `8` ("List all lab VMs") shows every VM, its status, and which profile(s) include it, for browsing before you commit to anything.
+**In the menu**, VMs in your current profile are marked `*`. Pick any numbers you like; a VM outside the profile is run under `full` for that one command, and your shell's `LAB_PROFILE` is not changed. "a" means the marked VMs, except for halt, where it means all of them. Option `8` lists every VM and the profiles that include it. Check your free memory before adding VMs.
 
-**Non-interactive / scripted use** (`up`, `halt`, etc. passed as CLI args) does not prompt — it's meant for automation, so an excluded VM name is rejected immediately with an error naming the profile it belongs to, rather than blocking on a question no one is there to answer:
+**From the command line** it works the same way: name any VM. With no names, `halt` stops every VM and the other actions use your profile's VMs.
 
 ```bash
-python3 scripts/vagrant_manager.py --list        # print discovered VM names and exit
+python3 scripts/vagrant_manager.py --list        # print every VM name and exit
 python3 scripts/vagrant_manager.py up win11 db01  # bring up specific VMs
 python3 scripts/vagrant_manager.py status         # show vagrant status and exit
-
-LAB_PROFILE=full python3 scripts/vagrant_manager.py --list   # see/target all 10 VMs
-LAB_PROFILE=full python3 scripts/vagrant_manager.py up print01
+python3 scripts/vagrant_manager.py up print01     # works outside your profile too
 ```
 
 Requires the `rich` package: `pip install rich`.
@@ -882,7 +880,7 @@ curl http://172.28.128.80:4566/_localstack/health
 
 | Issue | Cause | Solution |
 |-------|-------|----------|
-| `vagrant up <vm>` says "was not found configured for this Vagrant environment" | `<vm>` isn't in your active `LAB_PROFILE` (see [Lab Profiles](#lab-profiles)) | Either `LAB_PROFILE=full vagrant up <vm>`, or use `scripts/vagrant_manager.py` (see [Lab Manager](#lab-manager)), whose interactive menu offers to run that one VM under the right profile for you. |
+| `vagrant up <vm>` says "was not found configured for this Vagrant environment" | `<vm>` isn't in your active `LAB_PROFILE` (see [Lab Profiles](#lab-profiles)) | Either `LAB_PROFILE=full vagrant up <vm>`, or use `scripts/vagrant_manager.py` (see [Lab Manager](#lab-manager)), which can start any VM whatever your profile is. |
 | VM won't boot | Insufficient RAM | Increase RAM or reduce VMs. |
 | DNS resolution fails | DC01 not ready | Wait 5-10 min, then reboot clients. |
 | WinRM connection timeout | Firewall/network issue | `vagrant winrm list` to test. |

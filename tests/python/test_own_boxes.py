@@ -114,3 +114,11 @@ def test_build_script_uses_the_solo2121_names():
     text = (ROOT / "tools" / "packer" / "build.sh").read_text(encoding="utf-8")
     assert '--name "solo2121/$b"' in text
     assert "local/$" not in text
+
+
+@pytest.mark.parametrize("lab", ["base", "vlan-segmented"])
+def test_lab_managers_offer_every_vm(lab):
+    path = ROOT / "labs" / "security" / "active-directory" / lab / "scripts" / "vagrant_manager.py"
+    text = path.read_text(encoding="utf-8")
+    assert 'FULL_PROFILE = "full"' in text
+    assert "excluded" not in text.lower()

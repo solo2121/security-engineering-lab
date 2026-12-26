@@ -38,27 +38,15 @@ KALI_BOX=kalilinux/rolling vagrant up kali
 If a VM already exists, it keeps its old box. Run `vagrant destroy <name>` first
 if you want it rebuilt, and remember that this erases the VM.
 
-## Publishing new builds
+## Using your own catalogs
 
-These are my notes for releasing the boxes.
-
-```bash
-sudo apt install -y gh    # get rclone from rclone.org; older distro builds crash with MEGA
-gh auth login
-rclone config     # new remote called "mega", type "mega"
-cd tools/packer
-BUILD_DIR=/path/to/your/built/packer ./publish.sh
-git add ../../boxes ../../scripts/box_manifest.json
-git commit -m "Update box catalogs"
-git push
-```
-
-After rebuilding boxes, use a new version number, for example
-`VERSION=1.1.0 ./publish.sh`. The script won't replace a released box with a
-different one unless you add `FORCE=1`.
-
-To get a Windows box back from MEGA:
+The labs read the box catalogs from `boxes/` in your copy of the repository.
+To pin an older set, or to host boxes yourself, point `LAB_BOX_CATALOG` at
+another folder of catalogs:
 
 ```bash
-./get-windows-box.sh windows-server-2022   # adds solo2121/windows-server-2022
+LAB_BOX_CATALOG=file:///path/to/boxes vagrant up
 ```
+
+Publishing new builds is covered in the
+[Packer notes](../../tools/packer/README.md#publishing-new-builds).

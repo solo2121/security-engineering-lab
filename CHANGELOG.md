@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Lab managers
+
+- Both AD lab managers can start any VM, not only those in the current profile. "Halt All" stops every VM.
+- `publish.sh` uploads only the boxes you have built.
+
 ### Boxes and platforms
 
 - On libvirt the labs now use the `solo2121/` boxes by default; `LAB_BOXES` is gone.

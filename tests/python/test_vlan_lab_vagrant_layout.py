@@ -85,26 +85,3 @@ def test_provision_dir_resolves_to_the_lab_provision_folder():
     text = (LAB / "vagrant" / "provision.rb").read_text(encoding="utf-8")
     assert 'File.expand_path("../provision", __dir__)' in text
     assert (LAB / "provision").is_dir()
-
-
-def test_manager_reads_profiles_from_vagrant_dir():
-    code = (
-        "import sys, importlib.util\n"
-        "from pathlib import Path\n"
-        "from unittest import mock\n"
-        'for n in ("rich", "rich.console", "rich.panel", "rich.prompt", "rich.table", "rich.text"):\n'
-        "    sys.modules[n] = mock.MagicMock()\n"
-        'spec = importlib.util.spec_from_file_location("m", sys.argv[1])\n'
-        "m = importlib.util.module_from_spec(spec)\n"
-        'sys.modules["m"] = m\n'
-        "spec.loader.exec_module(m)\n"
-        'print(" ".join(m.parse_profiles(Path(sys.argv[2]))["ad"]["vms"]))\n'
-    )
-    out = subprocess.run(
-        [sys.executable, "-I", "-c", code, str(LAB / "scripts" / "vagrant_manager.py"), str(VAGRANTFILE)],
-        capture_output=True,
-        text=True,
-        check=True,
-        timeout=60,
-    ).stdout.split()
-    assert "WIN11" in out

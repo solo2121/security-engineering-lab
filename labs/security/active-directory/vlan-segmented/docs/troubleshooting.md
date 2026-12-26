@@ -233,7 +233,7 @@ Either:
 LAB_PROFILE=full vagrant up juice-shop
 ```
 
-or, preferably, use `scripts/vagrant_manager.py` (see [Lab Manager](../README.md#lab-manager)) instead of raw `vagrant` commands — its interactive menu shows which profile a VM needs and offers to run that one action under it, without you needing to know or type the right `LAB_PROFILE` value yourself:
+or, preferably, use `scripts/vagrant_manager.py` (see [Lab Manager](../README.md#lab-manager)) instead of raw `vagrant` commands — it can start any VM, so you don't need to know the right `LAB_PROFILE`:
 
 ```bash
 python3 scripts/vagrant_manager.py

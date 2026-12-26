@@ -16,11 +16,9 @@ Features:
 - Sequential start of all VMs to preserve network boot order
 - Interactive per-VM management
 - Safe non-interactive destroy behavior
-- LAB_PROFILE-aware: "Start All" / "Halt All" and the no-args CLI
-  default only target VMs that actually exist under the Vagrantfile's
-  current profile (explicit LAB_PROFILE, or its hardware-based
-  auto-detection when LAB_PROFILE is unset), instead of always
-  targeting all 11 known VMs.
+- Every VM can be picked. "Start All" and the no-args CLI default use
+  the VMs in the current LAB_PROFILE (set, or chosen from host RAM);
+  "Halt All" stops every VM.
 
 Requires:
     rich
@@ -34,7 +32,6 @@ from __future__ import annotations
 import argparse
 import os
 import platform
-import re
 import shutil
 import subprocess
 import sys
@@ -114,6 +111,9 @@ ALL_VMS = (
 
 # UI rendering order: top to bottom.
 
+# The profile that defines every VM.
+FULL_PROFILE = "full"
+
 VLAN_GROUPS = {
     "VLAN 99 - ATTACKER": VLAN_99,
     "VLAN 40 - DMZ / PUBLIC": VLAN_40,
@@ -176,6 +176,7 @@ def find_vagrantfile() -> Path | None:
 
 def get_vagrant_inventory(
     vagrantfile: Path,
+    every_vm: bool = True,
 ) -> tuple[dict[str, str], dict[str, str]]:
     """
     Collect VM states and SSH endpoints.
@@ -185,6 +186,12 @@ def get_vagrant_inventory(
     """
     states: dict[str, str] = {}
     ssh_hosts: dict[str, str] = {}
+
+    # The full profile defines every VM; without it, Vagrant only reports
+    # the ones in the session's profile.
+    env = build_vagrant_environment()
+    if every_vm:
+        env["LAB_PROFILE"] = FULL_PROFILE
 
     if not shutil.which("vagrant"):
         return states, ssh_hosts
@@ -205,6 +212,7 @@ def get_vagrant_inventory(
             text=True,
             check=False,
             stdin=subprocess.DEVNULL,
+            env=env,
         )
     except (FileNotFoundError, OSError):
         return states, ssh_hosts
@@ -242,6 +250,7 @@ def get_vagrant_inventory(
             text=True,
             check=False,
             stdin=subprocess.DEVNULL,
+            env=env,
         )
     except (FileNotFoundError, OSError):
         return states, ssh_hosts
@@ -293,87 +302,13 @@ def resolve_active_vms(
     the full ALL_VMS inventory and reports resolved_via_status=False, so
     callers can fall back to the previous unconditional behavior.
     """
-    states, _ = get_vagrant_inventory(vagrantfile)
+    states, _ = get_vagrant_inventory(vagrantfile, every_vm=False)
 
     if not states:
         return list(ALL_VMS), False
 
     active = [vm for vm in ALL_VMS if vm in states]
     return (active or list(ALL_VMS)), True
-
-
-def parse_profiles(vagrantfile: Path) -> dict[str, dict] | None:
-    """
-    Parse the Vagrantfile's PROFILES hash, e.g.:
-
-        PROFILES = {
-          'ad' => {
-            description: '...',
-            vms: %w[opnsense DC01 kali WIN11 CA01-ESC DB01 linux01],
-            min_ram: 16384,
-            recommended_ram: 32768
-          },
-          ...
-        }
-
-    Returns None if no PROFILES block is found (older Vagrantfile, or
-    a lab without profile support).
-    """
-    # PROFILES lives in vagrant/profiles.rb; older labs kept it in the Vagrantfile.
-    split = vagrantfile.parent / "vagrant" / "profiles.rb"
-    try:
-        text = (split if split.is_file() else vagrantfile).read_text(encoding="utf-8", errors="ignore")
-    except OSError:
-        return None
-
-    block = re.search(r"PROFILES\s*=\s*\{(.*?)\n\}\n", text, re.S)
-
-    if not block:
-        return None
-
-    profiles: dict[str, dict] = {}
-
-    for entry in re.finditer(
-        r"""['"](?P<name>[\w-]+)['"]\s*=>\s*\{(?P<body>.*?)\},?\s*""" r"""(?=\n\s*['"][\w-]+['"]\s*=>\s*\{|\Z)""",
-        block.group(1),
-        re.S,
-    ):
-        name = entry.group("name")
-        body = entry.group("body")
-        vms_match = re.search(r"vms:\s*%w\[([^\]]*)\]", body)
-        ram_match = re.search(r"min_ram:\s*(\d+)", body)
-        rec_match = re.search(r"recommended_ram:\s*(\d+)", body)
-
-        profiles[name] = {
-            "vms": vms_match.group(1).split() if vms_match else [],
-            "min_ram": int(ram_match.group(1)) if ram_match else None,
-            "recommended_ram": (int(rec_match.group(1)) if rec_match else None),
-        }
-
-    return profiles or None
-
-
-def best_override_profile(vagrantfile: Path, vm: str) -> tuple[str, dict] | None:
-    """
-    Pick the most-scoped profile that includes `vm`, preferring a
-    narrower named profile over 'full' when a VM belongs to both.
-
-    Returns (profile_name, profile_info) or None if the Vagrantfile
-    has no PROFILES block or no profile includes this VM.
-    """
-    profiles = parse_profiles(vagrantfile)
-
-    if not profiles:
-        return None
-
-    hits = sorted(name for name, info in profiles.items() if vm in info["vms"])
-
-    if not hits:
-        return None
-
-    narrower = [name for name in hits if name != "full"]
-    chosen = narrower[0] if narrower else hits[0]
-    return chosen, profiles[chosen]
 
 
 def require_vagrant() -> bool:
@@ -649,29 +584,12 @@ def ssh_opnsense(host: str) -> VmAction:
 def show_main_menu(
     states: dict[str, str],
     ssh_hosts: dict[str, str],
-    status_resolved: bool,
-) -> tuple[dict[str, str], dict[str, str]]:
+    profile_vms: list[str],
+) -> dict[str, str]:
     """
-    Render the main menu.
+    Render the main menu. Every VM can be selected.
 
-    When status_resolved is True, a VM name absent from `states` is not
-    just "not created" -- it isn't defined at all under the current
-    LAB_PROFILE, and is shown as excluded rather than startable.
-
-    Excluded VMs are listed for discoverability but are intentionally
-    left out of the returned `options` mapping: they don't exist under
-    the Vagrantfile's current LAB_PROFILE, so passing one to `vagrant`
-    fails with "was not found configured for this Vagrant environment"
-    instead of a clean, actionable message. Callers should route their
-    selection number through `excluded` first.
-
-    Returns (options, excluded):
-        options:  selection number -> VM name, for VMs that are
-                  selectable right now.
-        excluded: selection number -> VM name, for VMs excluded by the
-                  current LAB_PROFILE. Callers can use the name to look
-                  up which profile would include it (see
-                  best_override_profile) and offer an assisted switch.
+    Returns selection number -> VM name.
     """
     console.clear()
 
@@ -684,13 +602,10 @@ def show_main_menu(
         )
     )
 
-    if status_resolved:
-        active_count = sum(1 for vm in ALL_VMS if vm in states)
-        console.print(
-            f"[dim]LAB_PROFILE: {active_count} of {len(ALL_VMS)} known "
-            f"VMs active -- set LAB_PROFILE to change "
-            f"(see the Vagrantfile's PROFILES table)[/dim]"
-        )
+    console.print(
+        f"[dim]* = in your LAB_PROFILE ({len(profile_vms)} of {len(ALL_VMS)} VMs). "
+        "[A] starts these; any VM can be picked by number.[/dim]"
+    )
 
     table = Table(
         show_header=False,
@@ -708,7 +623,6 @@ def show_main_menu(
 
     index = 1
     options: dict[str, str] = {}
-    excluded: dict[str, str] = {}
 
     for vlan_name, configured_vms in VLAN_GROUPS.items():
         table.add_row(
@@ -720,17 +634,6 @@ def show_main_menu(
         )
 
         for vm in configured_vms:
-            if status_resolved and vm not in states:
-                table.add_row(
-                    f"[{index:02d}]",
-                    f"[dim]{vm}[/dim]",
-                    "[yellow]excluded (LAB_PROFILE)[/yellow]",
-                    "",
-                )
-                excluded[str(index)] = vm
-                index += 1
-                continue
-
             state = states.get(
                 vm,
                 "not_created",
@@ -748,7 +651,7 @@ def show_main_menu(
 
             table.add_row(
                 f"[{index:02d}]",
-                vm,
+                f"{vm} *" if vm in profile_vms else vm,
                 f"{icon} {state}",
                 host,
             )
@@ -762,7 +665,7 @@ def show_main_menu(
 
     console.print("[cyan][A] Start All   " "[B] Halt All   " "[K] Attacker box   " "[R] Refresh   " "[Q] Quit[/cyan]")
 
-    return options, excluded
+    return options
 
 
 def vm_menu(
@@ -773,10 +676,8 @@ def vm_menu(
     """
     Display the individual VM management menu.
 
-    profile_override, if set, means this VM was reached via the
-    assisted profile-switch (the VM isn't in the current session's
-    LAB_PROFILE) and is applied to every action run from this menu,
-    scoped to each subprocess call only.
+    profile_override is set for a VM outside the session's LAB_PROFILE and
+    is applied to each action run from this menu.
     """
     while True:
         states, ssh_hosts = get_vagrant_inventory(vagrantfile)
@@ -807,13 +708,6 @@ def vm_menu(
         console.print(f"VM:    [cyan]{vm}[/cyan]")
         console.print(f"State: {state}")
         console.print(f"Host:  {host}")
-
-        if profile_override:
-            console.print(
-                f"[yellow]Note: actions here run with "
-                f"LAB_PROFILE={profile_override} "
-                f"(outside this session's profile).[/yellow]"
-            )
 
         console.print("\n[cyan][S] SSH[/cyan]")
         console.print("[cyan][U] Up[/cyan]")
@@ -923,13 +817,14 @@ def halt_all(
     vagrantfile: Path,
     vms: tuple[str, ...] | list[str],
 ) -> VmAction:
-    """Halt the given lab VMs."""
+    """Halt the given lab VMs, including ones outside the profile."""
     console.print("[yellow]Halting all VMs...[/yellow]")
 
     return run_vagrant(
         "halt",
         vagrantfile,
         vms_list=vms,
+        profile_override=FULL_PROFILE,
     )
 
 
@@ -1110,6 +1005,7 @@ def main() -> int:
             result = run_vagrant(
                 "status",
                 vagrantfile,
+                profile_override=FULL_PROFILE,
             )
 
             return 0 if result.ok else 1
@@ -1151,7 +1047,7 @@ def main() -> int:
         #
         # Preserve lab-wide policies:
         #   up       -> active-profile VMs + --no-parallel
-        #   halt     -> active-profile VMs
+        #   halt     -> every VM
         #   reload   -> active-profile VMs
         #   provision -> active-profile VMs
         #
@@ -1182,8 +1078,10 @@ def main() -> int:
                     )
                 )
 
+            elif args.action == "halt":
+                results.append(halt_all(vagrantfile, ALL_VMS))
+
             elif args.action in {
-                "halt",
                 "reload",
                 "provision",
             }:
@@ -1208,6 +1106,7 @@ def main() -> int:
                         vagrantfile,
                         vm=vm,
                         extra_args=extra,
+                        profile_override=FULL_PROFILE,
                     )
                 )
 
@@ -1223,15 +1122,16 @@ def main() -> int:
     # Interactive mode.
     # ------------------------------------------------------------------
 
+    # What "Start All" covers: the VMs in the session's profile.
+    active_vms, _ = resolve_active_vms(vagrantfile)
+
     while True:
         states, ssh_hosts = get_vagrant_inventory(vagrantfile)
-        active_vms = [vm for vm in ALL_VMS if vm in states] or list(ALL_VMS)
-        status_resolved = bool(states)
 
-        options, excluded = show_main_menu(
+        options = show_main_menu(
             states,
             ssh_hosts,
-            status_resolved,
+            active_vms,
         )
 
         choice = Prompt.ask(
@@ -1239,46 +1139,14 @@ def main() -> int:
             default="R",
         )
 
-        if choice.isdigit():
-            if choice in options:
-                vm_menu(
-                    vagrantfile,
-                    options[choice],
-                )
-                continue
-
-            if choice in excluded:
-                vm = excluded[choice]
-                found = best_override_profile(vagrantfile, vm)
-
-                if found is None:
-                    console.print(
-                        f"[yellow]'{vm}' isn't assigned to any "
-                        f"profile in this Vagrantfile -- "
-                        f"skipping.[/yellow]"
-                    )
-                elif Confirm.ask(
-                    f"'{vm}' requires LAB_PROFILE={found[0]} "
-                    f"({found[1]['description']}, "
-                    f"recommended {found[1]['recommended_ram'] // 1024}GB "
-                    f"RAM). This session is on a different profile. "
-                    f"Run this one VM's actions under "
-                    f"LAB_PROFILE={found[0]}?",
-                    default=False,
-                ):
-                    vm_menu(
-                        vagrantfile,
-                        vm,
-                        profile_override=found[0],
-                    )
-                else:
-                    console.print("[yellow]Cancelled.[/yellow]")
-
-                Prompt.ask(
-                    "[bright_black]Press Enter to continue...[/bright_black]",
-                    default="",
-                )
-                continue
+        if choice in options:
+            vm = options[choice]
+            vm_menu(
+                vagrantfile,
+                vm,
+                profile_override=None if vm in active_vms else FULL_PROFILE,
+            )
+            continue
 
         choice = choice.upper()
 
@@ -1287,7 +1155,7 @@ def main() -> int:
             print_results([result])
 
         elif choice == "B":
-            result = halt_all(vagrantfile, active_vms)
+            result = halt_all(vagrantfile, ALL_VMS)
             print_results([result])
 
         elif choice == "K":

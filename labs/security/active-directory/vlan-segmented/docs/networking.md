@@ -67,8 +67,7 @@ The lab's `opnsense` VM uses `solo2121/opnsense` on libvirt (on VirtualBox,
 `harmonnine/opnsense`). Its interfaces, DHCP ranges and firewall rules are set by
 [`provision/opnsense/init.sh`](../provision/opnsense/init.sh).
 
-I haven't run the router from my own box in the lab yet. To use the box it used
-before, set `OPNSENSE_BOX=harmonnine/opnsense-kvm`.
+To use the public box the lab used before, set `OPNSENSE_BOX=harmonnine/opnsense-kvm`.
 
 ---
 
