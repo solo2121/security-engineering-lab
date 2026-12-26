@@ -37,10 +37,10 @@ The project is built with Vagrant, Ansible, Bash, and Python. GitHub Actions run
 
 | If you want to... | Start here | Guest VMs |
 |---|---|---:|
-| Learn common Active Directory attack paths and test defenses | [Active Directory Security Lab](./labs/security/active-directory/base/) | 6 by default, up to 11 |
-| Practice lateral movement, VLAN routing, and network restrictions | [Segmented Active Directory Lab](./labs/security/active-directory/vlan-segmented/) | 3 to 7 by default, up to 12 |
+| Learn common Active Directory attack paths and test defenses | [Active Directory Security Lab](./labs/security/active-directory/base/) | 6 by default, up to 10 |
+| Practice lateral movement, VLAN routing, and network restrictions | [Segmented Active Directory Lab](./labs/security/active-directory/vlan-segmented/) | 3, 7 or 11, chosen by host RAM |
 | Test attacks against an LLM application and try its defenses (OWASP Top 10 for LLM Applications, 2026) | [LLM lab](./labs/security/active-directory/base/llm-lab/README.md), part of the AD lab | 1 extra VM (`llm01`) |
-| Set up Kubernetes, GitOps, monitoring, and runtime security tools | [DevOps/DevSecOps Platform Lab](./labs/infrastructure/devops-linux-lab/) | 2 by default, up to 12 |
+| Set up Kubernetes, GitOps, monitoring, and runtime security tools | [DevOps/DevSecOps Platform Lab](./labs/infrastructure/devops-linux-lab/) | 2 by default, up to 11 |
 | Work through Windows hardening controls and see which attacks they address | [Windows Server Hardening Lab](./labs/security/windows-hardening/) (experimental) | 1 or 2 |
 
 New here? Follow the [Learning Path](./docs/project/learning-path.md).
