@@ -7,7 +7,10 @@ def define_vm(config, vm_name, vm_config)
     vm.vm.box = vm_config[:box]
     vm.vm.box_version = vm_config[:box_version] if vm_config[:box_version] && vm_config[:box_version] != 'latest'
     set_own_box_url(vm)
-    vm.vm.hostname = vm_config[:hostname]
+    # Vagrant sets FreeBSD hostnames and addresses by editing /etc/rc.conf, which
+    # OPNsense does not use. On our box, leave both to opnsense-init (config.xml).
+    own_router = vm_config[:box] == 'solo2121/opnsense'
+    vm.vm.hostname = vm_config[:hostname] unless own_router
     vm.vm.synced_folder ".", "/vagrant", disabled: true
 
     if vm_config[:guest] == :windows
@@ -37,7 +40,8 @@ def define_vm(config, vm_name, vm_config)
         ip: "192.168.100.2",
         netmask: "255.255.255.0",
         virtualbox__intnet: "vlan-wan",
-        mac: "08:00:27:00:00:01"
+        mac: "08:00:27:00:00:01",
+        auto_config: !own_router
 
       # VLAN bridges for each VLAN
       [10, 20, 30, 40, 99].each_with_index do |vlan_id, idx|
@@ -45,7 +49,8 @@ def define_vm(config, vm_name, vm_config)
           ip: VLAN_CONFIG[vlan_id][:gateway],
           netmask: "255.255.255.0",
           virtualbox__intnet: VLAN_CONFIG[vlan_id][:name],
-          mac: "08:00:27:%02x:%02x:%02x" % [vlan_id & 0xff, ((idx+2) >> 8) & 0xff, (idx+2) & 0xff]
+          mac: "08:00:27:%02x:%02x:%02x" % [vlan_id & 0xff, ((idx+2) >> 8) & 0xff, (idx+2) & 0xff],
+          auto_config: !own_router
       end
 
     elsif vm_config[:nat_ip]
