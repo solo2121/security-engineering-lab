@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `UBUNTU2204_BOX` is now `UBUNTU2404_BOX`. Destroy and recreate those VMs to move them.
 - Fixed `cloud-pentest` setup: use Ubuntu's Compose package, install the AWS tools in a virtual
   environment, and pin LocalStack to 4.4.0, since `latest` needs an account.
+- Fixed the DevOps lab's root disk growth, which failed with `vda: does not exist`.
 
 ---
 

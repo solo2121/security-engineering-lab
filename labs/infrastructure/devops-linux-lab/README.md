@@ -455,7 +455,7 @@ ALMA_BOX=almalinux/10-x86_64_v2 vagrant up alma-lab # for older CPUs
 ALMA_BOX=almalinux/9 ROCKY_BOX=bento/rockylinux-9.6 vagrant up alma-lab rocky-lab   # release 9 boxes, for hosts that cannot run release 10
 ```
 
-On libvirt the lab uses [its own boxes](../../../docs/guides/own-boxes.md). On VirtualBox it uses `bento/ubuntu-24.04`, `almalinux/10` and the official Rocky 10 image (stored as `rocky10`). The cluster and CI VMs grow the 30 GB disk of `solo2121/ubuntu-2404` to 64 GB on their first boot.
+On libvirt the lab uses [its own boxes](../../../docs/guides/own-boxes.md). On VirtualBox it uses `bento/ubuntu-24.04`, `almalinux/10` and the official Rocky 10 image (stored as `rocky10`). The `solo2121/ubuntu-2404` disk is 30 GB, so every VM built from it except `ubuntu-lab` grows its root disk to 64 GB on first boot. That is the most it can reach: libvirt only uses the space the VM has written.
 
 ---
 
