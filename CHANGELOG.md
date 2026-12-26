@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+---
+
+## [3.0.0] - 2026-12-26 — Repository release
+
 ### Lab managers
 
 - Both AD lab managers can start any VM, not only those in the current profile. "Halt All" stops every VM.

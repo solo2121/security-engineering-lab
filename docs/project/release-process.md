@@ -10,6 +10,8 @@ from a commit that satisfies the checklist below.
 - Repository releases use Semantic Versioning in the form `vMAJOR.MINOR.PATCH`.
 - Versioning continues from the existing `v1.1` tag. Versions are never
   lowered or reused.
+  - `MAJOR` increases for changes that break an existing setup, such as a removed
+    machine or a different default box.
   - `MINOR` increases for new labs, new lab profiles, or substantial scenario
     additions.
   - `PATCH` increases for fixes, documentation corrections, and provisioning
@@ -43,6 +45,8 @@ Lab revisions are not used as tag names.
 - `v1.1` is an annotated tag from 2026-01-23 that predates this document. It
   is kept as is.
 - `v2.0.0` is the first release made under this process (2026-11-29).
+- `v3.0.0` moved the labs to self-built boxes and Windows 11 (2026-12-26).
+- `boxes-v1.0.0` hosts the Linux box files only.
 - `media-v1` hosts the demo recordings only; see "Media-only releases" below.
 - The lightweight markers `portfolio-start` and `pre-cleanup-2026-06-14` were
   not releases. They were deleted before `v2.0.0`; no release tag has been
