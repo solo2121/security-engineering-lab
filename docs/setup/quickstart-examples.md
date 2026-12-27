@@ -537,5 +537,4 @@ Vagrant-level commands (`vagrant up`, `vagrant ssh`, `vagrant status`, etc.) are
 
 ---
 
-**Last Updated:** 2026-08-15  
 **Status:** Active & Maintained

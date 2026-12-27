@@ -42,9 +42,6 @@ Ten hosts, one domain, `lab.local`:
 > **Note:** `db01` is a simulated target — a domain-joined Windows Server 2022
 > host with product-like config files and weak settings for post-exploitation
 > practice, not a full SQL Server installation.
->
-> **Removed in v1.11:** `exch01` (Exchange), `sp01` (SharePoint), and
-> `pnpt-internal` were retired and are no longer deployed.
 
 **Starting position:** no domain credentials, only network access from kali.
 **Attack chain focus:** dc01, ca01-esc, and win11.

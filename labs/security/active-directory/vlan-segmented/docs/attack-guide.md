@@ -471,6 +471,4 @@ RBCD, PrintNightmare; lateral movement; DCSync / tickets; LocalStack; LLM;
 web; persistence; reset; summary) follow the same host inventory and
 credentials referenced above.
 
-All host references match the 11-VM list. `exch01`, `sp01`, and
-`pnpt-internal` were removed from this lab's Vagrantfile during the
-2026-07-17 cleanup and are no longer deployed.
+All host references match the 11-VM list.

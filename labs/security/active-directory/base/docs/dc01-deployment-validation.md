@@ -173,8 +173,6 @@ Groups:
 
 Service Accounts:
     SQL
-    Exchange
-    SharePoint
     Backup
     Monitoring
     Web services

@@ -53,9 +53,6 @@ Blue team: the [Detection Map](#detection-map) points each attack to the evidenc
 > host with product-like config files and weak settings for post-exploitation
 > practice, not a full SQL Server installation. Don't expect product-specific
 > remote exploits to work against it.
->
-> **Removed in v1.11:** `exch01` (Exchange), `sp01` (SharePoint), and
-> `pnpt-internal` were retired from the lab and are no longer deployed.
 
 ### Key Credentials
 

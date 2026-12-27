@@ -304,4 +304,3 @@ data:
 
 ---
 
-**Last Updated:** June 27 2026

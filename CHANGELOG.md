@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Checked the documentation against the labs. Rewrote the workflow guides, which used VM names, paths and commands that did not exist, and corrected outdated box names, versions and addresses.
+- Removed the old change history and notes about retired machines from the lab READMEs and guides.
 
 ---
 

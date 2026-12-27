@@ -28,7 +28,6 @@ Active Directory penetration testing lab built with Vagrant, supporting both KVM
 - [Troubleshooting](#troubleshooting)
 - [Performance Tips](#performance-tips)
 - [Resources](#resources)
-- [Changelog](#changelog)
 
 ---
 
@@ -63,10 +62,6 @@ Users are responsible for complying with all applicable laws.
 | LLM Endpoints | 15 |
 | Build Time | 40–70 minutes |
 | Resource Requirements | 24GB+ RAM, 150GB+ storage |
-
-> **Note:** Exchange Server (`exch01`), SharePoint (`sp01`), and the internal
-> pentest node (`pnpt-internal`) were removed in v1.11.
-> See [Changelog](#changelog) for details.
 
 ### Components
 
@@ -968,162 +963,6 @@ In-depth docs for this lab live under [`docs/`](docs/):
 
 ---
 
-## Changelog
-
-### v1.15 (unreleased)
-
-**Changed:**
-- The `Vagrantfile` (962 lines) is split into a 114-line `Vagrantfile` plus [`vagrant/*.rb`](vagrant/README.md) and one file per VM under `vagrant/machines/`, loaded in the original order. Behavior is unchanged: a trace of every call it makes is identical before and after. `scripts/vagrant_manager.py` reads the files the `Vagrantfile` loads.
-
-### v1.14 (unreleased)
-
-**Changed:**
-- The inline PowerShell and shell provisioners moved out of the `Vagrantfile` into [`provision/`](#provisioning-scripts). The rendered scripts are unchanged. The `Vagrantfile` shrank from about 2,630 to about 960 lines, and the scripts can now be reviewed, diffed and linted as files.
-
-**Added:**
-- `llm01` starts the lab by itself: it installs Docker, builds the image, starts it on every boot, waits for `/health`, generates per-VM API keys, and applies egress isolation to containers as well as the host (reapplied on every boot). `sudo llm01-ollama enable` adds a real local model on request. See [`llm-lab/README.md`](llm-lab/README.md).
-- `KALI_BOX` / `KALI_BOX_VERSION` environment variables let the attacker VM run an alternate Debian-based pentesting distribution — for example Parrot Security — instead of Kali Linux, without changing the VM name (`kali`), hostname, or IP. Defaults are unchanged (`kalilinux/rolling`, `2026.1.0`). See [Configuration](#configuration).
-
-### v1.13 (unreleased)
-
-**Changed:**
-- `vagrant up` (no arguments) no longer creates all 11 VMs. `kali` and `dc01` are always created; every other VM (`db01`, `ca01-esc`, `win10`, `linux01`, `print01`, `llm01`, `metasploitable2`, `juice-shop`, `cloud-pentest`) is now created only if it belongs to the active `LAB_PROFILE`. Default profile is `ad` (kali, dc01, db01, ca01-esc, win10, linux01 — 6 VMs, ~19GB RAM), replacing the old always-on 11-VM (~29.5GB RAM) default. See [Lab Profiles](#lab-profiles).
-- Removed the old "RESTRICTED STARTUP PROFILE (32GB HOSTS)" startup banner — it printed a suggested 6-VM subset (which itself omitted `db01` while including `llm01`/`cloud-pentest`) but never actually enforced it. `LAB_PROFILE` replaces it with an enforced mechanism.
-- `juice-shop` now calls `write_lab_hosts`, matching `metasploitable2` and `cloud-pentest`. Previously it received no `/etc/hosts` lab entries.
-- Removed `scripts/vagrant-manager.sh`. `scripts/vagrant_manager.py` is now the only supported lab manager; it already covered the same operations.
-- `scripts/vagrant_manager.py` is now `LAB_PROFILE`-aware: `--list`, the interactive "a. all" option, and a bare `up`/`halt`/`reload`/`provision`/`destroy` with no VM names now default to only the VMs active under the current profile, instead of all 11 discovered names. VMs excluded by the active profile are shown with a hint instead of being silently targeted and reported as FAILED.
-
-**Fixed:**
-- Quick Start's "Selective Lab Deployment" step documented a `VAGRANT_VMS` environment variable that the `Vagrantfile` never read. Replaced with the real `LAB_PROFILE` mechanism.
-- Quick Start Step 4's clone instructions referenced a nonexistent path (`labs/security/ad-pentest`); corrected to `labs/security/active-directory/base`.
-
-**Breaking / migration notes:**
-- If your workflow, scripts, or CI relies on bare `vagrant up` creating all 11 VMs, either run `LAB_PROFILE=full vagrant up`, or set `LAB_PROFILE=full` in your shell profile / CI environment to restore the old behavior exactly.
-- `vagrant up <name>` for a VM outside the active profile now fails with "machine not found" instead of finding the machine — select a profile that includes it first, e.g. `LAB_PROFILE=full vagrant up print01`. This is a change from prior versions where all 11 machines were always defined and startable by name regardless of any profile.
-- IP addresses, hostnames, VM names, `domain_join_windows`/`disable_internet_gateway`/`add_health_check` call signatures, and the attack-automation scripts are unchanged.
-- `python3 scripts/vagrant_manager.py up` (or `halt`/`reload`/`provision`/`destroy`) with no VM names now targets only the active `LAB_PROFILE`'s VMs, not all 11 discovered names. Explicitly naming VMs (`vagrant_manager.py up print01`) is unaffected. If you have automation that relies on the old all-VMs default, set `LAB_PROFILE=full` in that environment.
-
-### v1.12 (2026-07-31)
-
-**Fixed:**
-- Moved plugin validation inside the `Vagrant.configure` block to prevent false-positive failures.
-- Added error handling for a missing or unloadable `config.rb`.
-- Fixed `vagrant-hostmanager` alias syntax (aliases are now a proper array of strings).
-- `configure_windows_comm` now accepts `boot_timeout` and `winrm_timeout` parameters; DC01 keeps extended 7200s timeouts for AD promotion while all other Windows VMs use the 3600s default.
-- Added CPU/memory validation with warnings for out-of-range values in `VM_MEMORY` / `VM_CPUS`.
-- Fixed duplicate `/etc/hosts` entries on `kali` and `linux01` (existing entries are now removed before fresh ones are appended).
-- Added SSH key management (`vm.ssh.insert_key`) for `linux01`, `metasploitable2`, and `juice-shop`.
-- `linux01`'s sshd hardening now edits existing `PermitRootLogin` / `PasswordAuthentication` directives instead of blindly appending duplicates.
-- Juice Shop's Docker container now runs with `--restart=always` and the image is explicitly pulled before first run, so it survives VM reboots.
-- Polkit CVE-2021-3560 provisioning on `linux01` no longer aborts if the service restart fails.
-
-**Breaking / migration notes:**
-- None for this release — all changes are backward compatible with existing `vagrant up` workflows. If you have a local `config.rb` with syntax errors, provisioning now continues with a warning instead of failing silently.
-
-### v1.11 (2026-07-17)
-
-**Removed:**
-- Exchange Server (`exch01`) — mail server scenario retired.
-- SharePoint (`sp01`) — web application scenario retired.
-- Internal pentest node (`pnpt-internal`) — no longer part of the default topology.
-
-**Changed:**
-- VM inventory reduced from 14 to 11 machines to match the lab manager script.
-- DNS records and `/etc/hosts` entries updated to drop the removed VMs.
-- Restricted/minimal startup profile updated accordingly.
-- All Active Directory attack logic (Kerberoasting, AD CS ESC paths, DCSync, etc.) preserved unchanged.
-
-**Breaking / migration notes:**
-- If you have existing automation, notes, or BloodHound data referencing `exch01`, `sp01`, or `pnpt-internal`, those hosts will no longer be present after `vagrant up`. Re-run recon against the current 11-VM inventory.
-- Service accounts `svc_exchange` and `svc_sharepoint` no longer exist.
-
-### v1.10 (2026-07-07)
-
-**Added:**
-- Centralized all VM constants (IPs, memory, etc.) in the Vagrantfile.
-- Created a reusable domain-join function, removing 300+ lines of duplication.
-- Added vagrant-hostmanager integration.
-- Added health checks and debug mode.
-- Added external config support (`config.rb`).
-- Added provisioning checkpoints.
-- Added `svc_webapp`, `svc_apppool`, and `svc_mssql2` as extra Kerberoastable targets.
-- Added gMSA with Domain Users read permission (svc_sql_gmsa).
-- Added ADIDNS wildcard record writable by Authenticated Users.
-- Added modern attack vectors: ZeroLogon, PetitPotam, Shadow Credentials, NoPac, RBCD, Enhanced PrintNightmare, AD CS ESC9, LLMNR/NBNS Poisoning, and gMSA abuse.
-
-**Changed:**
-- Pinned all Ubuntu box versions.
-- Reduced LLM01 RAM to 4GB (was 8GB).
-- Improved error handling in all PowerShell scripts.
-- Updated `svc_delegate` SPN from `HTTP/CA01.$domainName` to `HTTP/CA01-ESC.lab.local`.
-- Added `CIFS/PRINT01.lab.local` SPN to `svc_delegate`.
-- Enhanced lab validation and reporting.
-
-**Fixed:**
-- Static IP configuration now uses 5-method adapter detection.
-- Windows Defender disabled via registry-only approach.
-- AD promotion now uses explicit parameters.
-- Domain DN hardcoded for correct PowerShell interpolation.
-- DNS records hardcoded with IP addresses.
-- Silenced a harmless `Set-NetConnectionProfile` error.
-- Removed phantom DNS entry for non-existent `CA01` host (`.24`).
-- Fixed SPN misconfiguration pointing to dead host instead of `CA01-ESC` (`.25`).
-- Restored full compatibility with `vagrant validate` by removing unsupported syntax.
-
-### v1.9 (2026-07-03)
-
-**Added:**
-- Modern Active Directory attack vectors.
-- Expanded AD CS attack paths.
-- Enhanced Linux, Windows, Cloud, and LLM attack scenarios.
-- Additional attack coverage for Shadow Credentials, gMSA abuse, and ADIDNS wildcard behavior.
-- New cloud attack vectors covering Lambda, Secrets Manager, EC2 user-data, metadata, and Terraform state exposure.
-- Indirect prompt injection support in the LLM lab.
-
-**Fixed:**
-- CA DNS consistency.
-- Vagrant validation compatibility.
-- Provisioning reliability across Windows and Linux VMs.
-- Lab startup and service initialization issues.
-- Stability and isolation behavior for lab networking.
-
-**Changed:**
-- Updated attack automation and phase coverage.
-- Improved default lab configuration and reporting.
-- Expanded documentation for modern attack paths and services.
-
-### v1.8 (2026-06-17)
-
-**Added:**
-- NoPac (CVE-2021-42287) — SAM account name spoofing attack path.
-- Resource-Based Constrained Delegation (RBCD) misconfiguration.
-- AD CS ESC9 — No Security Extension certificate template.
-- LLMNR/NBNS poisoning enabled by default for Responder practice.
-- Additional Kerberoastable service accounts.
-- Automated plugin check and install for `vagrant-reload` and `vagrant-libvirt`.
-- Memory usage warning banner at deployment time.
-
-### v1.7 (2026-06-15)
-
-**Added:**
-- Cloud attack VM with LocalStack (AWS simulation).
-- LLM platform with 15 vulnerable endpoints.
-- Advanced Kerberos attack chains.
-- Production-grade networking improvements.
-
-**Fixed:**
-- WinRM disconnection issues.
-- Static IP provisioning hangs.
-- DNS configuration bugs.
-- Exchange Server initialization delay.
-
-**Changed:**
-- Updated all base boxes to latest versions.
-- Improved Vagrant provisioning speed.
-- Enhanced security group rules.
-
----
-
 ## License
 
 [MIT License](../../../../LICENSE) — Free for educational and research purposes.
@@ -1163,7 +1002,6 @@ Unauthorized access to computer systems is illegal.
 
 ---
 
-**Last Updated:** 2026-07-31  
 **Maintained By:** solo2121  
 **Status:** Active & Maintained
 

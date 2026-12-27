@@ -1,6 +1,6 @@
 # Portfolio Index
 
-**Status:** Active &nbsp;|&nbsp; **Last Updated:** 2026-11-21
+**Status:** Active
 
 **Maintainer:** Miguel A. Carlo ([@solo2121](https://github.com/solo2121))
 
