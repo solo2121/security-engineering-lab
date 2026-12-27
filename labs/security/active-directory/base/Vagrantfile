@@ -10,7 +10,6 @@
 # Author: Miguel A. Carlo
 # Project: Enterprise Active Directory Penetration Testing Lab
 # Version: 1.15 - Enterprise Edition (FLAT NETWORK - PROFILE-BASED)
-# Release Date: unreleased
 #
 # UNIFIED VAGRANTFILE: this single file supports both KVM/QEMU via
 # vagrant-libvirt and VirtualBox. Select a provider explicitly, e.g.:
@@ -21,40 +20,7 @@
 # Set LAB_GUI=true to run VirtualBox VMs with a GUI window (headless by
 # default; no effect under libvirt).
 #
-# Changes in v1.15:
-# - Split the Vagrantfile into vagrant/*.rb (constants, profiles, providers,
-#   Windows and Linux helpers, one file per VM). The top-level statements run
-#   in the same order as before, so the lab is configured identically. See
-#   vagrant/README.md.
-#
-# Changes in v1.14:
-# - Moved the inline PowerShell/shell provisioners into provision/ (see
-#   render_provision below). The scripts sent to each guest are unchanged.
-# - Added KALI_BOX / KALI_BOX_VERSION so the attacker VM can run an
-#   alternate Debian-based pentesting distribution (e.g. Parrot
-#   Security) instead of Kali Linux, without renaming the VM. Defaults
-#   are unchanged (kalilinux/rolling).
-#
-# Changes in v1.13:
-# - Added LAB_PROFILE (minimal/ad/web/cloud/full) to control which
-#   optional VMs are created; "vagrant up" no longer always builds
-#   all 10 VMs. Default profile is "ad" (kali, dc01, db01, ca01-esc,
-#   win11, linux01). See README.md "Lab Profiles" section.
-# - Removed the unenforced "RESTRICTED STARTUP PROFILE" banner.
-# - juice-shop now calls write_lab_hosts for consistent /etc/hosts
-#   entries, matching cloud-pentest.
-#
-# Changes in v1.12:
-# - Fixed plugin check order to prevent false positives
-# - Added proper error handling for missing config.rb
-# - Fixed hostmanager aliases syntax
-# - Fixed winrm configuration for all Windows VMs
-# - Added validation for CPU/Memory values
-# - Fixed variable interpolation in shell scripts
-# - Added retry logic for DNS configuration
-# - Fixed duplicate network configuration
-# - Added proper SSH key handling for Linux VMs
-# - Added winrm_timeout parameter to configure_windows_comm for DC01
+# Version history: see CHANGELOG.md in the repository root.
 # ==============================================================================
 
 # ------------------------------------------------------------

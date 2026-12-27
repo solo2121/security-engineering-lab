@@ -11,24 +11,7 @@ A multi-VM lab built with Vagrant on KVM/libvirt or VirtualBox, for practice wit
 
 ---
 
-## Recent Additions
-
-- **CI/CD server:** a `cicd-server` VM running Gitea, Jenkins, SonarQube, Vault and OWASP ZAP (details below).
-- **Vulnerable deployments:** intentionally vulnerable deployments and attack scenarios for security practice.
-- **IaC security:** a Terraform state file with exposed secrets, for secret-management and IaC scanning practice.
-- **AI security:** an indirect prompt injection (RAG) scenario.
-- **Active Directory:** additional attack scenarios.
-
----
-
-## What Changed in v8.2.0
-
-- Added an integrated **CI/CD server** (`cicd-server`) running Gitea, Jenkins, SonarQube, HashiCorp Vault, and OWASP ZAP for a complete DevSecOps pipeline.
-- Provisioned the CI/CD environment with a sample Jenkins pipeline (`DevSecOps-Pipeline.groovy`) and a sample Flask application, both wired to Harbor, Gitleaks, and Trivy.
-- Added Gitleaks and Trivy CLI tools on `cicd-server` for automated secret and container image scanning.
-- Added port forwarding for Gitea (3000), Jenkins (host port 18080), Jenkins agent (50000), SonarQube (9000), Vault (8200), and ZAP (8090).
-- `cicd-server` is included in the `full` lab profile, or can be started independently with `START_VMS=cicd-server` without affecting the rest of the lab.
-- Existing K3s, Harbor, Argo CD, and lab infrastructure are unaffected.
+## Host ports and safety
 
 > **Host ports:** `devops-1` forwards its Ingress NGINX HTTP endpoint (guest
 > `80`) to host port `8080`. Jenkins listens on guest port `8080` and is
@@ -46,29 +29,6 @@ A multi-VM lab built with Vagrant on KVM/libvirt or VirtualBox, for practice wit
 > which would expose these services to your network. Do not commit credentials,
 > tokens or host-specific details. See
 > [Security & Authorized Use Scope](../../../docs/security-scope.md).
-
----
-
-## What Changed in v8.1.0
-
-- Added automated DevSecOps attack scenarios and intentionally vulnerable deployments.
-- Added a backdoored image build and Harbor push scenario.
-- Added a Terraform state file with intentionally leaked secrets for IaC security practice.
-- Added an indirect prompt injection (RAG) scenario for AI/LLM security testing.
-
----
-
-## What Changed in v8.0.0
-
-- Added **OpenTofu** (open-source Terraform fork) alongside Terraform.
-- Added **Kind lab** — Kubernetes in Docker with a fully automated multi-node cluster.
-- Added **K3d lab** — K3s in Docker with automatic cluster creation.
-- **No hardcoded Harbor password** — interactive prompt or `HARBOR_PASS` env var.
-- Dynamic architecture detection for binary downloads (`amd64` / `arm64`).
-- `vagrant_manager.py` — interactive TUI for managing all VMs by group, supporting both KVM/libvirt and VirtualBox.
-- `validate-lab.sh` — automated health checks for the full lab stack.
-- `--wait=false` on CRD deletion to prevent Argo CD finalizer hangs.
-- Kyverno retry logic with namespace cleanup between attempts.
 
 ---
 

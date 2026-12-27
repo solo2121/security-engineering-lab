@@ -22,6 +22,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Checked the documentation against the labs. Rewrote the workflow guides, which used VM names, paths and commands that did not exist, and corrected outdated box names, versions and addresses.
 - Removed the old change history and notes about retired machines from the lab READMEs and guides.
+- Removed old change history from the Vagrantfile headers and the DevOps lab README.
+- CI now fails on Bandit findings in `tools/lib`, and the root README links to the Docker-only LLM lab.
 
 ---
 

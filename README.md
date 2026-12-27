@@ -15,7 +15,7 @@ The project is built with Vagrant, Ansible, Bash, and Python. GitHub Actions run
 ![Alternative Provider](https://img.shields.io/badge/alternative%20provider-VirtualBox-183A61)
 ![Scope](https://img.shields.io/badge/scope-authorized%20%7C%20isolated%20research-red)
 
-[Choose a lab](#choose-your-starting-point) · [Quick start](#quick-start) · [VM requirements](#resource-planning-and-profiles) · [Learning path](./docs/project/learning-path.md) · [Architecture](./docs/architecture/architecture.md) · [Documentation](./docs/README.md)
+[Choose a lab](#choose-your-starting-point) · [Quick start](#quick-start) · [LLM lab without a VM](#try-the-llm-lab-without-a-vm) · [VM requirements](#resource-planning-and-profiles) · [Learning path](./docs/project/learning-path.md) · [Architecture](./docs/architecture/architecture.md) · [Documentation](./docs/README.md)
 
 <img src="./assets/demos/dc01-02-ad-promotion-success.gif" alt="Active Directory promotion completing successfully on dc01, followed by a reboot" width="760">
 
@@ -250,7 +250,7 @@ For more detail, see [Provisioning Philosophy](./docs/architecture/architecture.
 
 | Check | What it covers | Runs |
 |---|---|---|
-| CI | black, ruff and mypy, pytest with a 70% product-code coverage floor, Bats, ShellCheck, secret scanning, `vagrant validate`, documentation and reference checks | Pushes and pull requests to `main` |
+| CI | black, ruff and mypy, pytest with a 70% product-code coverage floor, Bats, ShellCheck, Bandit on `tools/lib`, secret scanning, `vagrant validate`, documentation and reference checks | Pushes and pull requests to `main` |
 | CodeQL | Static analysis of the Python code | Pushes, pull requests, and weekly |
 | LLM lab container | Image build, boot, smoke test, and secure-default checks | Pushes and pull requests to `main` |
 | Box availability | Checks that the boxes the labs use can still be downloaded | Weekly |

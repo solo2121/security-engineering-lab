@@ -7,7 +7,7 @@
 #   lint-shell-scripts     — shellcheck warnings and errors (blocks)
 #   lint-python-scripts    — syntax check only (flake8 informational)
 #   modern-python-tooling  — ruff, black --check and mypy on tools/lib (blocks)
-#   security-scan          — bandit informational only (never blocks)
+#   security-scan          — bandit (blocks on tools/lib, informational elsewhere)
 #   detect-secrets-scan    — detect-secrets against .secrets.baseline
 #                            (blocks only on new/unaudited findings)
 #   run-tests              — pytest (Python), bats (Bash), and repo health checks
@@ -323,7 +323,7 @@ jobs:
           echo "Flake8 complete (warnings above are informational)"
 
   # ---------------------------------------------------------------------------
-  # Job 4: Bandit security scan — always informational, never blocks
+  # Job 4: Bandit security scan — blocks on tools/lib, informational elsewhere
   #
   # Pentest and security tooling intentionally uses patterns that bandit
   # flags (telnet, paramiko, shell=True). These are expected and reviewed.
@@ -347,7 +347,12 @@ jobs:
       - name: Install bandit
         run: pip install bandit --quiet
 
-      - name: Run bandit (informational — never blocks)
+      # tools/lib is shared product code with no intentional weaknesses, so a
+      # finding there fails the build.
+      - name: Run bandit on tools/lib (blocks)
+        run: bandit --recursive --severity-level medium --confidence-level medium tools/lib
+
+      - name: Run bandit on everything (informational — never blocks)
         run: |
           echo "Running bandit security scan (informational only)..."
           PY_FILES=$(find . -name "*.py" -not -path "./.git/*" | tr '\n' ' ')

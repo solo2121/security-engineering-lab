@@ -11,7 +11,6 @@
 # Author      : Miguel A. Carlo
 # Project     : Enterprise Active Directory Penetration Testing Lab (VLAN Edition)
 # Version     : 2.1.6 - Unified Edition (KVM/libvirt + VirtualBox)
-# Updated     : 2026-11-27
 #
 # UNIFIED VAGRANTFILE: this single file supports both KVM/QEMU via
 # vagrant-libvirt and VirtualBox. Select a provider explicitly, e.g.:
@@ -20,29 +19,8 @@
 # or set VAGRANT_DEFAULT_PROVIDER. If neither is set, libvirt is used on
 # Linux hosts and VirtualBox elsewhere (see current_provider below).
 #
-# This file was consolidated from two previously-diverged Vagrantfiles
-# (a libvirt-only Vagrantfile and this VirtualBox-only Vagrantfile). The
-# VirtualBox variant had accumulated lab content the libvirt variant
-# never received (a fuller LLM01 OWASP Top-10 module and a Terraform
-# state-file secrets-exposure scenario for cloud-pentest, plus an LDIF-
-# based AD CS template-creation technique in place of `certutil -setreg`).
-# That fuller content is now what both providers run.
-#
 # The lab code is split into vagrant/*.rb (see vagrant/README.md), loaded in
 # order below; this file keeps the banner and the Vagrant.configure block.
-#
-# CHANGES FOR VIRTUALBOX (retained from the pre-merge VirtualBox file):
-# - Replaced libvirt provider with VirtualBox
-# - Converted VLAN networks to VirtualBox internal networks
-# - Updated network configuration for VirtualBox compatibility
-# - Preserved all DC01 and OPNsense logic
-# - Maintained VLAN segmentation with VirtualBox internal networks
-# - Preserved all attack vectors and security configurations
-# - FIX: Added missing MAC address stability for all interfaces
-# - FIX: Added proper write_lab_hosts for all Linux VMs (including llm01, cloud-pentest, juice-shop)
-# - FIX: Added missing Linux network configuration for all Linux VMs
-# - FIX: Added Internet isolation for all Windows VMs (remove NAT default route)
-# - FIX: Added complete LLM01 OWASP Top 10 modules
 
 # ------------------------------------------------------------
 # LAB CODE (vagrant/) - loaded in this order; the order matters
