@@ -390,7 +390,7 @@ are no longer defined or deployed.
 
 | VM | IP | VLAN | OS / Box | Role |
 |---|---|---|---|---|
-| opnsense | 172.28.10.1 + VLAN gateways | 10/20/30/40/99 | OPNsense 24.7 KVM | Routing, firewall architecture, DHCP services |
+| opnsense | 172.28.10.1 + VLAN gateways | 10/20/30/40/99 | OPNsense (`solo2121/opnsense`) | Routing, firewall architecture, DHCP services |
 
 ---
 

@@ -18,6 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   AlmaLinux's catalog, the guides use the `solo2121/` Ubuntu box, and `docs/guides/own-boxes.md`
   says what VirtualBox users should save.
 
+### Fixed
+
+- Checked the documentation against the labs. Rewrote the workflow guides, which used VM names, paths and commands that did not exist, and corrected outdated box names, versions and addresses.
+
 ---
 
 ## [3.0.0] - 2026-12-26 — Repository release

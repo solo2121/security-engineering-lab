@@ -220,7 +220,7 @@ ENV['VAGRANT_DEFAULT_PROVIDER'] = 'libvirt'
 
 Vagrant.configure("2") do |config|
   # Use Ubuntu 24.04 LTS
-  config.vm.box = "generic/ubuntu2404"
+  config.vm.box = "solo2121/ubuntu-2404"  # add it first, see Quickstart Examples
   
   # Hostname
   config.vm.hostname = "devops-lab"

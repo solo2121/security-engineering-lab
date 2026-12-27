@@ -59,7 +59,7 @@ build a custom subset:
 Lab 1's `Vagrantfile` has a `LAB_PROFILE` system (`minimal`, `ad`, `web`,
 `cloud`, `llm`, `full`; default `ad`) — see the
 [AD base lab README](../../../labs/security/active-directory/base/README.md#lab-profiles).
-Its startup banner also documents a tested minimal set for 32 GiB hosts:
+On a 32 GiB host, this is a workable subset:
 
 | VM | Role | Memory |
 |---|---|---|
@@ -75,7 +75,7 @@ Its startup banner also documents a tested minimal set for 32 GiB hosts:
 **~31 GiB** and needs a host with 40 GiB or more.
 
 VMs outside the active profile are never defined, so `llm01` and
-`cloud-pentest` require a profile that includes them (`full`). Start only
+`cloud-pentest` require a profile that includes them (`full` covers both). Start only
 the subset you need by naming the VMs:
 
 ```bash

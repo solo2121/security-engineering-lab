@@ -27,7 +27,7 @@ The project is built with Vagrant, Ansible, Bash, and Python. GitHub Actions run
 > These labs include intentionally vulnerable systems and configurations for security testing. Run them only on an isolated host and virtual network. The lab networks must not have a route to production, personal, or public networks. Read the [Security Scope](./docs/security-scope.md) and [Emergency Isolation Runbook](./docs/architecture/emergency-isolation-runbook.md) before starting.
 
 > [!IMPORTANT]
-> **Supported hosts:** Linux with KVM/QEMU and libvirt is the main setup. VirtualBox is maintained for Intel/AMD x86_64 hosts running Linux, macOS, or Windows, but only the Linux VMs have boxes for it (see the platform table). **Apple Silicon (ARM64) is not supported.** See [Apple Silicon status](#apple-silicon-status).
+> **Supported hosts:** Linux with KVM/QEMU and libvirt is the main setup. VirtualBox is maintained for Intel/AMD x86_64 hosts running Linux, macOS, or Windows, but only the Linux VMs have boxes for it (see the platform table), and some of those public downloads may stop working when [HashiCorp closes its box service](docs/guides/own-boxes.md#after-december-31-2026) on 2026-12-31. **Apple Silicon (ARM64) is not supported.** See [Apple Silicon status](#apple-silicon-status).
 
 **Maintained by:** Miguel A. Carlo ([@solo2121](https://github.com/solo2121)) · **Status:** Active development · [Roadmap](./docs/project/roadmap.md) · [CHANGELOG](./CHANGELOG.md)
 
@@ -110,7 +110,7 @@ the [Packer templates](tools/packer/README.md) in this repository:
 | `solo2121/ubuntu-2404`, `solo2121/rocky-10`, `solo2121/almalinux-10`, `solo2121/kali-rolling`, `solo2121/opnsense` | Downloaded on the first `vagrant up` |
 | `solo2121/windows-11`, `solo2121/windows-server-2022` | You [build them yourself](docs/guides/windows-boxes.md) |
 
-VirtualBox uses public boxes. See [using my own boxes](docs/guides/own-boxes.md).
+VirtualBox uses public boxes, so read [what changes after December 31, 2026](docs/guides/own-boxes.md#after-december-31-2026). See also [using my own boxes](docs/guides/own-boxes.md).
 
 ## Try the LLM lab without a VM
 
@@ -250,9 +250,10 @@ For more detail, see [Provisioning Philosophy](./docs/architecture/architecture.
 
 | Check | What it covers | Runs |
 |---|---|---|
-| CI | black, ruff and mypy, pytest with a 70% product-code coverage floor, Bats, ShellCheck, secret scanning, `vagrant validate`, documentation and reference checks | Every push |
-| CodeQL | Static analysis of the Python code | Every push |
-| LLM lab container | Image build, boot, smoke test, and secure-default checks | Every push |
+| CI | black, ruff and mypy, pytest with a 70% product-code coverage floor, Bats, ShellCheck, secret scanning, `vagrant validate`, documentation and reference checks | Pushes and pull requests to `main` |
+| CodeQL | Static analysis of the Python code | Pushes, pull requests, and weekly |
+| LLM lab container | Image build, boot, smoke test, and secure-default checks | Pushes and pull requests to `main` |
+| Box availability | Checks that the boxes the labs use can still be downloaded | Weekly |
 | Full VM deployment | Runs `vagrant up` for a lab on a real host | Locally by the maintainer, not in CI |
 
 A passing CI run does not mean every VM has been started and tested. CI checks the items listed above, but full lab deployments are still tested on a real host. Each lab README explains its requirements and known issues.
@@ -315,7 +316,7 @@ Before deploying anything, read the [Security Scope](./docs/security-scope.md), 
 - The Windows Server Hardening Lab is an experimental `v0.1.0` MVP.
 - The LLM lab's injection filter uses heuristics. Its offline mock model is deliberately gullible, so results will differ when using a real model. Ollama support has only been tested against a stub server.
 - CI starts the LLM lab container, but it does not start the VMs or deploy every lab on every push.
-- Third-party Vagrant boxes can change independently of this repository.
+- Third-party Vagrant boxes, which VirtualBox users depend on, can change or disappear independently of this repository.
 
 The [Known limitations](./docs/known-limitations.md) page has the full list.
 

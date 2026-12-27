@@ -31,40 +31,12 @@ virsh nodeinfo                 # Hypervisor info
 # CPU: 16 cores available
 # RAM: 32GB available
 # Disk: 500GB available SSD
-# Can run: Full AD pentest lab (10 VMs) + DevOps lab (3 core VMs)
+# Can run: the `ad` profile of the AD lab (~21GB). Don't run a second lab at the same time.
 ```
 
-### Storage Planning
+### Planning
 
-| Lab | VMs | Est. Disk/VM | Total Disk | Build Time |
-|-----|-----|--------------|-----------|-----------|
-| DevOps Linux | 3 | 20GB | 60GB | 15-20 min |
-| AD Pentest | 11 | 25-40GB | 250-350GB | 60-90 min |
-| Both Labs | 14 | Mixed | 310-410GB | 120+ min |
-
-### Memory Planning
-
-```bash
-# Recommended allocation per VM type
-
-# Linux control plane: 2GB base + 1GB per role
-# Kubernetes control plane: 4GB minimum
-# Kubernetes worker: 2GB minimum
-
-# Windows Server: 4-8GB minimum
-# Domain Controller: 4GB minimum
-# Workstations: 2GB minimum
-
-# Example 32GB system allocation:
-# - DevOps control: 4GB
-# - DevOps worker 1: 2GB
-# - DevOps worker 2: 2GB
-# - DC: 4GB
-# - Kali: 4GB
-# - SQL Server: 4GB
-# - Others: 8GB
-# Total: ~28GB (leaving 4GB for host OS)
-```
+VM counts, memory and disk space for every profile are in the [resource planning table](../../../README.md#resource-planning-and-profiles). Each lab's README lists its VMs.
 
 ---
 
@@ -74,7 +46,7 @@ virsh nodeinfo                 # Hypervisor info
 
 ```bash
 # 1. Navigate to lab
-cd ~/labs/security-engineering-lab/labs/infrastructure/devops-linux-lab
+cd ~/security-engineering-lab/labs/infrastructure/devops-linux-lab
 
 # 2. Review configuration
 cat Vagrantfile | head -50
@@ -108,8 +80,8 @@ sudo virsh vol-list --pool default
 ### Phase 3: VM Creation (15-20 minutes)
 
 ```bash
-# 1. Start lab with verbose logging
-VAGRANT_LOG=info vagrant up > deployment.log 2>&1 &
+# 1. Start all DevOps lab VMs (the default profile starts only two)
+LAB_PROFILE=full VAGRANT_LOG=info vagrant up > deployment.log 2>&1 &
 
 # 2. Monitor in separate terminal
 watch -n 5 'vagrant status'
@@ -138,11 +110,10 @@ vagrant ssh devops-1
 
 # Inside VM:
 # - Check nodes
-kubectl get nodes -o wide
-kubectl get nodes -o custom-columns=NAME:.metadata.name,STATUS:.status.conditions[].status,ROLES:.metadata.labels.node-role\.kubernetes\.io/control-plane
+sudo k3s kubectl get nodes -o wide
 
 # - Check system pods
-kubectl get pods -A
+sudo k3s kubectl get pods -A
 
 # - Check resources
 free -h
@@ -188,7 +159,7 @@ Phase 3: Client/Attacker Systems (Once DC is ready)
 ### Phase 1: Domain Controller Deployment (30-45 minutes)
 
 ```bash
-cd ~/labs/security-engineering-lab/labs/security/active-directory/base
+cd ~/security-engineering-lab/labs/security/active-directory/base
 
 # 1. Start ONLY the Domain Controller
 vagrant up dc01
@@ -197,17 +168,15 @@ vagrant up dc01
 # (the AD base lab sets an empty libvirt prefix, so its domains are named exactly like the VMs: dc01, kali, ...)
 watch -n 10 'virsh dominfo dc01 | grep -E "State|CPU"'
 
-# 3. Check DC readiness
-vagrant winrm-command "Test-Path C:\DC-FINAL.txt" --elevated 2>/dev/null
-# Expected: Error initially, then success once ready
+# 3. Check DC readiness (True once provisioning has finished)
+vagrant winrm -e -c "Test-Path C:\DC-FINAL.txt" dc01
 
 # 4. Verify DC services when ready
-vagrant winrm-command "Get-AdDomain" --elevated
-# Expected: Domain: lab.local
+vagrant winrm -e -c "Get-ADDomain" dc01
+# Expected: DNSRoot lab.local
 
-# 5. Verify DNS
-nslookup dc01.lab.local 172.28.128.21
-# Expected: Address: 172.28.128.21
+# 5. Verify DNS, from Kali once it is up
+vagrant ssh kali -c 'nslookup dc01.lab.local 172.28.128.21'
 
 # 6. Create deployment checkpoint
 virsh snapshot-create-as --domain dc01 ready-for-clients \
@@ -217,18 +186,15 @@ virsh snapshot-create-as --domain dc01 ready-for-clients \
 ### Phase 2: Services Deployment (20-30 minutes)
 
 ```bash
-# 1. Start CA and DB (parallel)
+# 1. Start CA and DB
 vagrant up ca01-esc db01
 
 # 2. Monitor both
 watch -n 10 'virsh list | grep -E "ca01-esc|db01"'
 
 # 3. Verify services
-# Check CA:
-vagrant winrm-command "certutil -dcinfo" --elevated
-
-# Check DB:
-vagrant winrm-command "Get-SqlInstance" --elevated
+vagrant winrm -e -c "certutil -ping" ca01-esc
+vagrant winrm -c "Get-Service MSSQL*" db01
 
 # 4. Wait for stability
 sleep 300
@@ -247,15 +213,7 @@ vagrant up kali
 # 2. Deploy domain clients
 vagrant up win11 linux01
 
-# 3. Deploy remaining systems
-vagrant up llm01 cloud-pentest
-
-# 4. Full lab startup (from snapshot if exists)
-# Option A: Clean start
-vagrant up
-
-# Option B: Selective start (to save resources)
-vagrant up dc01 kali
+# 3. Deploy remaining systems (not in the default profile)
 LAB_PROFILE=full vagrant up llm01 cloud-pentest
 ```
 
@@ -265,24 +223,16 @@ LAB_PROFILE=full vagrant up llm01 cloud-pentest
 # 1. Verify all VMs
 vagrant status
 
-# 2. Test Kali attacker connectivity
+# 2. Test DNS and reachability from Kali
 vagrant ssh kali -c 'nslookup dc01.lab.local 172.28.128.21'
+vagrant ssh kali -c 'ping -c 1 172.28.128.21'  # DC
+vagrant ssh kali -c 'ping -c 1 172.28.128.23'  # DB
 
-# 3. Test AD queries
-vagrant ssh kali -c 'net user /domain' 2>/dev/null
+# 3. Validate optional services, if you started them
+vagrant ssh kali -c 'curl -s http://172.28.128.60:8000/health'
+vagrant ssh kali -c 'curl -s http://172.28.128.80:4566/_localstack/health'
 
-# 4. Verify network segmentation
-vagrant ssh kali -c 'ping -c 1 172.28.128.21'  # DC should respond
-vagrant ssh kali -c 'ping -c 1 172.28.128.23'  # DB should respond
-
-# 5. Validate critical services
-# LLM endpoint
-curl http://172.28.128.60:8000/health
-
-# Cloud platform
-curl http://172.28.128.80:4566/_localstack/health
-
-# 6. Record lab state
+# 4. Record lab state
 echo "Lab deployed: $(date)" > lab-status.txt
 vagrant status >> lab-status.txt
 ```
@@ -331,53 +281,28 @@ echo "CPU:"
 nproc
 echo
 
-# Check services
-echo "=== Service Endpoints ==="
-curl -s http://localhost:3000/api/health | jq . || echo "Grafana: Not accessible"
-curl -s http://localhost:9090/api/v1/status/config | jq . || echo "Prometheus: Not accessible"
-
 EOF
 
 chmod +x validate-lab.sh
 ./validate-lab.sh
 ```
 
-### Network Connectivity Tests
+### Network Connectivity Tests (AD base lab)
 
 ```bash
-# Test DNS resolution
-for host in dc01 kali win11 db01; do
-  echo "Testing $host..."
-  nslookup $host.lab.local 172.28.128.21 2>/dev/null | grep "Address"
+vagrant ssh kali -c '
+for ip in 172.28.128.21 172.28.128.23; do
+  ping -c 1 -W 2 $ip >/dev/null && echo "$ip OK" || echo "$ip FAIL"
 done
-
-# Test ping connectivity
-for ip in 172.28.128.10 172.28.128.21 172.28.128.23; do
-  echo -n "Pinging $ip: "
-  ping -c 1 -W 2 $ip >/dev/null 2>&1 && echo "OK" || echo "FAIL"
-done
-
-# Test service ports
-for port in 53 389 3389 1433 8080; do
-  echo -n "Port $port: "
-  timeout 2 bash -c "</dev/tcp/localhost/$port" >/dev/null 2>&1 && echo "OPEN" || echo "CLOSED"
-done
+nmap -p 53,88,389,445,3389 172.28.128.21'
 ```
 
 ### Security Verification
 
 ```bash
-# Verify domain join
-vagrant winrm-command "Get-ADComputer -Filter * -Server dc01" --elevated
-
-# Verify user accounts
-vagrant winrm-command "Get-ADUser -Filter * -Server dc01" --elevated
-
-# Verify certificate services
-vagrant winrm-command "certutil -ca.ca" --elevated
-
-# Verify SQL Server
-vagrant winrm-command "sqlcmd -Q 'SELECT @@VERSION;'" --elevated
+vagrant winrm -e -c "Get-ADComputer -Filter *" dc01
+vagrant winrm -e -c "Get-ADUser -Filter *" dc01
+vagrant winrm -e -c "certutil -ping" ca01-esc
 ```
 
 ---
@@ -446,7 +371,7 @@ vagrant up dc01 kali
 LAB_PROFILE=full vagrant up llm01 cloud-pentest
 
 # Monitor resource impact
-free -h before_and_after
+free -h
 ```
 
 ---
@@ -506,7 +431,6 @@ watch -n 30 'free -h && echo "---" && df -h /var/lib/libvirt/images'
 
 # 4. Clean up temporary files
 vagrant box prune
-docker system prune -a
 ```
 
 ---
@@ -531,26 +455,15 @@ sudo qemu-img info /var/lib/libvirt/images/dc01_disk0.qcow2
 
 # Last resort: rebuild
 vagrant destroy dc01
-vagrant box prune
 vagrant up dc01
 ```
 
 ### Issue: Network Issues After DC Boot
 
 ```bash
-# Restart network
-virsh net-destroy default
-virsh net-start default
-
-# Check DNS
-nslookup dc01.lab.local 172.28.128.21
-
-# Fix DNS on clients
-for vm in kali win11; do
-  vagrant ssh $vm -c 'sudo netplan set ethernets.eth1.dhcp4-overrides.use-dns=false'
-  vagrant ssh $vm -c 'sudo netplan set ethernets.eth1.nameservers.addresses=[172.28.128.21]'
-  vagrant ssh $vm -c 'sudo netplan apply'
-done
+virsh net-list --all
+vagrant ssh kali -c 'ip addr; nslookup dc01.lab.local 172.28.128.21'
+vagrant reload <vm-name>
 ```
 
 ### Issue: Out of Memory During Deployment
@@ -589,5 +502,4 @@ watch -n 2 'free -h'
 
 ---
 
-**Last Updated:** 2026-05-30  
-**Status:** Active & Maintained
+**Last Updated:** 2026-12-27
