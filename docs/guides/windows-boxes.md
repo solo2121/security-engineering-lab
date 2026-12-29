@@ -39,8 +39,9 @@ vagrant box list | grep windows
 Run the lab as usual, with `vagrant up` or `scripts/vagrant_manager.py`. There is
 nothing to set.
 
-If a box is missing, Vagrant stops with an error that names a file under
-`tools/packer/`. Build that box and try again.
+If a box is missing, `vagrant up` stops for that VM and shows where to download
+the ISO and which `build.sh` command to run. Other commands, and VMs you already
+created, work as before.
 
 A VM that already exists keeps the disk it was created from. To move it to your
 box, destroy it and create it again. This erases the VM, and the domain
@@ -48,14 +49,13 @@ controller takes the whole domain with it, so destroy the Windows VMs together.
 
 ## Windows 11 in the lab
 
-The workstation is `win11`, with the IP
-address (`172.28.128.30`, or `172.28.20.30` in the segmented lab) and 4 GB of RAM.
+The workstation is `win11`, with 4 GB of RAM. Its IP address is `172.28.128.30`,
+or `172.28.20.30` in the segmented lab.
 
 - Windows 11 asks for SMB signing by default, so SMB relay against it can fail.
 - EternalBlue doesn't work against it.
 - The template skips the TPM and Secure Boot checks. Microsoft doesn't support
   that, so keep it to lab work.
-- I haven't built this template or run the lab with it yet.
 
 ## Using a different box
 

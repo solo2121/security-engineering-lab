@@ -64,9 +64,45 @@ def _add(tmp_path, owner, provider):
     (box / "metadata.json").write_text("{}")
 
 
+# Stand-ins for a Vagrant machine definition. "trigger" records the block that
+# would run before "vagrant up".
 _URL = (
-    "B = Struct.new(:box, :box_url); v = Struct.new(:vm).new(B.new(ARGV[1])); " "set_own_box_url(v); print v.vm.box_url"
+    "B = Struct.new(:box, :box_url); T = Object.new; def T.before(*); end; "
+    "v = Struct.new(:vm, :trigger).new(B.new(ARGV[1]), T); set_own_box_url(v); print v.vm.box_url"
 )
+
+_UP = """
+module Vagrant; module Errors; class VagrantError < StandardError
+  def initialize; super(error_message); end
+end; end; end
+T = Object.new
+def T.before(_command)
+  @block = yield(self)
+end
+def T.ruby(&block)
+  @ruby = block
+end
+def T.run(state)
+  @ruby&.call(nil, Struct.new(:state).new(Struct.new(:id).new(state)))
+end
+B = Struct.new(:box, :box_url)
+set_own_box_url(Struct.new(:vm, :trigger).new(B.new('solo2121/windows-11'), T))
+begin
+  T.run(ARGV[1].to_sym)
+rescue Vagrant::Errors::VagrantError => e
+  print e.message
+end
+"""
+
+
+def _up(tmp_path, state):
+    return subprocess.run(
+        ["ruby", "-e", f"load ARGV[0]; {_UP}", str(ROOT / "labs" / "boxes.rb"), state],
+        env={"PATH": os.environ["PATH"], "VAGRANT_HOME": str(tmp_path)},
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
 
 
 def _url(tmp_path, box):
@@ -96,13 +132,19 @@ def test_linux_boxes_come_from_the_catalogs(tmp_path):
 
 
 @pytest.mark.skipif(shutil.which("ruby") is None, reason="needs ruby")
-def test_missing_windows_box_points_to_tools_packer(tmp_path):
-    built = "/tools/packer/windows-11/output/windows-11-libvirt.box"
-    assert _url(tmp_path, "solo2121/windows-11").endswith(built)
+def test_missing_windows_box_says_how_to_build_it(tmp_path):
+    if (ROOT / "tools/packer/windows-11/output/windows-11-libvirt.box").exists():
+        pytest.skip("windows-11 is built in this copy")
+    message = _up(tmp_path, "not_created")
+    assert "./build.sh windows-11" in message
+    assert "evaluate-windows-11-enterprise" in message
+    # A VirtualBox copy doesn't help libvirt.
     _add(tmp_path, "solo2121", "virtualbox")
-    assert _url(tmp_path, "solo2121/windows-11").endswith(built)
+    assert "./build.sh windows-11" in _up(tmp_path, "not_created")
+    # An existing VM starts as before.
+    assert _up(tmp_path, "shutoff") == ""
     _add(tmp_path, "solo2121", "libvirt")
-    assert _url(tmp_path, "solo2121/windows-11") == ""
+    assert _up(tmp_path, "not_created") == ""
 
 
 def test_labs_need_no_third_party_windows_box():
