@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- The DevOps lab's workers and Ansible nodes now keep the box's 30 GB disk. Existing VMs don't change.
 - `vagrant up` now explains how to build a Windows box that's missing, instead of failing with a
   download error.
 - `linux01`, `llm01`, `cloud-pentest` and `juice-shop` now run Ubuntu 24.04 from `solo2121/ubuntu-2404`.

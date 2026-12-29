@@ -2,8 +2,10 @@
 # define_vm: network, hardware, hosts file and base provisioning, then the role.
 # Loaded in order by the Vagrantfile (require_relative); see vagrant/README.md.
 
-# The solo2121 Ubuntu box has a 30 GB disk, too small for the cluster and CI
-# machines. Give them 64 GB and grow the LVM volume to match.
+# The solo2121 Ubuntu box has a 30 GB disk. That is enough for most VMs; the ones
+# that collect container images and builds get 64 GB, with the LVM volume grown
+# to match.
+ROLES_WITH_BIG_DISK = %w[master cicd kind k3d].freeze
 def grow_own_ubuntu_disk(vm)
   return unless PROVIDER == :libvirt
 
@@ -56,7 +58,7 @@ def define_vm(config, name, cfg)
       configure_virtualbox(vm, memory: cfg[:memory] || 1024, cpus: cfg[:cpus] || 1)
     end
 
-    grow_own_ubuntu_disk(vm) if cfg[:box] == "solo2121/ubuntu-2404" && cfg[:role] != "lab"
+    grow_own_ubuntu_disk(vm) if cfg[:box] == "solo2121/ubuntu-2404" && ROLES_WITH_BIG_DISK.include?(cfg[:role])
 
     # Attach extra disks for lab VMs
     attach_disks(vm, name) if LINUX_LABS.key?(name)
