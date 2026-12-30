@@ -86,7 +86,8 @@ EOF
               install -D -m 644 "$HARBOR_CA" /etc/rancher/k3s/harbor-ca.crt
               printf '%s\n' "$MARKER" 'configs:' "  \"$MASTER:30001\":" '    tls:' \
                 '      ca_file: /etc/rancher/k3s/harbor-ca.crt' > "$REGISTRIES"
-              systemctl try-restart k3s-agent
+              # A new worker has no agent yet; it reads these files when it is installed.
+              if systemctl is-active --quiet k3s-agent; then systemctl restart k3s-agent; fi
             fi
           fi
 
