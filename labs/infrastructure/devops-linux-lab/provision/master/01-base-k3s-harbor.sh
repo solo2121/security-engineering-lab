@@ -231,10 +231,10 @@ EOF
           transition_state "cluster_ready"
 
           mkdir -p /vagrant
-          if [ ! -f "$TOKEN_PATH" ]; then
-            cp /var/lib/rancher/k3s/server/node-token "$TOKEN_PATH"
-            chmod 644 "$TOKEN_PATH"
-          fi
+          # Always overwrite: a token left by an earlier cluster arrives with the
+          # synced folder, and workers can't join with it.
+          cp /var/lib/rancher/k3s/server/node-token "$TOKEN_PATH"
+          chmod 644 "$TOKEN_PATH"
           touch "$CLUSTER_READY"
 
           cat > /vagrant/.cluster_state.json.tmp <<EOF
