@@ -36,7 +36,7 @@ def define_vm(config, name, cfg)
       vm.trigger.after :up do |t|
         t.name = "Pull cluster handoff files from #{name} to host"
         t.ruby do |_env, machine|
-          %w[.cluster_state.json .k3s_token .cluster_ready].each do |f|
+          %w[.cluster_state.json .k3s_token .cluster_ready .harbor-ca.crt].each do |f|
             data = +""
             begin
               machine.communicate.execute("cat /vagrant/#{f} 2>/dev/null", error_check: false) do |type, out|

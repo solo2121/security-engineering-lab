@@ -448,7 +448,8 @@ Checks: RAM, CPU, disk, installed tools, VM states, Kubernetes cluster health, C
 1. Terraform / OpenTofu provisions infrastructure definitions.
 2. Vagrant bootstraps VMs with k3s and Docker.
 3. Harbor installs with airgap image seeding (40+ images).
-4. K3s `registries.yaml` configured to pull from Harbor.
+4. K3s `registries.yaml` configured to pull from Harbor. Workers receive Harbor's CA certificate
+   when they are provisioned after `devops-1`.
 5. Kyverno, Falco, Cert-Manager deploy via Helm.
 6. Prometheus + Grafana + Loki observability stack deploys.
 7. Argo CD installs with clean CRD removal and NodePort access.

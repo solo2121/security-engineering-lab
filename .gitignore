@@ -212,6 +212,7 @@ labs/infrastructure/devops-linux-lab/.cluster_state.json
 labs/infrastructure/devops-linux-lab/.cluster_state.json.tmp
 labs/infrastructure/devops-linux-lab/.cluster_ready
 labs/infrastructure/devops-linux-lab/.k3s_token
+labs/infrastructure/devops-linux-lab/.harbor-ca.crt
 labs/infrastructure/devops-linux-lab/kubeconfig.yaml
 labs/infrastructure/devops-linux-lab/lab.env
 labs/infrastructure/devops-linux-lab/ansible_key.pub

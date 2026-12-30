@@ -74,6 +74,22 @@ EOF
           fi
           TOKEN=$(cat "$TOKEN_FILE")
 
+          # Trust Harbor's CA, so pods on this worker can pull from the lab registry.
+          # A registries.yaml that you wrote yourself is left alone.
+          HARBOR_CA=/vagrant/.harbor-ca.crt
+          REGISTRIES=/etc/rancher/k3s/registries.yaml
+          MARKER="# managed by the lab"
+          if [ -s "$HARBOR_CA" ]; then
+            if [ -f "$REGISTRIES" ] && ! grep -qx "$MARKER" "$REGISTRIES"; then
+              echo "WARNING: $REGISTRIES exists and was left unchanged"
+            elif ! cmp -s "$HARBOR_CA" /etc/rancher/k3s/harbor-ca.crt || [ ! -f "$REGISTRIES" ]; then
+              install -D -m 644 "$HARBOR_CA" /etc/rancher/k3s/harbor-ca.crt
+              printf '%s\n' "$MARKER" 'configs:' "  \"$MASTER:30001\":" '    tls:' \
+                '      ca_file: /etc/rancher/k3s/harbor-ca.crt' > "$REGISTRIES"
+              systemctl try-restart k3s-agent
+            fi
+          fi
+
           if systemctl is-active --quiet k3s-agent 2>/dev/null; then
             echo "Worker already joined"
             exit 0

@@ -474,6 +474,8 @@ EOF
 
             echo "Configuring K3s containerd registry via Python writer..."
             mkdir -p /etc/rancher/k3s
+            # The Harbor chart signs its certificate with its own CA.
+            kubectl -n harbor get secret harbor-nginx -o jsonpath='{.data.ca\.crt}' | base64 -d > /etc/rancher/k3s/harbor-ca.crt
 
             export MASTER_IP_VAL="${MASTER_IP}"
             export HARBOR_PROJECT_VAL="${HARBOR_PROJECT}"
@@ -519,7 +521,7 @@ EOF
         configs:
           "{master_ip}:30001":
             tls:
-              insecure_skip_verify: true
+              ca_file: /etc/rancher/k3s/harbor-ca.crt
             auth:
               username: admin
               password: {harbor_pass}
@@ -595,6 +597,12 @@ PYEOF
             echo "=========================================="
 
             transition_state "harbor_installed"
+          fi
+
+          # Hand Harbor's CA to the workers. Only the public certificate leaves the cluster.
+          rm -f /vagrant/.harbor-ca.crt
+          if kubectl -n harbor get secret harbor-nginx >/dev/null 2>&1; then
+            kubectl -n harbor get secret harbor-nginx -o jsonpath='{.data.ca\.crt}' | base64 -d > /vagrant/.harbor-ca.crt
           fi
 
           grep -q "${MASTER_IP}" /etc/rancher/k3s/k3s.yaml || sed -i "s/127.0.0.1/${MASTER_IP}/g" /etc/rancher/k3s/k3s.yaml

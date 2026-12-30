@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Fixed DevOps workers being unable to pull from Harbor (`x509: certificate signed by unknown
+  authority`). They now trust Harbor's CA, and `devops-1` verifies it too.
 - Fixed DevOps workers failing to join a rebuilt cluster because the token from the old one was kept.
 - The DevOps lab's workers and Ansible nodes now keep the box's 30 GB disk. Existing VMs don't change.
 - `vagrant up` now explains how to build a Windows box that's missing, instead of failing with a
