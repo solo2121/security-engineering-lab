@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- The DevOps lab VMs that grow their root disk now grow it to 40 GB, not 64 GB. Existing VMs
+  don't change.
 - Ruff now also runs the bugbear (`B`) rules and no longer ignores bare `except`.
 - Fixed Falco crash-looping on the DevOps lab. It now installs chart 9.2.2 with the `modern_ebpf`
   driver instead of compiling a kernel module, and the Falco exercises match its rules.

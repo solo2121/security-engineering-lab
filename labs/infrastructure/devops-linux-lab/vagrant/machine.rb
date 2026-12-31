@@ -3,13 +3,13 @@
 # Loaded in order by the Vagrantfile (require_relative); see vagrant/README.md.
 
 # The solo2121 Ubuntu box has a 30 GB disk. That is enough for most VMs; the ones
-# that collect container images and builds get 64 GB, with the LVM volume grown
+# that collect container images and builds get 40 GB, with the LVM volume grown
 # to match.
 ROLES_WITH_BIG_DISK = %w[master cicd kind k3d].freeze
 def grow_own_ubuntu_disk(vm)
   return unless PROVIDER == :libvirt
 
-  vm.vm.provider(:libvirt) { |lv| lv.machine_virtual_size = 64 }
+  vm.vm.provider(:libvirt) { |lv| lv.machine_virtual_size = 40 }
   vm.vm.provision "shell", name: "grow-root-disk", path: "provision/common/grow-root.sh"
 end
 
