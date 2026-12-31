@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Fixed the DevOps lab's `validate-lab.sh`, which stopped after its first check. It now runs the
+  cluster checks on `devops-1`.
 - Fixed DevOps workers being unable to pull from Harbor (`x509: certificate signed by unknown
   authority`). They now trust Harbor's CA, and `devops-1` verifies it too.
 - Fixed DevOps workers failing to join a rebuilt cluster because the token from the old one was kept.

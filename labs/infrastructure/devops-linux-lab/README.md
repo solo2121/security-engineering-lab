@@ -433,13 +433,14 @@ ansible-playbook your-playbook.yml -i inventory/
 
 ## Validate the Lab
 
-Run the automated health check after deployment:
+Run the automated health check on your host after deployment:
 
 ```bash
 ./scripts/validate-lab.sh
 ```
 
-Checks: RAM, CPU, disk, installed tools, VM states, Kubernetes cluster health, CIS Kubernetes Benchmark compliance (kube-bench), network connectivity, service availability.
+Checks: host RAM, CPU, disk and network, VM states, then on `devops-1` the nodes, pods, Harbor and the
+CIS Kubernetes Benchmark (kube-bench). It exits with an error if any check fails.
 
 ---
 
