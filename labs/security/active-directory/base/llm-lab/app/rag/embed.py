@@ -66,4 +66,4 @@ def validate(vec: List[float], dim: "int | None" = None) -> bool:
 
 
 def cosine(a: List[float], b: List[float]) -> float:
-    return sum(x * y for x, y in zip(a, b))
+    return sum(x * y for x, y in zip(a, b, strict=False))

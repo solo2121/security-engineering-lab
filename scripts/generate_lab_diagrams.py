@@ -257,7 +257,7 @@ def build_vlan() -> str:
 
     card_h, step, cards_y = 66, 74, panel_y + 82
     panel_h = 82 + 4 * step + 4
-    for x, (vlan, name, accent) in zip(xs, VLANS):
+    for x, (vlan, name, accent) in zip(xs, VLANS, strict=True):
         c.rect(x, panel_y, col_w, panel_h, PANEL, accent, 1.6, 14, stroke_opacity=0.85)
         c.text(x + 18, panel_y + 30, f"VLAN {vlan}", 18, accent, 700)
         c.text(x + 18, panel_y + 51, name, 13, TEXT, 600)

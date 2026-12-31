@@ -31,13 +31,17 @@ exclude = [
 # Keep this aligned with the flake8 --extend-ignore list in
 # .pre-commit-config.yaml / .github/workflows/ci.yml so ruff and flake8
 # don't disagree about what's "real" vs. stylistic.
-select = ["E", "F", "W"]
+# B is flake8-bugbear: likely bugs, such as a lost exception cause.
+select = ["E", "F", "W", "B"]
 ignore = [
     "E501", # line too long — handled by formatter, not a hard rule here
     "E711", # comparison to None — some tooling intentionally uses ==
     "E712", # comparison to True/False — same as above
-    "E722", # bare except — intentional in some security/monitoring scripts
 ]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI dependencies are meant to be called in argument defaults.
+extend-immutable-calls = ["app.secure.auth.require"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["F401", "F811"]

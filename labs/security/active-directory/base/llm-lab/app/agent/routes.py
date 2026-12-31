@@ -51,7 +51,7 @@ def _wrap(fn, *args):
     try:
         return fn(*args)
     except runner.ApprovalError as exc:
-        raise HTTPException(exc.status, exc.detail)
+        raise HTTPException(exc.status, exc.detail) from exc
 
 
 @router.get("/approvals")

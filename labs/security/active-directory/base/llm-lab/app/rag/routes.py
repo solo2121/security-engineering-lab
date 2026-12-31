@@ -46,7 +46,7 @@ def ingest(body: IngestRequest, who: auth.Principal = auth.require("rag:write"))
     try:
         doc = service.ingest_secure(service.store("secure"), who.tenant, body.title, body.text, body.source, who.user)
     except service.IngestRejected as exc:
-        raise HTTPException(422, str(exc))
+        raise HTTPException(422, str(exc)) from exc
     return _public(doc)
 
 
@@ -104,9 +104,9 @@ def query(body: QueryRequest, who: auth.Principal = auth.require("rag:read")) ->
     clean, _ = redact.scan_and_redact(body.question)
     try:
         out = service.query_secure(who.tenant, who.user, clean, body.k, body.max_tokens)
-    except Exception:
+    except Exception as exc:
         audit.LOG.record("provider_error", user=who.user, tenant=who.tenant, outcome="error", request_id=request_id)
-        raise HTTPException(502, "The model provider is unavailable.")
+        raise HTTPException(502, "The model provider is unavailable.") from exc
     used = out["usage"]["prompt_tokens"] + out["usage"]["completion_tokens"]
     limits.add_usage(who.user, used)
     audit.LOG.record(

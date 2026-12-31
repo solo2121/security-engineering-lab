@@ -60,9 +60,9 @@ def chat(body: SecureChatRequest, response: Response, who: auth.Principal = auth
     clean_prompt, in_found = redact.scan_and_redact(body.prompt)
     try:
         result = gateway.complete(clean_prompt, body.max_tokens)
-    except Exception:  # provider errors must not leak internals
+    except Exception as exc:  # provider errors must not leak internals
         audit.LOG.record("provider_error", user=who.user, tenant=who.tenant, outcome="error", request_id=request_id)
-        raise HTTPException(502, "The model provider is unavailable.")
+        raise HTTPException(502, "The model provider is unavailable.") from exc
 
     answer, out_found = redact.scan_and_redact(result.text)
     used = result.prompt_tokens + result.completion_tokens

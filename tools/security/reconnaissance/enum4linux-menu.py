@@ -155,7 +155,7 @@ def interactive_menu(target: str, custom_options: List[str]) -> None:
         print(f"\nTarget: {target}\n")
         print("Select the checks you want to run. 0 to launch enum4linux.\n")
 
-        for idx, (desc, short, long) in enumerate(OPTIONS, 1):
+        for idx, (desc, short, _) in enumerate(OPTIONS, 1):
             marker = "[✓]" if short in selected else "[ ]"
             print(f"{idx:>2}. {marker} {desc}")
 

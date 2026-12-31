@@ -333,7 +333,7 @@ jobs:
           flake8 \
             --max-line-length=120 \
             --extend-ignore=E501,W503,E302,E303,W291,W293,E711,E712,\
-          E128,W292,F401,E722,F811,E305 \
+          E128,W292,F401,F811,E305 \
             --exclude=.git,__pycache__ \
             $(find . -name "*.py" -not -path "./.git/*") \
             || true
@@ -457,7 +457,7 @@ jobs:
   #
   # The code is formatted with black and clean under ruff and mypy, so these
   # checks now fail the build instead of only reporting. ruff selects only
-  # the E, F and W rules and mypy is held to a strict standard only on
+  # the E, F, W and B rules and mypy is held to a strict standard only on
   # tools/lib (see pyproject.toml), so a failure here is a real regression,
   # not a style preference. Run `make format typecheck` before you push.
   # ---------------------------------------------------------------------------

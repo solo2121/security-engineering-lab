@@ -34,7 +34,7 @@ lint:
 		--exclude=SC1091,SC2034,SC2155,SC2207
 	@echo "==> flake8 (informational)"
 	@flake8 --max-line-length=120 \
-		--extend-ignore=E501,W503,E302,E303,W291,W293,E711,E712,E128,W292,F401,E722,F811,E305 \
+		--extend-ignore=E501,W503,E302,E303,W291,W293,E711,E712,E128,W292,F401,F811,E305 \
 		--exclude=.git,__pycache__ $$(find . -name "*.py" -not -path "./.git/*") || true
 
 format:

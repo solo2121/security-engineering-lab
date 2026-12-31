@@ -80,7 +80,7 @@ def resolve_sandbox_path(user_path: str) -> Path:
     candidate = (config.SANDBOX_DIR / user_path.lstrip("/")).resolve()
     try:
         candidate.relative_to(config.SANDBOX_DIR.resolve())
-    except ValueError:
+    except ValueError as exc:
         logger.warning("blocked_path_traversal", extra={"attempted_path": user_path})
         raise HTTPException(
             status_code=400,
@@ -89,7 +89,7 @@ def resolve_sandbox_path(user_path: str) -> Path:
                 "In a real deployment this request would have read an "
                 "arbitrary file; here it is refused and logged instead."
             ),
-        )
+        ) from exc
     return candidate
 
 

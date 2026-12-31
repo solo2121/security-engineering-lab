@@ -410,7 +410,7 @@ def build_overview() -> str:
     c.rect(600 - 138, rail_y - 15, 276, 30, BG, LINE, 1.2, 15)
     c.text(600, rail_y + 5, "Independent lab environments", 14, TEXT, 600, "middle")
 
-    for x, lab in zip(xs, LABS):
+    for x, lab in zip(xs, LABS, strict=True):
         c.rect(x, card_y, card_w, card_h, PANEL, lab.accent, 1.6, 14, stroke_opacity=0.85)
         draw_tag(c, x, card_y, lab, card_w)
         c.text(x + 18, card_y + 76, lab.title[0], 20, TEXT, 700)
@@ -465,7 +465,7 @@ def build_detail() -> str:
     c.rect(800 - 132, rail_y - 14, 264, 28, BG, LINE, 1.2, 14)
     c.text(800, rail_y + 5, "Independent lab environments", 13, TEXT, 600, "middle")
 
-    for x, lab in zip(xs, LABS):
+    for x, lab in zip(xs, LABS, strict=True):
         c.rect(x, card_y, card_w, card_h, PANEL, lab.accent, 1.6, 14, stroke_opacity=0.85)
         draw_tag(c, x, card_y, lab, card_w)
         c.text(x + 18, card_y + 76, lab.detail_title, 18, TEXT, 700)
