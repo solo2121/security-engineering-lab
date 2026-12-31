@@ -21,12 +21,12 @@ case "$4" in
   *"get pods"*) printf 'default web 1/1 Running 0 1d\nkube-system job 0/1 Completed 0 1d\n' ;;
   *"get node devops-1"*) echo 192.168.121.10 ;;
   *"get svc"*) echo "harbor harbor NodePort 10.0.0.1 <none> 443:30001/TCP 1d" ;;
-  *kube-bench*) echo "== Summary total ==" ;;
+  *kube-bench*) echo "$BENCH" ;;
 esac
 """
 
 
-def _run(tmp_path, worker):
+def _run(tmp_path, worker, bench="== Summary total =="):
     lab = tmp_path / "lab" / "scripts"
     lab.mkdir(parents=True)
     shutil.copy(ROOT / SCRIPT, lab / "validate-lab.sh")
@@ -42,7 +42,7 @@ def _run(tmp_path, worker):
         (bin_dir / name).chmod(0o755)
     return subprocess.run(
         ["bash", str(lab / "validate-lab.sh")],
-        env={"PATH": f"{bin_dir}:{os.environ['PATH']}", "WORKER": worker},
+        env={"PATH": f"{bin_dir}:{os.environ['PATH']}", "WORKER": worker, "BENCH": bench},
         capture_output=True,
         text=True,
     )
@@ -62,3 +62,9 @@ def test_a_node_that_is_not_ready_fails(tmp_path):
     assert result.returncode == 1
     assert "only 1 of 2 ready" in result.stdout
     assert "Harbor is healthy" in result.stdout
+
+
+def test_a_kube_bench_error_is_not_reported_as_completed(tmp_path):
+    result = _run(tmp_path, "Ready", 'The Job "kube-bench-node" is invalid')
+    assert "kube-bench completed" not in result.stdout
+    assert "kube-bench didn't finish" in result.stdout

@@ -27,7 +27,8 @@ header() { echo -e "\n${BLUE}== $1 ==${NC}"; }
 # Run a command on devops-1. Only what it prints is returned, without the
 # Vagrantfile's startup banner.
 on_master() {
-    vagrant ssh devops-1 -c "echo __OUTPUT__; $1" 2>/dev/null |
+    # Without a terminal on stdin, ssh leaves your terminal's line endings alone.
+    vagrant ssh devops-1 -c "echo __OUTPUT__; $1" </dev/null 2>/dev/null |
         tr -d '\r' | sed '1,/^__OUTPUT__$/d'
 }
 
@@ -117,9 +118,11 @@ check_kubernetes() {
         return
     fi
     # A pod is healthy when it has finished, or is Running with all containers ready.
-    bad=$(awk '{ split($3, r, "/") } $4 != "Completed" && ($4 != "Running" || r[1] != r[2])' <<<"$pods")
+    # The "insecure" namespace is broken on purpose, so it isn't counted.
+    bad=$(awk '{ split($3, r, "/") }
+        $1 != "insecure" && $4 != "Completed" && ($4 != "Running" || r[1] != r[2])' <<<"$pods")
     if [ -z "$bad" ]; then
-        log_pass "Pods: all $(wc -l <<<"$pods") healthy"
+        log_pass "Pods: all $(grep -vc '^insecure ' <<<"$pods") healthy"
     else
         log_fail "Pods that aren't healthy:"
         awk '{print "    " $1 "/" $2 "  " $3 "  " $4}' <<<"$bad"
@@ -162,12 +165,12 @@ check_kube_bench() {
     local job="kube-bench-validate-$$" summary
     log_info "Running kube-bench (this can take a few minutes)..."
     summary=$(on_master "curl -sfL https://raw.githubusercontent.com/aquasecurity/kube-bench/main/job-node.yaml \
-        | sed 's/name: kube-bench\$/name: $job/' | sudo k3s kubectl apply -f - >/dev/null \
+        | sed 's/^  name: kube-bench-node\$/  name: $job/' | sudo k3s kubectl apply -f - >/dev/null \
         && sudo k3s kubectl wait --for=condition=complete --timeout=180s job/$job >/dev/null \
         && sudo k3s kubectl logs job/$job | grep -A4 '^== Summary total ==';
         sudo k3s kubectl delete job $job --ignore-not-found >/dev/null")
 
-    if [ -n "$summary" ]; then
+    if grep -q "^== Summary total ==" <<<"$summary"; then
         log_pass "kube-bench completed"
         awk '{print "    " $0}' <<<"$summary"
     else
