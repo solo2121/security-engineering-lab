@@ -221,7 +221,7 @@
             Add-ADGroupMember -Identity $g -Members $u.Name -ErrorAction SilentlyContinue
             Log "Added $($u.Name) to group: $g"
           } catch {
-            Log "WARNING: Could not add $($u.Name) to group $g: $_"
+            Log "WARNING: Could not add $($u.Name) to group ${g}: $_"
           }
         }
       }

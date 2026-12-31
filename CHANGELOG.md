@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- CI now checks the PowerShell scripts: syntax errors fail the build, and PSScriptAnalyzer findings
+  are reported.
+- Fixed a syntax error that stopped the VLAN lab's `dc-phase5` (users and groups) from running.
 - Fixed the DevOps lab's `validate-lab.sh`, which stopped after its first check. It now runs the
   cluster checks on `devops-1`.
 - Fixed DevOps workers being unable to pull from Harbor (`x509: certificate signed by unknown

@@ -5,6 +5,7 @@
 # Jobs:
 #   validate-vagrantfiles  — syntax check all three Vagrantfiles
 #   lint-shell-scripts     — shellcheck warnings and errors (blocks)
+#   lint-powershell        — syntax check (blocks) and PSScriptAnalyzer (informational)
 #   lint-python-scripts    — syntax check only (flake8 informational)
 #   modern-python-tooling  — ruff, black --check and mypy on tools/lib (blocks)
 #   security-scan          — bandit (blocks on tools/lib, informational elsewhere)
@@ -267,6 +268,22 @@ jobs:
             exit 1
           fi
           echo "All shell scripts passed"
+
+  # ---------------------------------------------------------------------------
+  # PowerShell — syntax errors block, PSScriptAnalyzer findings are reported
+  # ---------------------------------------------------------------------------
+  lint-powershell:
+    name: Check PowerShell Scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check syntax and run PSScriptAnalyzer
+        shell: pwsh
+        run: ./scripts/check_powershell.ps1
 
   # ---------------------------------------------------------------------------
   # Job 3: Python syntax check — style warnings are informational only
