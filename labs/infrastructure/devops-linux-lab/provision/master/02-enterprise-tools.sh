@@ -188,13 +188,12 @@
               helm repo add falcosecurity https://falcosecurity.github.io/charts --force-update || true
               helm repo update || true
               # modern_ebpf is built into Falco, so no kernel driver has to be compiled.
-              # K3s keeps its containerd socket under /run/k3s.
+              # Older Falco releases fail to load on recent Ubuntu 6.8 kernels.
               if helm upgrade --install falco falcosecurity/falco \
                 --namespace falco \
                 --create-namespace \
                 --version ${FALCO_VERSION} \
                 --set driver.kind=modern_ebpf \
-                --set collectors.containerd.socket=/run/k3s/containerd/containerd.sock \
                 --set falco.json_output=true \
                 --set falco.file_output.enabled=true \
                 --wait \

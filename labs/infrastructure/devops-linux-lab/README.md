@@ -94,7 +94,7 @@ IPs are auto-detected from your libvirt network at runtime.
 | Argo CD | 7.7.5 | GitOps continuous delivery |
 | Prometheus + Grafana | 68.3.0 | Metrics and dashboards |
 | Loki + Promtail | 3.2.1 | Log aggregation |
-| Falco | 4.21.3 | Runtime security |
+| Falco | 9.2.2 | Runtime security |
 | Kyverno | 3.3.7 | Policy enforcement |
 | Cert-Manager | 1.16.2 | TLS automation |
 | Terraform | 1.9.8 | Infrastructure as Code |

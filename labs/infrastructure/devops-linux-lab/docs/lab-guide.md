@@ -56,7 +56,7 @@ IPs are based on the libvirt network. The actual `MASTER_IP` is printed at `vagr
 | Harbor | Chart 1.14.0 |
 | Argo CD | 7.7.5 |
 | Prometheus Stack | 68.3.0 |
-| Falco | 4.21.3 |
+| Falco | 9.2.2 |
 | Kyverno | 3.3.7 |
 | Cert-Manager | 1.16.2 |
 | Terraform | 1.9.8 |
@@ -595,7 +595,7 @@ cat > /tmp/custom-rules.yaml << 'EOF'
 EOF
 
 helm repo add falcosecurity https://falcosecurity.github.io/charts
-helm upgrade falco falcosecurity/falco -n falco --version 4.21.3 --reuse-values \
+helm upgrade falco falcosecurity/falco -n falco --version 9.2.2 --reuse-values \
   --set-file 'customRules.custom_rules\.yaml=/tmp/custom-rules.yaml'
 ```
 

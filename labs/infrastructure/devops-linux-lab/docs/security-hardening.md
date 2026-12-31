@@ -267,8 +267,7 @@ sudo systemctl restart sshd
 ```bash
 helm repo add falcosecurity https://falcosecurity.github.io/charts
 helm upgrade --install falco falcosecurity/falco -n falco --create-namespace \
-  --version 4.21.3 --set driver.kind=modern_ebpf \
-  --set collectors.containerd.socket=/run/k3s/containerd/containerd.sock
+  --version 9.2.2 --set driver.kind=modern_ebpf
 kubectl logs -n falco -l app.kubernetes.io/name=falco -c falco -f
 ```
 
