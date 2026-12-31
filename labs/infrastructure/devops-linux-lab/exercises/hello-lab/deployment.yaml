@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-lab
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hello-lab
+  template:
+    metadata:
+      labels:
+        app: hello-lab
+    spec:
+      containers:
+        - name: web
+          # Argo CD swaps this name for the image you push to your own Harbor.
+          image: hello-lab
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 20m
+              memory: 32Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi

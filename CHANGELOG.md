@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Added a start-to-finish DevOps lab exercise: build an image, deploy it with Argo CD, block a
+  privileged change with Kyverno and catch a shell with Falco.
+- Fixed a Kyverno example in the lab guide that used `kubectl run --limits`, which no longer exists.
 - The DevOps lab VMs that grow their root disk now grow it to 40 GB, not 64 GB. Existing VMs
   don't change.
 - Ruff now also runs the bugbear (`B`) rules and no longer ignores bare `except`.

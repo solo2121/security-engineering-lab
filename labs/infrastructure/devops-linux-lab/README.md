@@ -506,6 +506,7 @@ In-depth docs for this lab live under [`docs/`](docs/):
 
 | Doc | What it covers |
 |---|---|
+| [`exercises/README.md`](exercises/README.md) | Start here: build, deploy, block and detect in one half-hour exercise |
 | [`docs/lab-guide.md`](docs/lab-guide.md) | Practical, task-by-task guide to working the lab |
 | [`docs/architecture.md`](docs/architecture.md) | Lab architecture and VM/service topology |
 | [`docs/k8s-setup.md`](docs/k8s-setup.md) | K3s cluster provisioning details |

@@ -5,6 +5,8 @@
 
 ---
 
+New to the lab? Start with [Build, ship, block, detect](../exercises/README.md).
+
 ## Table of Contents
 
 1. [Lab Setup and First Boot](#1-lab-setup-and-first-boot)
@@ -644,7 +646,7 @@ kubectl run no-limits \
   --image=MASTER_IP:30001/airgap/nginx:alpine
 kubectl run with-limits \
   --image=MASTER_IP:30001/airgap/nginx:alpine \
-  --limits='cpu=100m,memory=128Mi'
+  --overrides='{"spec":{"containers":[{"name":"with-limits","image":"MASTER_IP:30001/airgap/nginx:alpine","resources":{"limits":{"cpu":"100m","memory":"128Mi"}}}]}}'
 kubectl delete pod with-limits
 kubectl delete clusterpolicy require-resource-limits
 ```
