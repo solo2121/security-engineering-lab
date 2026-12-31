@@ -56,7 +56,7 @@ IPs are based on the libvirt network. The actual `MASTER_IP` is printed at `vagr
 | Harbor | Chart 1.14.0 |
 | Argo CD | 7.7.5 |
 | Prometheus Stack | 68.3.0 |
-| Falco | 2.3.0 |
+| Falco | 4.21.3 |
 | Kyverno | 3.3.7 |
 | Cert-Manager | 1.16.2 |
 | Terraform | 1.9.8 |
@@ -553,37 +553,32 @@ kubectl get pods -n monitoring | grep promtail
 
 ```bash
 kubectl get pods -n falco
-kubectl logs -n falco \
-  $(kubectl get pods -n falco -o name | head -1) \
-  --tail=20
+kubectl logs -n falco -l app.kubernetes.io/name=falco -c falco --tail=20 --prefix
 ```
 
-### Trigger a Falco Alert
+The version above is the Helm chart version. Falco runs with its `modern_ebpf` driver, so it
+doesn't compile a kernel module.
 
-```bash
-kubectl run trigger-test \
-  --image=MASTER_IP:30001/airgap/alpine:3.20 \
-  --rm -it --restart=Never \
-  --privileged \
-  -- sh -c "touch /pwned.txt && echo triggered"
+### Trigger Two Alerts
 
-kubectl logs -n falco \
-  $(kubectl get pods -n falco -o name | head -1) \
-  | grep "Write below root"
-```
-
-### Trigger "Shell in Container" Rule
+Start a test pod, open a shell in it, read a sensitive file and leave:
 
 ```bash
 kubectl run shell-test \
   --image=MASTER_IP:30001/airgap/alpine:3.20 \
   -- sleep 300
+kubectl wait --for=condition=Ready pod/shell-test
+kubectl exec -it shell-test -- sh
+# inside the pod:
+cat /etc/shadow
+exit
+```
 
-kubectl exec -it shell-test -- sh -c "id && ps"
+Falco should report both actions:
 
-kubectl logs -n falco \
-  $(kubectl get pods -n falco -o name | head -1) \
-  | grep "shell-test"
+```bash
+kubectl logs -n falco -l app.kubernetes.io/name=falco -c falco --tail=-1 --prefix \
+  | grep -E "Terminal shell in container|Read sensitive file untrusted"
 
 kubectl delete pod shell-test
 ```
@@ -591,31 +586,17 @@ kubectl delete pod shell-test
 ### Write a Custom Falco Rule
 
 ```bash
-cat > /tmp/custom-falco-rule.yaml << 'EOF'
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: falco-custom-rules
-  namespace: falco
-data:
-  custom_rules.yaml: |
-    - rule: Sensitive File Read
-      desc: Detect reading of sensitive files
-      condition: >
-        open_read and
-        fd.name in (/etc/shadow, /etc/passwd, /etc/sudoers,
-                    /root/.ssh/authorized_keys)
-      output: >
-        Sensitive file read (user=%user.name command=%proc.cmdline
-        file=%fd.name container=%container.name)
-      priority: WARNING
-      tags: [filesystem, security]
+cat > /tmp/custom-rules.yaml << 'EOF'
+- rule: Read Passwd in Container
+  desc: Detect a container reading /etc/passwd
+  condition: open_read and container and fd.name=/etc/passwd
+  output: Passwd read (user=%user.name command=%proc.cmdline container=%container.name)
+  priority: WARNING
 EOF
 
-kubectl apply -f /tmp/custom-falco-rule.yaml
-kubectl logs -n falco \
-  $(kubectl get pods -n falco -o name | head -1) \
-  | grep "Sensitive file read"
+helm repo add falcosecurity https://falcosecurity.github.io/charts
+helm upgrade falco falcosecurity/falco -n falco --version 4.21.3 --reuse-values \
+  --set-file 'customRules.custom_rules\.yaml=/tmp/custom-rules.yaml'
 ```
 
 ---

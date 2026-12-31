@@ -550,7 +550,7 @@ EOF
           echo "   cat /vagrant/.env.production"
           echo ""
           echo "MONITORING:"
-          echo "   Falco: kubectl logs -f -n falco deployment/falco"
+          echo "   Falco: kubectl logs -f -n falco daemonset/falco -c falco"
           echo "   Kyverno: kubectl get clusterpolicies"
           echo ""
           echo "=========================================="

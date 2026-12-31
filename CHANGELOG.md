@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Fixed Falco crash-looping on the DevOps lab. It now installs chart 4.21.3 with the `modern_ebpf`
+  driver instead of compiling a kernel module, and the Falco exercises match its rules.
 - CI now checks the PowerShell scripts: syntax errors fail the build, and PSScriptAnalyzer findings
   are reported.
 - Fixed a syntax error that stopped the VLAN lab's `dc-phase5` (users and groups) from running.

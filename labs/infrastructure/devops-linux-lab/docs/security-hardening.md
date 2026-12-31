@@ -266,8 +266,10 @@ sudo systemctl restart sshd
 
 ```bash
 helm repo add falcosecurity https://falcosecurity.github.io/charts
-helm install falco falcosecurity/falco --set falco.grpc.enabled=true
-kubectl logs -n falco -l app=falco -f
+helm upgrade --install falco falcosecurity/falco -n falco --create-namespace \
+  --version 4.21.3 --set driver.kind=modern_ebpf \
+  --set collectors.containerd.socket=/run/k3s/containerd/containerd.sock
+kubectl logs -n falco -l app.kubernetes.io/name=falco -c falco -f
 ```
 
 ### Prometheus Alerting

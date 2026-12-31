@@ -187,8 +187,22 @@
               echo "Installing Falco ${FALCO_VERSION}..."
               helm repo add falcosecurity https://falcosecurity.github.io/charts --force-update || true
               helm repo update || true
-              helm upgrade --install falco falcosecurity/falco                 --namespace falco                 --create-namespace                 --version ${FALCO_VERSION}                 --set falco.jsonOutput=true                 --set falco.fileOutput.enabled=true                 --set falco.fileOutput.json=true                 --wait                 --timeout 10m || echo "WARNING: Falco install had issues"
-              touch "$FALCO_MARKER"
+              # modern_ebpf is built into Falco, so no kernel driver has to be compiled.
+              # K3s keeps its containerd socket under /run/k3s.
+              if helm upgrade --install falco falcosecurity/falco \
+                --namespace falco \
+                --create-namespace \
+                --version ${FALCO_VERSION} \
+                --set driver.kind=modern_ebpf \
+                --set collectors.containerd.socket=/run/k3s/containerd/containerd.sock \
+                --set falco.json_output=true \
+                --set falco.file_output.enabled=true \
+                --wait \
+                --timeout 10m; then
+                touch "$FALCO_MARKER"
+              else
+                echo "WARNING: Falco install had issues"
+              fi
             else
               echo "Falco already installed, skipping"
             fi
