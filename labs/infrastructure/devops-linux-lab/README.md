@@ -149,7 +149,7 @@ Silicon/ARM hosts (VirtualBox is Intel/AMD x86_64 only).
 ```bash
 git clone https://github.com/solo2121/security-engineering-lab.git
 cd security-engineering-lab/labs/infrastructure/devops-linux-lab
-export HARBOR_PASS='YourStrongPassword'   # or answer the interactive prompt
+export HARBOR_PASS='YourStrongPassword'   # required with plain vagrant commands
 vagrant validate
 vagrant up --provider=virtualbox
 vagrant status
@@ -193,11 +193,13 @@ Provider troubleshooting table](../../security/active-directory/base/README.md#v
 ### Set Harbor password before starting
 
 ```bash
-# Recommended: set before vagrant up
+# Required: set before vagrant up
 export HARBOR_PASS='YourStrongPassword'
 ```
 
-If you do not set it, Vagrant will prompt you interactively when provisioning begins.
+A plain `vagrant up` does **not** ask for it. Without `HARBOR_PASS`, the setup of `control-1` or
+`cicd-server` stops with an error; run `vagrant provision <vm>` to be asked for the password. The
+[lab manager](#lab-manager) asks for it up front.
 
 ### Deploy the minimal cluster (control plane + 1 worker)
 
@@ -274,7 +276,8 @@ loading (and fails `vagrant validate`) instead of failing mid-provision.
 
 ## Lab Manager
 
-Use the included manager script instead of typing raw vagrant commands:
+Use the included manager script instead of typing raw vagrant commands. It asks for the Harbor
+password when a VM needs it:
 
 ```bash
 python3 ./scripts/vagrant_manager.py
@@ -492,7 +495,7 @@ vagrant destroy -f
 | Argo CD pods stuck | CRD finalizers sometimes hang; script uses `--wait=false` to prevent this. |
 | Kind cluster not created | SSH into kind-lab and run `kind create cluster --config /opt/kind/config.yaml --name lab`. |
 | K3d cluster not ready | SSH into k3d-lab and check `k3d cluster list`. |
-| Harbor password prompt | Set `export HARBOR_PASS='yourpassword'` before `vagrant up`. |
+| No Harbor password prompt | Plain `vagrant up` doesn't ask. Set `export HARBOR_PASS='yourpassword'` first, or use the lab manager. |
 | Out of memory | Use `LAB_PROFILE=minimal` or `START_VMS=` to deploy only needed VMs. |
 | CI/CD service unreachable | SSH into `cicd-server` and check `docker ps`; restart with `docker restart <service>`. |
 | Jenkins password unknown | Run `docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword` from inside `cicd-server`. |

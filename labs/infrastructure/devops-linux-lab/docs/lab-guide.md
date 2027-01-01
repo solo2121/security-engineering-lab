@@ -98,6 +98,10 @@ IPs are based on the libvirt network. The actual `MASTER_IP` is printed at `vagr
 export HARBOR_PASS='YourStrongPassword'
 ```
 
+Set it before any `vagrant up`, which doesn't ask for it. Without it, the setup of `control-1` or
+`cicd-server` stops with an error; run `vagrant provision <vm>` to be asked. The lab manager asks
+for it up front.
+
 ### Choose a Deployment Profile
 
 ```bash

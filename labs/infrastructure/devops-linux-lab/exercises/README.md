@@ -5,7 +5,7 @@ Argo CD deploy it, stop a risky change with Kyverno and then catch someone pokin
 Falco. Plan on about half an hour.
 
 You need `control-1` running (with `worker-1` if you have the RAM) and the Harbor password you
-chose when you first ran `vagrant up`. Argo CD reads the app's files from GitHub, so the cluster
+chose when you created the lab. Argo CD reads the app's files from GitHub, so the cluster
 needs internet access.
 
 Run everything on `control-1`:

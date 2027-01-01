@@ -2,6 +2,12 @@
           set -euo pipefail
           export MASTER_IP="@@CFG_IP@@"
           export HARBOR_PASS=@@HARBOR_PASS_ESCAPED@@
+          # Never set up Harbor with the placeholder the Vagrantfile uses while parsing.
+          if [ -z "$HARBOR_PASS" ] || [ "$HARBOR_PASS" = "PLACEHOLDER_FOR_PARSING" ]; then
+            echo "ERROR: no Harbor password was given, so nothing was installed."
+            echo "Run this on your host, and enter a password when asked: vagrant provision cicd-server"
+            exit 1
+          fi
           export FAST_BOOT="@@FAST_BOOT@@"
 
           GITEA_VERSION="@@GITEA_VERSION@@"

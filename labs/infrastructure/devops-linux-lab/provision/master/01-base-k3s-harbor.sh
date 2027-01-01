@@ -9,6 +9,12 @@
           K3S_VERSION="@@K3S_VERSION@@"
           DOCKER_VERSION="@@DOCKER_VERSION@@"
           HARBOR_PASS=@@HARBOR_PASS_ESCAPED@@
+          # Never set up Harbor with the placeholder the Vagrantfile uses while parsing.
+          if [ -z "$HARBOR_PASS" ] || [ "$HARBOR_PASS" = "PLACEHOLDER_FOR_PARSING" ]; then
+            echo "ERROR: no Harbor password was given, so nothing was installed."
+            echo "Run this on your host, and enter a password when asked: vagrant provision control-1"
+            exit 1
+          fi
           TOKEN_PATH=/vagrant/.k3s_token
           CLUSTER_READY=/vagrant/.cluster_ready
           FAST_BOOT="@@FAST_BOOT@@"

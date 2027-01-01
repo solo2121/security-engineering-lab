@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- The DevOps lab no longer installs Harbor with a placeholder password. Without `HARBOR_PASS`,
+  setup stops and says what to run.
 - Renamed the DevOps lab's control plane VM from `devops-1` to `control-1`. Destroy the old VMs
   before you update, then create them again.
 - Added a start-to-finish DevOps lab exercise: build an image, deploy it with Argo CD, block a
