@@ -19,7 +19,8 @@ hardening lab, on **libvirt**.
 1. Download the evaluation ISOs from Microsoft:
    [Windows Server 2022](https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2022)
    and [Windows 11 Enterprise](https://www.microsoft.com/en-us/evalcenter/evaluate-windows-11-enterprise).
-   You also need `virtio-win.iso` for the drivers.
+   You also need the drivers for the Windows build: the
+   [VirtIO ISO from the Fedora project](https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso).
 2. From your copy of the repository:
 
 ```bash

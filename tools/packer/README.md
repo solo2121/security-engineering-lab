@@ -43,7 +43,8 @@ Packer types the setup commands on the console. If it gets stuck, watch it with
 
 ## Windows
 
-Get the evaluation ISO from Microsoft, plus `virtio-win.iso` for the drivers:
+Get the evaluation ISO from Microsoft, plus the drivers for the Windows build: the
+[VirtIO ISO from the Fedora project](https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso).
 
 ```bash
 ISO=~/iso/server2022.iso VIRTIO=~/iso/virtio-win.iso ./build.sh windows-server-2022

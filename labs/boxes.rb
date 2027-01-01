@@ -37,7 +37,8 @@ def missing_windows_box_message(name)
 
     1. Download the evaluation ISO:
        #{WINDOWS_ISO_PAGES.fetch(name)}
-       You also need virtio-win.iso for the drivers.
+       You also need virtio-win.iso for the drivers:
+       https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso
     2. Build the box (change the two paths to your files):
 
        cd "#{File.expand_path('../tools/packer', __dir__)}"
