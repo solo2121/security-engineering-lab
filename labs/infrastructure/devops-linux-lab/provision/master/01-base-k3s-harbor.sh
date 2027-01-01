@@ -67,7 +67,7 @@
           check_kubectl_ready() { kubectl --kubeconfig /etc/rancher/k3s/k3s.yaml get nodes >/dev/null 2>&1; }
 
           check_node_registered() {
-            kubectl --kubeconfig /etc/rancher/k3s/k3s.yaml get node devops-1 -o jsonpath='{.status.conditions[?(@.type=="Ready")].status}' 2>/dev/null | grep -qx "True"
+            kubectl --kubeconfig /etc/rancher/k3s/k3s.yaml get node control-1 -o jsonpath='{.status.conditions[?(@.type=="Ready")].status}' 2>/dev/null | grep -qx "True"
           }
 
           echo "Waiting for network to fully stabilize..."
@@ -194,7 +194,7 @@ EOF
             for attempt in 1 2 3
             do
               echo "K3s install attempt $attempt/3"
-              if curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION="${K3S_VERSION}"                 INSTALL_K3S_EXEC="server                   --write-kubeconfig-mode 644                   --node-name devops-1                   --node-ip ${MASTER_IP}                   --advertise-address ${MASTER_IP}                   --tls-san ${MASTER_IP},127.0.0.1                   --node-external-ip ${MASTER_IP}                   --flannel-backend=vxlan                   --cluster-cidr=10.42.0.0/16                   --service-cidr=10.43.0.0/16                   --disable traefik                   --disable-network-policy" sh -; then
+              if curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION="${K3S_VERSION}"                 INSTALL_K3S_EXEC="server                   --write-kubeconfig-mode 644                   --node-name control-1                   --node-ip ${MASTER_IP}                   --advertise-address ${MASTER_IP}                   --tls-san ${MASTER_IP},127.0.0.1                   --node-external-ip ${MASTER_IP}                   --flannel-backend=vxlan                   --cluster-cidr=10.42.0.0/16                   --service-cidr=10.43.0.0/16                   --disable traefik                   --disable-network-policy" sh -; then
                 K3S_INSTALLED=1
                 break
               fi
@@ -213,18 +213,18 @@ EOF
           wait_for check_k3s_service "k3s service" 120
           wait_for check_api_ready "API /readyz" 180
 
-          echo "Waiting for node devops-1 to register and become Ready..."
+          echo "Waiting for node control-1 to register and become Ready..."
           for i in $(seq 1 300); do
             echo "Node registration check $i/300"
             kubectl --kubeconfig /etc/rancher/k3s/k3s.yaml get nodes -o wide 2>/dev/null || true
             journalctl -u k3s --no-pager | tail -40
             if check_node_registered; then
-              echo "Node devops-1 is Ready!"
+              echo "Node control-1 is Ready!"
               break
             fi
             sleep 6
           done
-          wait_for check_node_registered "node devops-1 Ready" 300 || echo "WARNING: Continuing despite delay"
+          wait_for check_node_registered "node control-1 Ready" 300 || echo "WARNING: Continuing despite delay"
 
           transition_state "node_registered"
           transition_state "node_ready"

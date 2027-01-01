@@ -89,7 +89,7 @@ watch -n 5 'virsh list'
 watch -n 2 'free -h | head -2'
 
 # 3. Expected sequence:
-# - devops-1 boots first
+# - control-1 boots first
 # - Network provisioning
 # - k3s installation
 # - worker-1 and worker-2 boot in parallel
@@ -106,7 +106,7 @@ tail -f deployment.log | grep -E "Running provisioner|k3s|cluster"
 vagrant status
 
 # 2. SSH into control plane
-vagrant ssh devops-1
+vagrant ssh control-1
 
 # Inside VM:
 # - Check nodes
@@ -124,11 +124,11 @@ systemctl status k3s
 exit
 
 # 3. Test network
-vagrant ssh devops-1 -c 'ping -c 1 worker-1'
+vagrant ssh control-1 -c 'ping -c 1 worker-1'
 
 # 4. Document services
 echo "=== Lab Services ===" > lab-services.txt
-for vm in devops-1 worker-1 worker-2; do
+for vm in control-1 worker-1 worker-2; do
   echo "VM: $vm" >> lab-services.txt
   vagrant ssh $vm -c 'ip addr show eth1' >> lab-services.txt
 done
@@ -259,7 +259,7 @@ vagrant status
 # Check Kubernetes (if applicable)
 echo
 echo "=== Kubernetes Status ==="
-vagrant ssh devops-1 -c 'kubectl get nodes' 2>/dev/null || echo "K3s not deployed"
+vagrant ssh control-1 -c 'kubectl get nodes' 2>/dev/null || echo "K3s not deployed"
 
 # Check network
 echo
@@ -323,12 +323,12 @@ done
 virsh snapshot-list --all
 
 # Revert to snapshot
-# DevOps lab domains are named <lab-folder>_<vm> (devops-linux-lab_devops-1); AD base lab domains
+# DevOps lab domains are named <lab-folder>_<vm> (devops-linux-lab_control-1); AD base lab domains
 # are just the VM name (dc01). Check yours with `virsh list --all`.
-virsh snapshot-revert --domain devops-linux-lab_devops-1 initial
+virsh snapshot-revert --domain devops-linux-lab_control-1 initial
 
 # Delete old snapshots
-virsh snapshot-delete --domain devops-linux-lab_devops-1 old-state
+virsh snapshot-delete --domain devops-linux-lab_control-1 old-state
 ```
 
 ### Strategy 2: Resource Monitoring
@@ -358,7 +358,7 @@ tar -czf vm-images-backup.tar.gz /var/lib/libvirt/images/
 vagrant resume
 
 # Export VM definition
-virsh dumpxml devops-linux-lab_devops-1 > devops-1.xml
+virsh dumpxml devops-linux-lab_control-1 > control-1.xml
 ```
 
 ### Strategy 4: Scaling Management

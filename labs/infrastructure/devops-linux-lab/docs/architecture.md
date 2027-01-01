@@ -14,7 +14,7 @@
 │  │                  K3s Kubernetes Cluster                 │   │
 │  │                                                          │   │
 │  │  ┌─────────────┐  ┌──────────────┐  ┌───────────────┐    │   │
-│  │  │  devops-1   │  │  worker-1    │  │   worker-2    │    │   │
+│  │  │  control-1  │  │  worker-1    │  │   worker-2    │    │   │
 │  │  │ Control     │  │ K3s Agent    │  │ K3s Agent     │    │   │
 │  │  │ Plane       │  │              │  │               │    │   │
 │  │  │ Harbor      │  │              │  │               │    │   │
@@ -65,7 +65,7 @@ IPs are auto-detected from the libvirt network at runtime. The base is derived f
 
 | VM | Octet | Typical IP |
 |---|---|---|
-| devops-1 | .114 | 192.168.121.114 |
+| control-1 | .114 | 192.168.121.114 |
 | worker-1 | .11 | 192.168.121.11 |
 | worker-2 | .12 | 192.168.121.12 |
 | kind-lab | .40 | 192.168.121.40 |
@@ -100,7 +100,7 @@ Actual IPs depend on your libvirt configuration. Check `MASTER_IP` in the Vagran
 
 ```text
 External Registries        Harbor                     K3s Nodes
-(docker.io, quay.io,   →   (devops-1:30001)      →   (devops-1,
+(docker.io, quay.io,   →   (control-1:30001)      →   (control-1,
  ghcr.io, registry.k8s.io)  airgap project             worker-1, worker-2)
 
 40+ images are seeded     registries.yaml             All image pulls
@@ -114,7 +114,7 @@ during provisioning       redirects pulls to Harbor   go through Harbor
 ### K3s Cluster
 
 ```text
-devops-1 (Server)
+control-1 (Server)
 │
 ├── kube-apiserver
 ├── kube-scheduler
@@ -163,7 +163,7 @@ k3d-lab VM (Docker host)
 ```text
 1. Vagrant reads the libvirt network and sets MASTER_IP.
 2. Harbor password is read from ENV['HARBOR_PASS'] or prompted interactively.
-3. devops-1 provisions:
+3. control-1 provisions:
    a. Base packages.
    b. Docker install (version-pinned, with fallback).
    c. K3s server install (3 retries).

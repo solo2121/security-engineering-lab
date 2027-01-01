@@ -10,16 +10,16 @@ SCRIPT = "labs/infrastructure/devops-linux-lab/scripts/validate-lab.sh"
 
 VAGRANT = r"""#!/bin/sh
 if [ "$1" = status ]; then
-  echo "1,devops-1,state,running"
+  echo "1,control-1,state,running"
   echo "1,worker-1,state,running"
   exit 0
 fi
 echo "Startup banner"
 echo __OUTPUT__
 case "$4" in
-  *"get nodes"*) printf 'devops-1 Ready master 1d v1\nworker-1 %s none 1d v1\n' "$WORKER" ;;
+  *"get nodes"*) printf 'control-1 Ready master 1d v1\nworker-1 %s none 1d v1\n' "$WORKER" ;;
   *"get pods"*) printf 'default web 1/1 Running 0 1d\nkube-system job 0/1 Completed 0 1d\n' ;;
-  *"get node devops-1"*) echo 192.168.121.10 ;;
+  *"get node control-1"*) echo 192.168.121.10 ;;
   *"get svc"*) echo "harbor harbor NodePort 10.0.0.1 <none> 443:30001/TCP 1d" ;;
   *kube-bench*) echo "$BENCH" ;;
 esac
@@ -51,7 +51,7 @@ def _run(tmp_path, worker, bench="== Summary total =="):
 def test_every_section_runs_and_a_healthy_lab_passes(tmp_path):
     result = _run(tmp_path, "Ready")
     assert result.returncode == 0, result.stdout
-    for text in ("devops-1 is running", "2 of 2 ready", "all 2 healthy", "Harbor is healthy"):
+    for text in ("control-1 is running", "2 of 2 ready", "all 2 healthy", "Harbor is healthy"):
         assert text in result.stdout
     assert "kube-bench completed" in result.stdout
     assert "Startup banner" not in result.stdout

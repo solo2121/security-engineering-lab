@@ -15,5 +15,5 @@ done
 
 if [ ! -f /vagrant/ansible_key.pub ]; then
   echo "WARNING: ansible_key.pub was not found after 60 seconds, so Ansible cannot log in to $(hostname) yet."
-  echo "Start devops-1 first (it creates the key), then run: vagrant rsync $(hostname) && vagrant provision $(hostname)"
+  echo "Start control-1 first (it creates the key), then run: vagrant rsync $(hostname) && vagrant provision $(hostname)"
 fi

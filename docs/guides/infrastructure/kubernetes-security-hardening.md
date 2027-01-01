@@ -2,7 +2,7 @@
 
 Practical security hardening for the k3s cluster in the DevOps lab. It covers CIS Kubernetes Benchmark controls, Falco runtime rules, Kyverno admission policies, RBAC configuration, and network policies. All examples reference the actual cluster in `labs/infrastructure/devops-linux-lab/`.
 
-**Cluster control plane:** `devops-1` (auto-detected IP, octet .114)  
+**Cluster control plane:** `control-1` (auto-detected IP, octet .114)  
 **Kubeconfig:** `/vagrant/kubeconfig.yaml` or `/etc/rancher/k3s/k3s.yaml`
 
 ***
@@ -30,8 +30,8 @@ Practical security hardening for the k3s cluster in the DevOps lab. It covers CI
 ### Connect to the Cluster
 
 ```bash
-# From your host machine via SSH to devops-1
-vagrant ssh devops-1
+# From your host machine via SSH to control-1
+vagrant ssh control-1
 
 # Set KUBECONFIG
 export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
@@ -1084,7 +1084,7 @@ kubectl describe certificate grafana-tls -n monitoring
 
 ```bash
 # Check what is running on the node
-vagrant ssh devops-1
+vagrant ssh control-1
 
 # Kernel version and security features
 uname -r

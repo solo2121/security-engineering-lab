@@ -218,7 +218,7 @@ cd labs/infrastructure/devops-linux-lab && vagrant validate
 ## Self-Hosted Smoke-Test Runner (Optional)
 
 The CI pipeline's `smoke-test-devops-lab` job actually boots the DevOps
-lab's `minimal` profile (`devops-1`, `worker-1`) and confirms k3s comes
+lab's `minimal` profile (`control-1`, `worker-1`) and confirms k3s comes
 up cleanly — catching provisioning drift that syntax validation alone
 can't. It requires a self-hosted GitHub Actions runner with nested
 virtualization enabled, which is not something GitHub-hosted runners

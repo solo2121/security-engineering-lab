@@ -3,7 +3,7 @@
 # Loaded in order by the Vagrantfile (require_relative); see vagrant/README.md.
 
 cluster = {
-  "devops-1" => { box: UBUNTU2404_BOX, ip: MASTER_IP, memory: 8192, cpus: 4, role: "master" },
+  "control-1" => { box: UBUNTU2404_BOX, ip: MASTER_IP, memory: 8192, cpus: 4, role: "master" },
   "worker-1" => { box: UBUNTU2404_BOX, ip: vm_ip(11), memory: 2048, cpus: 2, role: "worker" },
   "worker-2" => { box: UBUNTU2404_BOX, ip: vm_ip(12), memory: 2048, cpus: 2, role: "worker" }
 }

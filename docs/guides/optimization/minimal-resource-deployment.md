@@ -17,7 +17,7 @@ Lab 2's `Vagrantfile` already supports three resource profiles via the
 
 | Profile | VMs started | Approx. RAM |
 |---|---|---|
-| `minimal` (default) | `devops-1` (k3s control plane) + `worker-1` | ~10 GiB |
+| `minimal` (default) | `control-1` (k3s control plane) + `worker-1` | ~10 GiB |
 | `dev` | `minimal` + `node1` + `node2` (Ansible targets) | ~12 GiB |
 | `full` | every defined VM (control plane, 2 workers, 3 OS labs, 2 Ansible nodes, kind lab, k3d lab, CI/CD server) | ~32 GiB |
 
@@ -38,7 +38,7 @@ You can also start an arbitrary subset by name, bypassing the profile
 entirely:
 
 ```bash
-START_VMS=devops-1,worker-1,kind-lab vagrant up
+START_VMS=control-1,worker-1,kind-lab vagrant up
 ```
 
 Individual VM memory allocations (from the `Vagrantfile`), if you want to
@@ -46,7 +46,7 @@ build a custom subset:
 
 | VM | Role | Memory |
 |---|---|---|
-| `devops-1` | k3s control plane | 8192 MB |
+| `control-1` | k3s control plane | 8192 MB |
 | `worker-1`, `worker-2` | k3s workers | 2048 MB each |
 | `ubuntu-lab`, `rocky-lab`, `alma-lab` | OS hardening labs | 2048 MB each |
 | `node1`, `node2` | Ansible targets | 1024 MB each |

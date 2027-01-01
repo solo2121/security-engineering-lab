@@ -12,7 +12,7 @@ A practical guide for using Ansible against the Linux nodes in the DevOps lab. I
 | rocky-lab | 192.168.121.21 | Rocky Linux 10 | Linux practice node |
 | alma-lab | 192.168.121.22 | AlmaLinux 10 | Linux practice node |
 
-SSH keys are automatically distributed from `devops-1` to all nodes during provisioning.
+SSH keys are automatically distributed from `control-1` to all nodes during provisioning.
 
 ***
 
@@ -37,11 +37,11 @@ SSH keys are automatically distributed from `devops-1` to all nodes during provi
 
 ## 1. Setup and Prerequisites
 
-### Install Ansible on devops-1
+### Install Ansible on control-1
 
 ```bash
 # SSH into the control node
-vagrant ssh devops-1
+vagrant ssh control-1
 
 # Install Ansible
 sudo apt update
@@ -56,10 +56,10 @@ pip3 install ansible-lint molecule molecule-plugins[docker]
 
 ### Verify SSH Keys Are in Place
 
-The Vagrantfile distributes `devops-1`'s SSH key to all nodes at boot. Verify:
+The Vagrantfile distributes `control-1`'s SSH key to all nodes at boot. Verify:
 
 ```bash
-# From devops-1
+# From control-1
 ssh vagrant@192.168.121.30 "hostname"   # node1
 ssh vagrant@192.168.121.31 "hostname"   # node2
 ssh vagrant@192.168.121.20 "hostname"   # ubuntu-lab
@@ -1185,4 +1185,4 @@ A common workflow is to run `molecule test` locally, then apply the role to the 
 
 ## Notes
 
-This guide assumes the control node is `devops-1` and the managed nodes are reachable over the `192.168.121.0/24` network. If you add more nodes later, extend the inventory groups and keep the naming convention consistent.
+This guide assumes the control node is `control-1` and the managed nodes are reachable over the `192.168.121.0/24` network. If you add more nodes later, extend the inventory groups and keep the naming convention consistent.

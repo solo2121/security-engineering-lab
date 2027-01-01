@@ -2,11 +2,11 @@
 # HARBOR_VMS and the password prompt. Sets HARBOR_PASSWORD.
 # Loaded in order by the Vagrantfile (require_relative); see vagrant/README.md.
 
-# Only these VMs use the Harbor password: devops-1 installs Harbor and
+# Only these VMs use the Harbor password: control-1 installs Harbor and
 # cicd-server logs in to it. Every other VM (Linux labs, workers, Ansible
 # nodes, Kind/K3d) never needs it, so provisioning them must not prompt.
 # Keep in sync with HARBOR_VMS in scripts/vagrant_manager.py.
-HARBOR_VMS = %w[devops-1 cicd-server].freeze
+HARBOR_VMS = %w[control-1 cicd-server].freeze
 
 # Returns the Harbor admin password. Prompts for it only when the command
 # needs it and stdin is a terminal; otherwise uses a placeholder so the

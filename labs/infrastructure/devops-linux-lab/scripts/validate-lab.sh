@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # DevOps Lab Validation Script
-# Run on your host. The Kubernetes checks run on devops-1 through "vagrant ssh".
+# Run on your host. The Kubernetes checks run on control-1 through "vagrant ssh".
 #
 # A health check should report every problem, so there is no "set -e".
 set -uo pipefail
@@ -24,11 +24,11 @@ log_warn() { echo -e "${YELLOW}⚠${NC} $1"; WARNED=$((WARNED + 1)); }
 log_info() { echo -e "${BLUE}ℹ${NC} $1"; }
 header() { echo -e "\n${BLUE}== $1 ==${NC}"; }
 
-# Run a command on devops-1. Only what it prints is returned, without the
+# Run a command on control-1. Only what it prints is returned, without the
 # Vagrantfile's startup banner.
 on_master() {
     # Without a terminal on stdin, ssh leaves your terminal's line endings alone.
-    vagrant ssh devops-1 -c "echo __OUTPUT__; $1" </dev/null 2>/dev/null |
+    vagrant ssh control-1 -c "echo __OUTPUT__; $1" </dev/null 2>/dev/null |
         tr -d '\r' | sed '1,/^__OUTPUT__$/d'
 }
 
@@ -88,8 +88,8 @@ check_vagrant() {
         esac
     done <<<"$states"
 
-    if ! grep -qx "devops-1 running" <<<"$states"; then
-        log_fail "devops-1 isn't running"
+    if ! grep -qx "control-1 running" <<<"$states"; then
+        log_fail "control-1 isn't running"
         return 1
     fi
 }
@@ -100,7 +100,7 @@ check_kubernetes() {
     local nodes total ready pods bad
     nodes=$(kc "get nodes --no-headers")
     if [ -z "$nodes" ]; then
-        log_fail "The cluster didn't answer on devops-1"
+        log_fail "The cluster didn't answer on control-1"
         return 1
     fi
 
@@ -134,9 +134,9 @@ check_harbor() {
 
     local ip health
     local -a tls=(-k)
-    ip=$(kc "get node devops-1 -o jsonpath='{.status.addresses[?(@.type==\"InternalIP\")].address}'")
+    ip=$(kc "get node control-1 -o jsonpath='{.status.addresses[?(@.type==\"InternalIP\")].address}'")
     if [ -z "$ip" ]; then
-        log_fail "Couldn't read the address of devops-1"
+        log_fail "Couldn't read the address of control-1"
         return
     fi
 

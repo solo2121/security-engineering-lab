@@ -9,8 +9,8 @@ def configure_global(config)
   # usable on the host, which can be a 9p share that root inside the VM cannot
   # write to ("/vagrant/lab.env: Permission denied"). Because rsync is one-way,
   # files the master writes (.k3s_token, .cluster_state.json) are pulled back to
-  # the host by a trigger on devops-1 below, and the workers receive them when
-  # they boot. Start devops-1 first, then the workers.
+  # the host by a trigger on control-1 below, and the workers receive them when
+  # they boot. Start control-1 first, then the workers.
   # SYNC_TYPE=nfs|virtiofs|9p overrides this for hosts that support it.
   if PROVIDER == :libvirt
     sync_type = ENV['SYNC_TYPE'] || "rsync"

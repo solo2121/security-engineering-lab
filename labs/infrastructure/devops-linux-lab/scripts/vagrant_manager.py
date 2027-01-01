@@ -96,7 +96,7 @@ def resolve_provider(cli_provider: str | None) -> str:
 # determine the current state of each machine.
 
 VM_GROUPS = {
-    "DEVOPS": ("devops-1",),
+    "DEVOPS": ("control-1",),
     "WORKERS": ("worker-1", "worker-2"),
     "ANSIBLE NODES": ("node1", "node2"),
     "LINUX LABS": (
@@ -112,11 +112,11 @@ ALL_VMS = tuple(vm for group in VM_GROUPS.values() for vm in group)
 
 # VMs whose provisioning actually uses the Harbor admin password.
 #
-# devops-1 installs Harbor itself; cicd-server is a Harbor client that
+# control-1 installs Harbor itself; cicd-server is a Harbor client that
 # logs in to push images. Every other VM (Linux labs, workers, Ansible
 # nodes, Kind/K3d) never touches Harbor, so provisioning them must not
 # ask for the password. Keep in sync with the Vagrantfile's HARBOR_VMS.
-HARBOR_VMS = ("devops-1", "cicd-server")
+HARBOR_VMS = ("control-1", "cicd-server")
 
 
 def vm_needs_harbor(vm: str | None) -> bool:
@@ -198,7 +198,7 @@ def get_machine_states(
     the human-readable status table.
 
     The Vagrantfile only defines the VMs selected by LAB_PROFILE (the
-    default "minimal" profile defines just devops-1 and worker-1), and
+    default "minimal" profile defines just control-1 and worker-1), and
     `vagrant status` only reports defined machines. The query therefore
     runs with every VM defined; otherwise running VMs outside the active
     profile (ubuntu-lab, rocky-lab, ...) are missing from the output and
@@ -914,7 +914,7 @@ def main() -> int:
 
             console.print("Specify VMs to destroy, for example:")
 
-            console.print("  python3 vagrant_manager.py " "destroy devops-1 worker-1")
+            console.print("  python3 vagrant_manager.py " "destroy control-1 worker-1")
 
             return 1
 

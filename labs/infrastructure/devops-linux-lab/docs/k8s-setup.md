@@ -6,7 +6,7 @@ what gets installed and how to access it after `vagrant up`.
 
 ## Cluster layout
 
-- `devops-1` — K3s control plane, plus Harbor, Argo CD, Prometheus,
+- `control-1` — K3s control plane, plus Harbor, Argo CD, Prometheus,
   Grafana, Falco, and Kyverno.
 - `worker-1`, `worker-2` — K3s agents.
 
@@ -18,7 +18,7 @@ and current K3s version pin.
 From the control-plane node:
 
 ```bash
-vagrant ssh devops-1
+vagrant ssh control-1
 mkdir -p $HOME/.kube
 sudo cp /etc/rancher/k3s/k3s.yaml $HOME/.kube/config
 sudo chown $(id -u):$(id -g) $HOME/.kube/config

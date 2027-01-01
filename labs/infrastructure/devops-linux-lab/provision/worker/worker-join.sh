@@ -56,10 +56,10 @@ EOF
               echo "ERROR: Timed out after ${WAIT_TIMEOUT}s waiting for $CLUSTER_STATE"
               if nc -z -w3 "$MASTER" 6443 2>/dev/null; then
                 echo "  Master API ${MASTER}:6443 is reachable, so /vagrant is probably not shared"
-                echo "  read-write with the master. Start devops-1 first, then the workers, so they receive the files at boot."
+                echo "  read-write with the master. Start control-1 first, then the workers, so they receive the files at boot."
               else
                 echo "  Master API ${MASTER}:6443 is NOT reachable from this worker."
-                echo "  Check that devops-1 uses ${MASTER} (vagrant ssh devops-1 -c 'ip -4 -br addr')."
+                echo "  Check that control-1 uses ${MASTER} (vagrant ssh control-1 -c 'ip -4 -br addr')."
               fi
               exit 1
             fi

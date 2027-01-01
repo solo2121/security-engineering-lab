@@ -109,7 +109,7 @@ VLAN_SUBNET = "172.28.{vlan}.0/24"
 # --- DevOps lab data (checked against vagrant/cluster.rb, vagrant/network.rb and the README) ---
 # (name, last octet of the IP, memory in MB, vCPUs)
 DEVOPS_VMS = (
-    ("devops-1", 114, 8192, 4),
+    ("control-1", 114, 8192, 4),
     ("worker-1", 11, 2048, 2),
     ("worker-2", 12, 2048, 2),
     ("kind-lab", 40, 4096, 2),
@@ -298,7 +298,7 @@ def build_vlan() -> str:
 # --- DevOps diagram ---------------------------------------------------------
 DEVOPS_DESC = (
     "Topology of the DevOps lab: eleven VMs on one lab network (NETWORK_BASE, 192.168.121.0/24 by default on "
-    "libvirt and 192.168.56.0/24 on VirtualBox). A k3s cluster of devops-1 (control plane with Harbor, Argo CD, "
+    "libvirt and 192.168.56.0/24 on VirtualBox). A k3s cluster of control-1 (control plane with Harbor, Argo CD, "
     "Prometheus, Grafana, Loki, Falco, Kyverno, cert-manager and Ingress NGINX), worker-1 and worker-2. The Kind and "
     "K3d clusters on kind-lab and k3d-lab. A cicd-server VM with Gitea, Jenkins, SonarQube, Vault, OWASP ZAP, "
     "Gitleaks and Trivy. Three Linux practice VMs (Ubuntu, Rocky and Alma) with three practice disks "
@@ -340,7 +340,7 @@ def build_devops() -> str:
     # k3s cluster
     y = 184
     _panel(c, 40, y, 1120, 208, "K3S CLUSTER  ·  3 VMS", BLUE)
-    _vm_card(c, 56, y + 40, 540, 154, "devops-1", ("k3s control plane and platform services",))
+    _vm_card(c, 56, y + 40, 540, 154, "control-1", ("k3s control plane and platform services",))
     flow_chips(c, 70, y + 40 + 84, 512, PLATFORM_SERVICES, BLUE, ())
     for i, name in enumerate(("worker-1", "worker-2")):
         _vm_card(c, 56 + 552 + i * 274, y + 40, 262, 154, name, ("k3s agent",))

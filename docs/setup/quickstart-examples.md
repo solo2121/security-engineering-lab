@@ -390,7 +390,7 @@ virsh list
 
 ```bash
 The provider 'virtualbox' could not be found, but was requested to
-back the machine 'devops-1'.
+back the machine 'control-1'.
 ```
 
 #### Solution

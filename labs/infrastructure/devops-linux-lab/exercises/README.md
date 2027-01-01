@@ -4,21 +4,21 @@ This is the lab's main exercise. You build a small web page, push it to your own
 Argo CD deploy it, stop a risky change with Kyverno and then catch someone poking around with
 Falco. Plan on about half an hour.
 
-You need `devops-1` running (with `worker-1` if you have the RAM) and the Harbor password you
+You need `control-1` running (with `worker-1` if you have the RAM) and the Harbor password you
 chose when you first ran `vagrant up`. Argo CD reads the app's files from GitHub, so the cluster
 needs internet access.
 
-Run everything on `devops-1`:
+Run everything on `control-1`:
 
 ```bash
-vagrant ssh devops-1
+vagrant ssh control-1
 ```
 
 Set two variables first. If you log out and come back, set them again.
 
 ```bash
 export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
-IP=$(kubectl get node devops-1 -o jsonpath='{.status.addresses[?(@.type=="InternalIP")].address}')
+IP=$(kubectl get node control-1 -o jsonpath='{.status.addresses[?(@.type=="InternalIP")].address}')
 echo "$IP"
 ```
 

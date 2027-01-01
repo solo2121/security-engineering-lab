@@ -35,7 +35,7 @@ New to the lab? Start with [Build, ship, block, detect](../exercises/README.md).
 
 | VM | Typical IP | Role | Memory | CPUs |
 |----|-----------|------|--------|------|
-| devops-1 | .114 | k3s control plane and all services | 8192 MB | 4 |
+| control-1 | .114 | k3s control plane and all services | 8192 MB | 4 |
 | worker-1 | .11 | k3s worker agent | 2048 MB | 2 |
 | worker-2 | .12 | k3s worker agent | 2048 MB | 2 |
 | kind-lab | .40 | Kind cluster inside Docker | 4096 MB | 2 |
@@ -104,7 +104,7 @@ export HARBOR_PASS='YourStrongPassword'
 LAB_PROFILE=minimal vagrant up
 LAB_PROFILE=dev vagrant up
 LAB_PROFILE=full vagrant up
-START_VMS=devops-1,worker-1,kind-lab vagrant up
+START_VMS=control-1,worker-1,kind-lab vagrant up
 ```
 
 ### Use the Lab Manager
@@ -116,7 +116,7 @@ python3 ./scripts/vagrant_manager.py
 ### Verify the Lab Is Ready
 
 ```bash
-vagrant ssh devops-1
+vagrant ssh control-1
 
 kubectl get nodes -o wide
 kubectl get pods -A | grep -v Running
@@ -135,10 +135,10 @@ exit
 ### Basic Cluster Operations
 
 ```bash
-vagrant ssh devops-1
+vagrant ssh control-1
 
 kubectl get nodes -o wide
-kubectl describe node devops-1
+kubectl describe node control-1
 kubectl describe node worker-1
 
 kubectl cluster-info
@@ -836,10 +836,10 @@ kubectl delete secret app-tls
 
 ## 9. Terraform and OpenTofu — Infrastructure as Code
 
-Both Terraform and OpenTofu are installed on `devops-1`. They are compatible, so the same configuration files work with either tool.
+Both Terraform and OpenTofu are installed on `control-1`. They are compatible, so the same configuration files work with either tool.
 
 ```bash
-vagrant ssh devops-1
+vagrant ssh control-1
 terraform --version
 tofu --version
 ```
@@ -1217,10 +1217,10 @@ sudo firewall-cmd --list-all
 
 ## 13. Ansible — Configuration Management
 
-SSH keys are automatically distributed from `devops-1` to `node1` and `node2` during provisioning.
+SSH keys are automatically distributed from `control-1` to `node1` and `node2` during provisioning.
 
 ```bash
-vagrant ssh devops-1
+vagrant ssh control-1
 
 ansible all -i 'node1,node2,' -m ping
 
@@ -1390,12 +1390,12 @@ ansible-playbook ~/ansible-lab/hardening-play.yml \
 
 ## 14. Day-2 Operations Tools
 
-These tools are pre-installed on `devops-1`, `kind-lab`, and `k3d-lab`.
+These tools are pre-installed on `control-1`, `kind-lab`, and `k3d-lab`.
 
 ### k9s — Terminal UI for Kubernetes
 
 ```bash
-vagrant ssh devops-1
+vagrant ssh control-1
 k9s
 ```
 
@@ -1416,7 +1416,7 @@ kubens default
 ### stern — Multi-Pod Log Streaming
 
 ```bash
-vagrant ssh devops-1
+vagrant ssh control-1
 
 stern -n argocd .
 stern -n monitoring prometheus
@@ -1441,7 +1441,7 @@ The script checks host RAM, disk, and CPU; Vagrant and plugin versions; VM state
 ### Manual Health Checks
 
 ```bash
-vagrant ssh devops-1
+vagrant ssh control-1
 
 kubectl get nodes
 kubectl get pods -A | grep -v Running | grep -v Completed
@@ -1464,7 +1464,7 @@ kubectl get componentstatuses 2>/dev/null || true
 ### Fast Iteration — Skip Enterprise Tooling
 
 ```bash
-FAST_BOOT=true vagrant up devops-1 worker-1
+FAST_BOOT=true vagrant up control-1 worker-1
 ```
 
 ### Export kubeconfig to Host Machine
@@ -1477,7 +1477,7 @@ kubectl get nodes
 ### Redeploy a Single Component
 
 ```bash
-vagrant ssh devops-1
+vagrant ssh control-1
 
 helm uninstall argocd -n argocd
 kubectl delete namespace argocd
@@ -1516,7 +1516,7 @@ START_VMS=cicd-server vagrant up
 LAB_PROFILE=full vagrant up
 ```
 
-> Note: `devops-1`'s Ingress endpoint uses host port 8080 and Jenkins on
+> Note: `control-1`'s Ingress endpoint uses host port 8080 and Jenkins on
 > `cicd-server` uses host port 18080 (`JENKINS_HOST_PORT` in
 > `vagrant/versions.rb`), so both VMs can run together.
 

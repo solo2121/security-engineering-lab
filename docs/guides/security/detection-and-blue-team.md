@@ -1077,7 +1077,7 @@ Alert if: the llm-lab container log shows:
 
 ## 12. Falco Rules for the DevOps Lab
 
-These rules detect suspicious activity in your k3s cluster (DevOps lab). Deploy on the `devops-1` VM.
+These rules detect suspicious activity in your k3s cluster (DevOps lab). Deploy on the `control-1` VM.
 
 ### Container Escape Attempts
 
@@ -1166,7 +1166,7 @@ These rules detect suspicious activity in your k3s cluster (DevOps lab). Deploy 
 ### Reload Falco after adding rules
 
 ```bash
-vagrant ssh devops-1
+vagrant ssh control-1
 sudo systemctl reload falco
 
 # Verify rules loaded
