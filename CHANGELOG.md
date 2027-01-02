@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Finished the VLAN lab's attack guide. Sections 8-15 (Modern AD Attacks, Lateral Movement
+  Across VLANs, Domain Compromise, Cloud Attacks, LLM Security Testing, Web Application Attacks,
+  Post-Exploitation and Persistence, Lab Reset) were a stub; they're now written out in full,
+  with an Attack Path Summary and extended Detection Map to match.
 - The DevOps lab no longer installs Harbor with a placeholder password. Without `HARBOR_PASS`,
   setup stops and says what to run.
 - Renamed the DevOps lab's control plane VM from `devops-1` to `control-1`. Destroy the old VMs
